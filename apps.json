@@ -1,6 +1,6 @@
 {
    "version": 1,
-   "mis_a_jour": "2026-11-30",
+   "mis_a_jour": "2026-12-01",
    "projets": [
       {
          "id": "entite-mallette",
@@ -17,6 +17,23 @@
          "format": "portrait",
          "ajoute": "2026-11-20",
          "categorie": "jeux-apps",
+         "version": "0.6.2"
+      },
+      {
+         "id": "entite-mallette-v062",
+         "nom": "La mallette de l’Entité (v0.6.2)",
+         "url": "https://passcool17.github.io/entite-mallette-v062/",
+         "depot": "https://github.com/passcool17/entite-mallette-v062",
+         "type": "jeu",
+         "tags": [
+            "2D"
+         ],
+         "prototype": true,
+         "description": "Archive figée de la v0.6.2, juste avant la v0.7 : 20 mots simples au singulier, l’indice 3 des étapes 1 et 8 donne la 1re et la 2e lettre.",
+         "capture": "shots/entite-mallette-v062.webp",
+         "format": "portrait",
+         "ajoute": "2026-12-01",
+         "categorie": "prototypes",
          "version": "0.6.2"
       },
       {
