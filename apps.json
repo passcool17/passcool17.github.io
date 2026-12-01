@@ -12,12 +12,12 @@
             "2D"
          ],
          "prototype": false,
-         "description": "Douze étapes pour désamorcer la mallette, au plan de la vraie valise imprimée en 3D : deux trappes (A, B), deux serrures (I, II), un Simon à notes, un labyrinthe dans le noir avec un mur qui peut bouger, un clavier qui se bloque après un faux code, les clés cachées derrière les trappes, et un « mot mêlé » sur cinq molettes KY-040.",
+         "description": "Douze étapes pour désamorcer la mallette, dans un ordre qui change à chaque partie, au plan de la vraie valise imprimée en 3D : deux trappes (A, B), deux serrures (I, II), un Simon à notes avec un tour à l’envers, un labyrinthe dans le noir, des câbles à brancher selon des règles, un code à trouver, un « mot mêlé » et une devinette sur cinq molettes KY-040. À la fin : ton temps et tes indices.",
          "capture": "shots/entite-mallette.webp",
          "format": "portrait",
          "ajoute": "2026-11-20",
          "categorie": "jeux-apps",
-         "version": "0.6.3"
+         "version": "0.7.0"
       },
       {
          "id": "entite-mallette-v062",
