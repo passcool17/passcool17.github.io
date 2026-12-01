@@ -1,6 +1,6 @@
 {
    "version": 1,
-   "mis_a_jour": "2026-11-26",
+   "mis_a_jour": "2026-11-30",
    "projets": [
       {
          "id": "entite-mallette",
@@ -17,6 +17,23 @@
          "format": "portrait",
          "ajoute": "2026-11-20",
          "categorie": "jeux-apps",
+         "version": "0.5.4"
+      },
+      {
+         "id": "entite-mallette-v054",
+         "nom": "La mallette de l’Entité (v0.5.4)",
+         "url": "https://passcool17.github.io/entite-mallette-v054/",
+         "depot": "https://github.com/passcool17/entite-mallette-v054",
+         "type": "jeu",
+         "tags": [
+            "2D"
+         ],
+         "prototype": true,
+         "description": "Archive figée de la v0.5.4, juste avant la v0.6.0 : labyrinthe dans le noir, mur mobile, clavier bloqué, moqueries après la voix, correctif du filet Simon.",
+         "capture": "shots/entite-mallette-v054.webp",
+         "format": "portrait",
+         "ajoute": "2026-11-30",
+         "categorie": "prototypes",
          "version": "0.5.4"
       },
       {
