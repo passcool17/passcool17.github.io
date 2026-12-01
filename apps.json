@@ -271,7 +271,7 @@
       },
       {
          "id": "tamagotchi-elon-man",
-         "nom": "Tamagotchi Elon Man",
+         "nom": "Tamagotchi Elon Man 2.3",
          "url": "https://passcool17.github.io/tamagotchi-elon-man/",
          "depot": "https://github.com/passcool17/tamagotchi-elon-man",
          "type": "jeu",
@@ -279,12 +279,29 @@
             "2D"
          ],
          "prototype": false,
-         "description": "Prends soin d’Elon Man, dessiné à l’échelle du vrai robot final (print-v2) : tête qui tourne, hoche et penche, 3 écrans OLED derrière la plaque, musique et voix.",
+         "description": "Simulation du plan radar LD2410C → ESP32-S3 : Elon s’endort sans présence (délai réglable, 60 s par défaut) et se réveille avec un « salut » quand tu entres. Haut-parleur dessiné dans le corps, avec une grille qui pulse quand il parle.",
          "capture": "shots/tamagotchi-elon-man.webp",
          "format": "portrait",
          "ajoute": "2026-11-25",
          "categorie": "esp32",
          "statut": "live",
+         "version": "2.3"
+      },
+      {
+         "id": "tamagotchi-elon-man-v2-2",
+         "nom": "Tamagotchi Elon Man — prototype v2.2",
+         "url": "https://passcool17.github.io/tamagotchi-elon-man-v2-2/",
+         "depot": "https://github.com/passcool17/tamagotchi-elon-man-v2-2",
+         "type": "jeu",
+         "tags": [
+            "2D"
+         ],
+         "prototype": true,
+         "description": "Version figée avant la veille par présence. Robot à l’échelle d’après print-v2, plaque ovale, voix, Parler.",
+         "capture": "shots/tamagotchi-elon-man-v2-2.webp",
+         "format": "portrait",
+         "ajoute": "2026-12-01",
+         "categorie": "prototypes",
          "version": "2.2"
       },
       {
