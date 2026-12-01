@@ -1,5 +1,5 @@
 // Portail PassCool — rendu des cartes depuis apps.json (aucune étape de build)
-export const VERSION = '1.3.27';
+export const VERSION = '1.3.28';
 
 const FILTRES = [
   { id: 'tout', label: 'Tout' },
@@ -40,6 +40,7 @@ function carte(p) {
   const tags = el('ul', { class: 'tags', 'aria-label': 'Étiquettes' });
   for (const t of p.tags) tags.append(el('li', { class: 'tag', text: t === 'app' ? 'App' : t === 'éducatif' ? 'Éducatif' : t }));
   if (p.prototype) tags.append(el('li', { class: 'tag proto', text: 'Prototype' }));
+  if (p.version && !p.prototype) tags.append(el('li', { class: 'tag ver', text: `v${p.version}` }));
   if (p.statut) tags.prepend(el('li', { class: `tag statut ${p.statut === 'live' ? 'live' : 'soon'}`, text: p.statut === 'live' ? 'En ligne' : 'Bientôt' }));
   if (!p.url) {
     return el('article', { class: 'card bientot', 'data-id': p.id },
