@@ -20,6 +20,23 @@
          "version": "0.7.0"
       },
       {
+         "id": "entite-mallette-v070",
+         "nom": "La mallette de l’Entité (v0.7.0)",
+         "url": "https://passcool17.github.io/entite-mallette-v070/",
+         "depot": "https://github.com/passcool17/entite-mallette-v070",
+         "type": "jeu",
+         "tags": [
+            "2D"
+         ],
+         "prototype": true,
+         "description": "Archive figée de la v0.7.0, juste avant la v0.7.1 : ordre des étapes variable, un seul niveau moyen, code à trouver, câbles selon des règles, devinette, écoute, écran de fin.",
+         "capture": "shots/entite-mallette-v070.webp",
+         "format": "portrait",
+         "ajoute": "2026-12-01",
+         "categorie": "prototypes",
+         "version": "0.7.0"
+      },
+      {
          "id": "entite-mallette-v062",
          "nom": "La mallette de l’Entité (v0.6.2)",
          "url": "https://passcool17.github.io/entite-mallette-v062/",
