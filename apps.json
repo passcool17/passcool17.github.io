@@ -271,7 +271,7 @@
       },
       {
          "id": "tamagotchi-elon-man",
-         "nom": "Tamagotchi Elon Man 2.3.1",
+         "nom": "Tamagotchi Elon Man 2.3.2",
          "url": "https://passcool17.github.io/tamagotchi-elon-man/",
          "depot": "https://github.com/passcool17/tamagotchi-elon-man",
          "type": "jeu",
@@ -285,7 +285,7 @@
          "ajoute": "2026-11-25",
          "categorie": "esp32",
          "statut": "live",
-         "version": "2.3.1"
+         "version": "2.3.2"
       },
       {
          "id": "tamagotchi-elon-man-v2-2",
