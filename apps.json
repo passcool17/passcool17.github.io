@@ -279,7 +279,7 @@
             "2D"
          ],
          "prototype": false,
-         "description": "Simulation du plan radar LD2410C → ESP32-S3 : Elon s’endort sans présence (délai réglable, 60 s par défaut) et se réveille avec un « salut » quand tu entres. Grille de haut-parleur sur le ventre, avec une grille qui pulse quand il parle.",
+         "description": "Simulation du plan radar LD2410C → ESP32-S3 : Elon s’endort sans présence (délai réglable, 60 s par défaut) et se réveille avec un « salut » quand tu entres. Grille de haut-parleur sur le ventre, qui pulse quand il parle.",
          "capture": "shots/tamagotchi-elon-man.webp",
          "format": "portrait",
          "ajoute": "2026-11-25",
