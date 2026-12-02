@@ -20,6 +20,23 @@
          "version": "0.8.0"
       },
       {
+         "id": "entite-mallette-v075",
+         "nom": "La mallette de l’Entité (v0.7.5)",
+         "url": "https://passcool17.github.io/entite-mallette-v075/",
+         "depot": "https://github.com/passcool17/entite-mallette-v075",
+         "type": "jeu",
+         "tags": [
+            "2D"
+         ],
+         "prototype": true,
+         "description": "Archive figée de la v0.7.5, la dernière de l’ancien parcours en 12 étapes (trappes, serrures, Simon, labyrinthe, câbles, codes, mot mêlé), en français, gardée telle quelle avant la v0.8.0.",
+         "capture": "shots/entite-mallette-v075.webp",
+         "format": "portrait",
+         "ajoute": "2026-12-02",
+         "categorie": "prototypes",
+         "version": "0.7.5"
+      },
+      {
          "id": "entite-mallette-v070",
          "nom": "La mallette de l’Entité (v0.7.0)",
          "url": "https://passcool17.github.io/entite-mallette-v070/",
