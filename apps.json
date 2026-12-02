@@ -1,6 +1,6 @@
 {
    "version": 1,
-   "mis_a_jour": "2026-12-01",
+   "mis_a_jour": "2026-12-02",
    "projets": [
       {
          "id": "entite-mallette",
@@ -12,12 +12,12 @@
             "2D"
          ],
          "prototype": false,
-         "description": "Douze étapes pour désamorcer la mallette, dans un ordre qui change à chaque partie, au plan de la vraie valise imprimée en 3D : deux trappes (A, B), deux serrures (I, II), un Simon à notes avec un tour à l’envers, un labyrinthe dans le noir, des câbles à brancher selon des règles, un code à trouver, un « mot mêlé » et une devinette sur cinq molettes KY-040. À la fin : ton temps et tes indices.",
+         "description": "Douze nouvelles épreuves jouées sur le simulateur 2D de la vraie valise, sous l’œil de l’Entité, avec une seule horloge de 8 minutes : un code à 3 chiffres, deux voix dont une ment, des barrettes à prolonger, des câbles selon des règles, un mot à trouver en 3 essais, des barrettes à retourner, un coffre à l’oreille, un Simon à l’endroit ou à l’envers, le regard de l’œil, une serrure à l’heure juste, le dernier câble et la poignée de main finale. Indices à 3 niveaux. À la fin : ton temps et tes indices. En anglais pour l’instant.",
          "capture": "shots/entite-mallette.webp",
          "format": "portrait",
          "ajoute": "2026-11-20",
          "categorie": "jeux-apps",
-         "version": "0.7.5"
+         "version": "0.8.0"
       },
       {
          "id": "entite-mallette-v070",
