@@ -6,7 +6,7 @@ Le portail de PassCool : tous ses jeux et apps publiés sur GitHub Pages, ses mo
 
 ## État
 
-Version **1.3.47** (2 déc. 2026 : Entité 0.8.2 en ligne, archive v0.8.1 dans Prototypes). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
+Version **1.3.48** (2 déc. 2026 : Entité 0.8.3 en ligne, archive v0.8.2 dans Prototypes). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
 
 ## Ce qu’il y a
 
@@ -84,6 +84,10 @@ Le portail est à la racine de `passcool17.github.io`, donc son service worker a
 5. Accessibilité : nom du logo « PassCool – retour en haut », étiquettes à 6 px de marge.
 6. Héros : « Salut, c’est PassCool. », phrase personnelle, plus de numéros de section, les 3 captures ouvrent leur jeu.
 7. PWA : raccourcis, captures du manifeste, bouton « Installer l’app ».
+
+## Changements 1.3.48
+
+- Carte « La mallette de l’Entité » : version 0.8.3 (11 épreuves, 15 répliques anglaises de base en MP3 ; les indices restent en voix de synthèse). Archive figée de la v0.8.2 ajoutée dans **Prototypes** : https://passcool17.github.io/entite-mallette-v082/. Les archives v0.8.1 à v0.1.5 sont conservées.
 
 ## Changements 1.3.47
 

@@ -12,11 +12,28 @@
         "2D"
       ],
       "prototype": false,
-      "description": "Onze épreuves jouées sur le simulateur 2D de la vraie valise, sous l’œil de l’Entité, avec une seule horloge de 8 minutes : un code à 3 chiffres, des barrettes à prolonger, des câbles selon des règles, un mot à trouver en 3 essais, des barrettes à retourner, un coffre à l’oreille, un Simon à l’endroit ou à l’envers, le regard de l’œil, une serrure à l’heure juste, le dernier câble et la poignée de main finale. Sur le CYD 2, une petite ligne rappelle « # = enter  * = clear ». Indices à 3 niveaux. À la fin : ton temps et tes indices. En anglais pour l’instant.",
+      "description": "Onze épreuves jouées sur le simulateur 2D de la vraie valise, sous l’œil de l’Entité, avec une seule horloge de 8 minutes : un code à 3 chiffres, des barrettes à prolonger, des câbles selon des règles, un mot à trouver en 3 essais, des barrettes à retourner, un coffre à l’oreille, un Simon à l’endroit ou à l’envers, le regard de l’œil, une serrure à l’heure juste, le dernier câble et la poignée de main finale. Sur le CYD 2, une petite ligne rappelle « # = enter  * = clear ». Indices à 3 niveaux. À la fin : ton temps et tes indices. En anglais pour l’instant. Quinze répliques de base sont en MP3 ; les indices restent en voix de synthèse.",
       "capture": "shots/entite-mallette.webp",
       "format": "portrait",
       "ajoute": "2026-11-20",
       "categorie": "jeux-apps",
+      "version": "0.8.3"
+    },
+    {
+      "id": "entite-mallette-v082",
+      "nom": "La mallette de l’Entité (v0.8.2)",
+      "url": "https://passcool17.github.io/entite-mallette-v082/",
+      "depot": "https://github.com/passcool17/entite-mallette-v082",
+      "type": "jeu",
+      "tags": [
+        "2D"
+      ],
+      "prototype": true,
+      "description": "Archive figée de la v0.8.2, onze épreuves (sans le Menteur), le Regard et la Dernière coupe en mono, voix de synthèse, en anglais, gardée telle quelle avant la v0.8.3.",
+      "capture": "shots/entite-mallette-v082.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-02",
+      "categorie": "prototypes",
       "version": "0.8.2"
     },
     {
