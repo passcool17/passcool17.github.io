@@ -1,5 +1,5 @@
 // Portail PassCool_17 — rendu des cartes depuis apps.json (aucune étape de build)
-export const VERSION = '1.3.49';
+export const VERSION = '1.4.0';
 
 const FILTRES = [
   { id: 'tout', label: 'Tout' },
@@ -96,13 +96,43 @@ function initProjets(tous) {
   });
   chips.replaceChildren(...boutons);
 
+  // « Voir plus » : sans recherche ni filtre, chaque section montre ses LIMITE premières cartes.
+  // Avec une recherche ou un filtre, on montre toutes les cartes qui correspondent.
+  const LIMITE = 6;
+  const sections = [
+    { liste: principaux, grille, ouvert: false, nom: 'jeux et apps', ancre: $('#jeux') },
+    { liste: protos, grille: $('#grille-protos'), ouvert: false, nom: 'prototypes', ancre: $('#prototypes') },
+  ];
+  for (const s of sections) {
+    s.bouton = el('button', { type: 'button', class: 'btn alt plus', 'aria-expanded': 'false', 'aria-controls': s.grille.id });
+    s.grille.after(s.bouton);
+    s.bouton.addEventListener('click', () => {
+      const avant = new Set(s.liste.filter((p) => !cartes.get(p.id).hidden));
+      s.ouvert = !s.ouvert; maj();
+      if (s.ouvert) {
+        const premiere = s.liste.find((p) => !avant.has(p.id) && !cartes.get(p.id).hidden);
+        cartes.get(premiere?.id)?.querySelector('a.btn')?.focus();
+      } else { s.ancre.scrollIntoView({ block: 'start' }); s.bouton.focus({ preventScroll: true }); }
+    });
+  }
+  const montrerSection = (s, filtreActif) => {
+    const ok = s.liste.filter((p) => correspond(p, filtre, q.value.trim()));
+    const replie = !filtreActif && !s.ouvert && ok.length >= LIMITE + 2;
+    ok.forEach((p, i) => { cartes.get(p.id).hidden = replie && i >= LIMITE; });
+    for (const p of s.liste) if (!ok.includes(p)) cartes.get(p.id).hidden = true;
+    const peutReplier = !filtreActif && ok.length >= LIMITE + 2;
+    s.bouton.hidden = !peutReplier;
+    s.bouton.setAttribute('aria-expanded', String(!replie));
+    s.bouton.textContent = replie ? `Voir les ${ok.length - LIMITE} autres` : `Voir moins`;
+    return ok.length;
+  };
+
   function maj() {
-    const vus = (liste) => liste.reduce((n, p) => { const ok = correspond(p, filtre, q.value.trim()); cartes.get(p.id).hidden = !ok; return n + ok; }, 0);
-    const n = vus(principaux), np = vus(protos);
+    const filtreActif = filtre !== 'tout' || !!q.value.trim();
+    const n = montrerSection(sections[0], filtreActif), np = montrerSection(sections[1], filtreActif);
     for (const b of boutons) b.setAttribute('aria-pressed', String(b.dataset.filtre === filtre));
     $('#actif').textContent = FILTRES.find((f) => f.id === filtre).label;
-    const marques = principaux.filter((p) => p.prototype && !cartes.get(p.id).hidden).length;
-    const filtreActif = filtre !== 'tout' || q.value.trim();
+    const marques = principaux.filter((p) => p.prototype && correspond(p, filtre, q.value.trim())).length;
     count.replaceChildren();
     if (n) count.append(`${n} ${n > 1 ? 'résultats' : 'résultat'}${marques ? ` · dont ${marques} prototype${marques > 1 ? 's' : ''}` : ''}`);
     if (np && filtreActif) count.append(n ? ' · ' : '', el('a', { href: '#prototypes', text: `${np} dans Prototypes` }));
