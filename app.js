@@ -59,7 +59,7 @@ function carte(p) {
   if (!p.url) {
     return el('article', { class: 'card bientot', 'data-id': p.id },
       el('div', { class: 'frame soon', 'aria-hidden': 'true' }, el('span', { class: 'chipset', text: p.materiel || '' })),
-      el('div', { class: 'body' }, tags, el('h3', { text: p.nom }), el('p', { text: p.description }), el('span', { class: 'pas-encore', text: 'Pas encore en ligne' })));
+      el('div', { class: 'body' }, tags, el('h3', { text: p.nom }), el('p', { class: 'desc', id: `desc-${p.id}`, text: p.description }), el('span', { class: 'pas-encore', text: 'Pas encore en ligne' })));
   }
   const paysage = p.format === 'paysage';
   const img = el('img', { src: p.capture, alt: `Capture d’écran de ${p.nom}`, loading: 'lazy', decoding: 'async', width: paysage ? 720 : 360, height: paysage ? 324 : 800 });
@@ -68,7 +68,28 @@ function carte(p) {
   const extras = (p.liens || []).map((l) => el('a', { class: 'btn alt', href: l.url }, document.createTextNode(l.label)));
   return el('article', { class: `card${paysage ? ' paysage' : ''}`, 'data-id': p.id },
     el('div', { class: 'frame' }, img),
-    el('div', { class: 'body' }, tags, el('h3', { text: p.nom }), el('p', { text: p.description }), btn, ...extras, p.archives && p.archives.length ? versions(p) : null));
+    el('div', { class: 'body' }, tags, el('h3', { text: p.nom }), el('p', { class: 'desc', id: `desc-${p.id}`, text: p.description }), btn, ...extras, p.archives && p.archives.length ? versions(p) : null));
+}
+
+// « Lire plus » : un bouton apparaît seulement sous une description réellement coupée (4 lignes).
+// ResizeObserver remesure à chaque changement de largeur (rotation, redimensionnement).
+function lirePlus() {
+  if (!('ResizeObserver' in window)) return;
+  const mesurer = (d) => {
+    const ouvert = d.classList.contains('ouvert');
+    let b = d.parentElement.querySelector('.lire-plus');
+    const coupe = ouvert || d.scrollHeight > d.clientHeight + 1;
+    if (coupe && !b) {
+      b = el('button', { type: 'button', class: 'lire-plus', 'aria-expanded': 'false', 'aria-controls': d.id, text: 'Lire plus' });
+      b.addEventListener('click', () => {
+        const o = d.classList.toggle('ouvert');
+        b.setAttribute('aria-expanded', String(o)); b.textContent = o ? 'Lire moins' : 'Lire plus';
+      });
+      d.after(b);
+    } else if (!coupe && b) b.remove();
+  };
+  const ro = new ResizeObserver((es) => { for (const e of es) if (e.contentRect.width) mesurer(e.target); });
+  for (const d of document.querySelectorAll('.card .body > p.desc')) ro.observe(d);
 }
 
 // projets = cartes « jeux-apps » (grille principale) + « prototypes » (section Prototypes).
@@ -488,6 +509,7 @@ async function demarrer() {
     initProjets(data.projets.filter((p) => p.categorie !== 'esp32'));
     if (data.suno.lecteur) initLecteur(data.suno.lecteur);
     initEsp32(data.projets, data.esp32);
+    lirePlus();
     $('#nb-projets').textContent = data.projets.filter((p) => p.url).length;
     $('#nb-grok').textContent = data.grok.apps.length;
     $('#nb-chansons').textContent = data.suno.comptes.reduce((n, c) => n + c.chansons, 0);
