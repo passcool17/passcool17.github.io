@@ -88,8 +88,9 @@ function initProjets(tous) {
   grille.replaceChildren(...principaux.map((p) => cartes.get(p.id)));
   $('#grille-protos').replaceChildren(...protos.map((p) => cartes.get(p.id)));
 
+  // Les chiffres des filtres comptent les cartes de la section Jeux et apps (celle où ils sont), selon la recherche en cours.
   const boutons = FILTRES.map((f) => {
-    const n = projets.filter((p) => correspond(p, f.id, '')).length;
+    const n = principaux.filter((p) => correspond(p, f.id, '')).length;
     const b = el('button', { type: 'button', class: 'chip', 'data-filtre': f.id, 'aria-pressed': String(f.id === filtre) }, document.createTextNode(f.label), el('span', { class: 'n', text: String(n) }));
     b.addEventListener('click', () => { filtre = f.id; maj(); });
     return b;
@@ -130,7 +131,10 @@ function initProjets(tous) {
   function maj() {
     const filtreActif = filtre !== 'tout' || !!q.value.trim();
     const n = montrerSection(sections[0], filtreActif), np = montrerSection(sections[1], filtreActif);
-    for (const b of boutons) b.setAttribute('aria-pressed', String(b.dataset.filtre === filtre));
+    for (const b of boutons) {
+      b.setAttribute('aria-pressed', String(b.dataset.filtre === filtre));
+      b.querySelector('.n').textContent = String(principaux.filter((p) => correspond(p, b.dataset.filtre, q.value.trim())).length);
+    }
     $('#actif').textContent = FILTRES.find((f) => f.id === filtre).label;
     const marques = principaux.filter((p) => p.prototype && correspond(p, filtre, q.value.trim())).length;
     count.replaceChildren();
