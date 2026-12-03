@@ -1,4 +1,4 @@
-// Portail PassCool — rendu des cartes depuis apps.json (aucune étape de build)
+// Portail PassCool_17 — rendu des cartes depuis apps.json (aucune étape de build)
 export const VERSION = '1.3.49';
 
 const FILTRES = [
@@ -244,7 +244,7 @@ function initLecteur(lecteur) {
   };
   const majSession = () => {
     if (!('mediaSession' in navigator)) return;
-    navigator.mediaSession.metadata = new MediaMetadata({ title: p().titre, artist: 'PassCool', album: 'Top 5 Suno',
+    navigator.mediaSession.metadata = new MediaMetadata({ title: p().titre, artist: 'PassCool_17', album: 'Top 5 Suno',
       artwork: [{ src: new URL('/' + p().pochette, location.href).href, sizes: '160x160', type: 'image/webp' }] });
   };
   const afficher = (annoncer) => {

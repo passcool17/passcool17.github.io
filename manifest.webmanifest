@@ -1,14 +1,14 @@
 {
-  "name": "PassCool · jeux, apps et musique",
-  "short_name": "PassCool",
-  "description": "Tous les jeux et apps de PassCool, ses apps Grok et sa musique Suno.",
+  "name": "PassCool_17",
+  "short_name": "PC17",
+  "description": "Tous les jeux et apps de PassCool_17, ses apps Grok et sa musique Suno.",
   "lang": "fr-CA",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0f0d0b",
-  "theme_color": "#0f0d0b",
+  "background_color": "#0d1412",
+  "theme_color": "#0d1412",
   "icons": [
     {
       "src": "/icons/icon-192.png",

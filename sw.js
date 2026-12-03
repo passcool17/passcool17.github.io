@@ -3,7 +3,7 @@
 const VERSION = '1.3.49';
 const CACHE = `portail-${VERSION}`;
 const SHELL = ['/', '/index.html', '/app.js', '/apps.json', '/manifest.webmanifest',
-  '/fonts/young-serif-latin.woff2', '/icons/icon-192.png', '/icons/icon-512.png'];
+  '/fonts/young-serif-latin.woff2', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/logo-96.png'];
 let fichiers = new Set(SHELL);
 
 // Précache : la coquille + les captures des sections Jeux/ESP32 + les images Suno.
