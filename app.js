@@ -32,8 +32,22 @@ export function correspond(p, filtre, q) {
   const okFiltre = filtre === 'tout' || (filtre === 'jeu' ? p.type === 'jeu' : filtre === 'app' ? p.type === 'app' : p.tags.includes(filtre));
   if (!okFiltre) return false;
   if (!q) return true;
-  const hay = norm(`${p.nom} ${p.description} ${p.tags.join(' ')} ${p.prototype ? 'prototype' : ''}`);
+  const anciennes = (p.archives || []).map((x) => `v${x.version}`).join(' ');
+  const hay = norm(`${p.nom} ${p.description} ${p.tags.join(' ')} ${p.prototype ? 'prototype' : ''} ${anciennes}`);
   return norm(q).split(/\s+/).filter(Boolean).every((m) => hay.includes(m));
+}
+
+const dateCourte = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('fr-CA', { day: 'numeric', month: 'short', year: 'numeric' });
+
+// Anciennes versions figées d'un projet : liste repliée sous la carte principale (la dernière version).
+function versions(p) {
+  const n = p.archives.length;
+  const lignes = p.archives.map((v) => el('li', {}, el('a', { href: v.url, 'aria-label': `Ouvrir la version ${v.version} de ${p.nom}` },
+    el('span', { class: 'v', text: `v${v.version}` }), el('span', { class: 'd', text: dateCourte(v.ajoute) }), svgIcon('M8 5v14l11-7z'))));
+  return el('details', { class: 'versions' },
+    el('summary', {}, document.createTextNode('Anciennes versions '), el('span', { class: 'n', text: `(${n})` })),
+    el('p', { class: 'note', text: 'Des versions figées, telles qu’elles étaient à leur sortie.' }),
+    el('ul', {}, ...lignes));
 }
 
 function carte(p) {
@@ -54,12 +68,16 @@ function carte(p) {
   const extras = (p.liens || []).map((l) => el('a', { class: 'btn alt', href: l.url }, document.createTextNode(l.label)));
   return el('article', { class: `card${paysage ? ' paysage' : ''}`, 'data-id': p.id },
     el('div', { class: 'frame' }, img),
-    el('div', { class: 'body' }, tags, el('h3', { text: p.nom }), el('p', { text: p.description }), btn, ...extras));
+    el('div', { class: 'body' }, tags, el('h3', { text: p.nom }), el('p', { text: p.description }), btn, ...extras, p.archives && p.archives.length ? versions(p) : null));
 }
 
 // projets = cartes « jeux-apps » (grille principale) + « prototypes » (section Prototypes).
 // La recherche et les filtres s’appliquent aux deux grilles.
-function initProjets(projets) {
+function initProjets(tous) {
+  // Les versions figées (archive_de) ne sont plus des cartes : elles se rangent sous la carte de leur projet.
+  const archivesDe = new Map();
+  for (const p of tous.filter((x) => x.archive_de)) archivesDe.set(p.archive_de, [...(archivesDe.get(p.archive_de) || []), p]);
+  const projets = tous.filter((p) => !p.archive_de).map((p) => (archivesDe.has(p.id) ? { ...p, archives: archivesDe.get(p.id) } : p));
   const grille = $('#grille'), chips = $('#chips'), q = $('#q'), count = $('#count'), vide = $('#vide');
   const params = new URLSearchParams(location.search);
   let filtre = FILTRES.some((f) => f.id === params.get('filtre')) ? params.get('filtre') : 'tout';
@@ -207,7 +225,9 @@ function initSuno(suno) {
 }
 
 function initEsp32(projets, esp) {
-  const liste = projets.filter((p) => p.categorie === 'esp32');
+  const archivesDe = new Map();
+  for (const p of projets.filter((x) => x.archive_de)) archivesDe.set(p.archive_de, [...(archivesDe.get(p.archive_de) || []), p]);
+  const liste = projets.filter((p) => p.categorie === 'esp32' && !p.archive_de).map((p) => (archivesDe.has(p.id) ? { ...p, archives: archivesDe.get(p.id) } : p));
   liste.sort((a, b) => (a.statut === 'live' ? 0 : 1) - (b.statut === 'live' ? 0 : 1));
   $('#grille-esp32').replaceChildren(...liste.map(carte));
   const bloc = (titre, items) => el('div', {}, el('h3', { text: titre }), el('ul', {}, ...items.map((t) => el('li', { text: t }))));
