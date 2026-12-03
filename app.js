@@ -129,7 +129,7 @@ function initProjets(tous) {
     s.bouton = el('button', { type: 'button', class: 'btn alt plus', 'aria-expanded': 'false', 'aria-controls': s.grille.id });
     s.grille.after(s.bouton);
     s.bouton.addEventListener('click', () => {
-      const avant = new Set(s.liste.filter((p) => !cartes.get(p.id).hidden));
+      const avant = new Set(s.liste.filter((p) => !cartes.get(p.id).hidden).map((p) => p.id));
       s.ouvert = !s.ouvert; maj();
       if (s.ouvert) {
         const premiere = s.liste.find((p) => !avant.has(p.id) && !cartes.get(p.id).hidden);

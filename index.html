@@ -270,6 +270,8 @@ html:not(.ancre) .grid>.card:nth-child(n+5){content-visibility:auto;contain-intr
 .dups summary .n{color:var(--muted);font-weight:500}
 .dups .grok{margin:0 16px 4px;border-top:1px solid var(--line)}
 .dups .note{margin:0 16px 12px;color:var(--muted);font-size:.9rem}
+/* petits écrans (≤ 400 px) : le menu tient sans défilement horizontal */
+@media (max-width:400px){.top{gap:4px}.top nav{gap:0}.top nav a{padding:0 5px;font-size:.84rem}.brand{min-width:40px}}
 </style>
 <script src="/app.js" type="module"></script>
 </head>

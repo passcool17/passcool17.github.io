@@ -6,7 +6,7 @@ Le portail de PassCool : tous ses jeux et apps publiés sur GitHub Pages, ses mo
 
 ## État
 
-Version **1.3.49** (3 déc. 2026 : hors ligne plus léger, captures Prototypes mises en cache à la première vue). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
+Version **1.4.0** (3 déc. 2026 : nouvelle image C2 Via, PassCool_17 / PC17, versions regroupées, « Voir plus », « Lire plus »). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
 
 ## Ce qu’il y a
 
@@ -84,6 +84,17 @@ Le portail est à la racine de `passcool17.github.io`, donc son service worker a
 5. Accessibilité : nom du logo « PassCool – retour en haut », étiquettes à 6 px de marge.
 6. Héros : « Salut, c’est PassCool. », phrase personnelle, plus de numéros de section, les 3 captures ouvrent leur jeu.
 7. PWA : raccourcis, captures du manifeste, bouton « Installer l’app ».
+
+## Changements 1.4.0
+
+Sur demande de Pascal (3 déc. 2026, cinq changements visibles) :
+
+- **Image** : logo C2 Via (monogramme PC17, `/workspace/logo-passcool/final-v2/`) pour l'en-tête, la favicon (`icons/favicon-32.png`) et les icônes du manifeste (`icon-192/512`, `icon-180`, `icon-maskable-512`, `logo-96.png`). Nom complet **PassCool_17**, nom court **PC17** (`short_name`). Palette teal `#14c9a8` sur charbon `#0d1412` ; plus aucun orange (contrastes ≥ AA). `tests/make-icons.mjs` est obsolète (il dessinait l'ancienne icône orange).
+- **Versions regroupées** : une carte par projet, la dernière version. Les versions figées sont des entrées de `apps.json` avec `"archive_de": "<id du projet>"` ; elles n'ont plus de carte et se rangent dans « Anciennes versions (N) » sous la carte du projet (Entité : 12, Tamagotchi Elon Man : 4). **Pour archiver une version : ajoute son entrée avec `archive_de`** (catégorie `prototypes`, `version`, `url`, `ajoute` ; capture facultative).
+- **Voir plus** : Jeux et Prototypes montrent leurs 6 premières cartes avec un bouton « Voir les N autres ». Une recherche ou un filtre montre toutes les cartes qui correspondent.
+- **Lire plus** : bouton (48 px) sous une description seulement si elle est vraiment coupée ; remesuré à chaque changement de largeur.
+- **Filtres** : les chiffres des puces comptent les cartes de la section Jeux et apps, selon la recherche en cours (ex. « Tout 28 · Jeux 17 · Apps 11 »).
+- Menu du haut qui tient à 360–375 px de large (restait 17–32 px trop large). À 320 px il dépasse encore de 16 px.
 
 ## Changements 1.3.49
 
