@@ -6,7 +6,7 @@ Le portail de PassCool : tous ses jeux et apps publiés sur GitHub Pages, ses mo
 
 ## État
 
-Version **1.3.48** (2 déc. 2026 : Entité 0.8.3 en ligne, archive v0.8.2 dans Prototypes). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
+Version **1.3.49** (3 déc. 2026 : hors ligne plus léger, captures Prototypes mises en cache à la première vue). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
 
 ## Ce qu’il y a
 
@@ -84,6 +84,14 @@ Le portail est à la racine de `passcool17.github.io`, donc son service worker a
 5. Accessibilité : nom du logo « PassCool – retour en haut », étiquettes à 6 px de marge.
 6. Héros : « Salut, c’est PassCool. », phrase personnelle, plus de numéros de section, les 3 captures ouvrent leur jeu.
 7. PWA : raccourcis, captures du manifeste, bouton « Installer l’app ».
+
+## Changements 1.3.49
+
+- Service worker : le précache passe de 84 fichiers / 1 365 649 o à 59 fichiers / 820 775 o (−40 %). Les captures de la section Prototypes ne sont plus précachées : elles entrent dans le cache à la première vue (cache d'abord, puis réseau). Nouveau nom de cache `portail-1.3.49` : l'ancien est supprimé à l'activation.
+- Les cartes archivées Entité v0.8.0 et v0.8.1 utilisent la capture de la v0.8.2 (les 3 fichiers étaient identiques) ; deux fichiers en double supprimés.
+- Carte Entité : description raccourcie (199 caractères), sans le détail des épreuves ni de l'horloge, qui changent avec la v0.9.
+- Pied de page : « Captures prises entre le 16 nov. et le 2 déc. 2026. »
+- Hors ligne : une capture de Prototypes jamais ouverte en ligne ne s'affiche pas hors ligne.
 
 ## Changements 1.3.48
 

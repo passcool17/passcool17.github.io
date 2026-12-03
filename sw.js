@@ -1,15 +1,18 @@
 // Service worker du portail. Il ne touche QUE les fichiers du portail (liste exacte).
 // Tout le reste (ex. /test-qi/, /wifi-radar/) passe au réseau sans être intercepté.
-const VERSION = '1.3.48';
+const VERSION = '1.3.49';
 const CACHE = `portail-${VERSION}`;
 const SHELL = ['/', '/index.html', '/app.js', '/apps.json', '/manifest.webmanifest',
   '/fonts/young-serif-latin.woff2', '/icons/icon-192.png', '/icons/icon-512.png'];
 let fichiers = new Set(SHELL);
 
+// Précache : la coquille + les captures des sections Jeux/ESP32 + les images Suno.
+// Les captures de la section Prototypes (près de la moitié du poids) ne sont PAS précachées :
+// elles entrent dans le cache à la première vue (voir « fetch » plus bas).
 async function listeComplete() {
   const r = await fetch('/apps.json', { cache: 'reload' });
   const d = await r.clone().json();
-  const extra = [...d.projets.filter((p) => p.capture).map((p) => '/' + p.capture),
+  const extra = [...new Set(d.projets.filter((p) => p.capture && p.categorie !== 'prototypes').map((p) => '/' + p.capture)),
     ...d.suno.comptes.flatMap((c) => [c.avatar, ...c.top.map((t) => t.pochette)]).map((u) => '/' + u)];
   return [...SHELL, ...extra];
 }
@@ -49,8 +52,15 @@ self.addEventListener('fetch', (e) => {
   if (!candidat) return;
   e.respondWith((async () => {
     const liste = await connus();
-    if (!liste.has(p)) return fetch(e.request);
     const c = await caches.open(CACHE);
+    if (!liste.has(p)) {
+      // Capture ou image hors précache (ex. Prototypes) : cache d'abord, sinon réseau, puis on la garde.
+      const deja = await c.match(p);
+      if (deja) return deja;
+      const r = await fetch(e.request);
+      if (r.ok) { c.put(p, r.clone()); fichiers.add(p); }
+      return r;
+    }
     if (p === '/' || p === '/index.html' || p === '/apps.json') {
       try {
         const r = await fetch(e.request);
