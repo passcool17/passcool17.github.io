@@ -6,7 +6,7 @@ Le portail de PassCool : tous ses jeux et apps publiés sur GitHub Pages, ses mo
 
 ## État
 
-Version **1.4.3** (4 déc. 2026 : carte Entité en v0.9.3, archive v0.9.2 dans Prototypes, archive v0.8.3 inchangée). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
+Version **1.4.4** (4 déc. 2026 : carte Entité en v0.9.4, archive v0.9.3 dans Prototypes, archives v0.9.2 et v0.8.3 inchangées). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
 
 ## Ce qu’il y a
 
@@ -85,7 +85,15 @@ Le portail est à la racine de `passcool17.github.io`, donc son service worker a
 6. Héros : « Salut, c’est PassCool. », phrase personnelle, plus de numéros de section, les 3 captures ouvrent leur jeu.
 7. PWA : raccourcis, captures du manifeste, bouton « Installer l’app ».
 
-## Changements 1.4.2
+## Changements 1.4.4
+
+- **La mallette de l’Entité** en Jeux passe en v0.9.4 (audio plus léger, muet retenu, zones tactiles 44 px en paysage dès ~890 px de large). Nouvelle capture WebP 360×800 de l’accueil. Cache de l’app : `entite-mallette-v0.9.4-case`. L’archive **v0.9.3** est ajoutée dans Prototypes (https://passcool17.github.io/entite-mallette-v093/). Les archives v0.9.2 et v0.8.3 restent.
+
+## Changements 1.4.3
+
+- **La mallette de l’Entité** en Jeux passe en v0.9.3. Archive figée de la **v0.9.2** dans Prototypes. L’archive v0.8.3 reste.
+
+
 
 - **La mallette de l’Entité** en Jeux passe en v0.9.2 (correctif des trappes, textes de la clé en croix I+II, pas de socle cristal). Nouvelle capture WebP 360×800 de l’accueil en ligne. Cache de l’app : `entite-mallette-v0.9.2-case`. L’archive **v0.8.3** reste dans Prototypes.
 
