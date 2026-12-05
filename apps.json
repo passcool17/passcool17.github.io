@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mis_a_jour": "2026-12-04",
+  "mis_a_jour": "2026-12-05",
   "projets": [
     {
       "id": "entite-mallette",
@@ -12,11 +12,29 @@
         "2D"
       ],
       "prototype": false,
-      "description": "Dix jeux sur le simulateur 2D de la vraie valise, plus un faux appel, sous l’œil de l’Entité, avec une horloge de 12:00, une consigne à l’écran, de la musique et des voix anglaises temporaires. En anglais pour l’instant.",
+      "description": "Dix jeux sur le simulateur 2D de la vraie valise, plus un faux appel, avec un manuel dans l’application et 119 voix françaises. En français par défaut ; l’anglais reste offert avec ?lang=en.",
       "capture": "shots/entite-mallette.webp",
       "format": "portrait",
       "ajoute": "2026-11-20",
       "categorie": "jeux-apps",
+      "version": "0.9.5"
+    },
+    {
+      "id": "entite-mallette-v094",
+      "nom": "La mallette de l’Entité (v0.9.4)",
+      "url": "https://passcool17.github.io/entite-mallette-v094/",
+      "depot": "https://github.com/passcool17/entite-mallette-v094",
+      "type": "jeu",
+      "tags": [
+        "2D"
+      ],
+      "prototype": true,
+      "description": "Archive figée de la v0.9.4, dix jeux sur le simulateur 2D de la vraie valise, plus un faux appel, horloge de 12:00, musique et voix anglaises temporaires, en anglais, gardée telle quelle avant la v0.9.5.",
+      "capture": "shots/entite-mallette-v094.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-05",
+      "categorie": "prototypes",
+      "archive_de": "entite-mallette",
       "version": "0.9.4"
     },
     {
