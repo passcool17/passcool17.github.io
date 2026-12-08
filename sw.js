@@ -1,10 +1,13 @@
 // Service worker du portail. Il ne touche QUE les fichiers du portail (liste exacte).
 // Tout le reste (ex. /test-qi/, /wifi-radar/) passe au réseau sans être intercepté.
-const VERSION = '1.5.3';
+const VERSION = '1.5.4';
 const CACHE = `portail-${VERSION}`;
-const SHELL = ['/', '/index.html', '/portail.js', '/apps.json', '/manifest.webmanifest',
+const SHELL = ['/', '/index.html', '/portail-app.js', '/apps.json', '/manifest.webmanifest',
   '/fonts/young-serif-latin.woff2', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/logo-96.png'];
 let fichiers = new Set(SHELL);
+// 1.5.4 : le script suit la page. Page, script et données passent par le réseau d’abord (en revérifiant le cache HTTP
+// de GitHub Pages, max-age 600), et ne viennent du cache du SW que hors ligne : jamais une page neuve avec un vieux script.
+const RESEAU_DABORD = new Set(['/', '/index.html', '/portail-app.js', '/apps.json']);
 
 // Précache : la coquille + les captures de toutes les tuiles (Jeux, Applis, ESP32, Prototypes) + les images Suno.
 // Depuis 1.5.1, les 9 captures de Prototypes (environ 120 Ko) sont précachées : le bloc replié doit s’ouvrir hors ligne.
@@ -61,9 +64,9 @@ self.addEventListener('fetch', (e) => {
       if (r.ok) { c.put(p, r.clone()); fichiers.add(p); }
       return r;
     }
-    if (p === '/' || p === '/index.html' || p === '/apps.json') {
+    if (RESEAU_DABORD.has(p)) {
       try {
-        const r = await fetch(e.request);
+        const r = await fetch(p, { cache: 'no-cache' });
         if (r.ok) c.put(p === '/index.html' ? '/' : p, r.clone());
         return r;
       } catch {

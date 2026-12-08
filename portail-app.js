@@ -1,5 +1,5 @@
 // Portail PassCool_17 — rendu des rangées depuis apps.json (aucune étape de build)
-export const VERSION = '1.5.3';
+export const VERSION = '1.5.4';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => {
@@ -182,10 +182,10 @@ function initSuno(suno) {
         el('div', { class: 'nom', text: s.nom }),
         el('div', { class: 'meta', text: meta }),
         el('span', { class: 'date', text: `au ${date(s.date)}` })));
-    $('#top').replaceChildren(...s.top.map((t) => el('li', {}, el('a', { href: t.url, target: '_blank', rel: 'noopener', 'aria-label': `${t.titre}, ${t.ecoutes} écoutes, écouter sur Suno` },
+    $('#top').replaceChildren(...s.top.map((t) => el('li', {}, el('a', { href: t.url, target: '_blank', rel: 'noopener', 'aria-label': `${t.titre}, ${t.ecoutes} ${t.ecoutes === '1' ? 'écoute' : 'écoutes'}, écouter sur Suno` },
       el('span', { class: 'r', text: String(t.rang) }),
       el('img', { src: t.pochette, alt: '', width: 56, height: 56, loading: 'lazy' }),
-      el('span', { class: 't' }, document.createTextNode(t.titre), el('span', { class: 'p', text: `${t.ecoutes} écoutes` })),
+      el('span', { class: 't' }, document.createTextNode(t.titre), el('span', { class: 'p', text: `${t.ecoutes} ${t.ecoutes === '1' ? 'écoute' : 'écoutes'}` })),
       el('span', { class: 'go' }, el('span', { text: 'Écouter sur Suno' }), el('span', { class: 'ext', 'aria-hidden': 'true', text: '↗' }))))))
     const lien = $('#profil-suno'); lien.href = s.profil; lien.target = '_blank'; lien.textContent = `Écouter ${s.pseudo} sur Suno`;
   };

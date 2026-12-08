@@ -6,7 +6,7 @@ Le portail de PassCool : tous ses jeux et apps publiés sur GitHub Pages, ses mo
 
 ## État
 
-Version **1.5.3** (8 déc. 2026 : le lecteur Suno, qui ne fonctionnait plus, est retiré ; voir « Changements 1.5.3 »). Version 1.5.2 (8 déc. 2026 : « Mes montages ESP32 » devient un bloc replié, voir « Changements 1.5.2 »). Version 1.5.1 (8 déc. 2026 : Cours ESP32-S3 en tête des Applis, titres complets, hors ligne des prototypes, typographie ; le lecteur Suno ne peut plus lire les fichiers de Suno, voir « Changements 1.5.1 »). Version 1.5.0 (8 déc. 2026 : refonte « une rangée par catégorie », voir « Changements 1.5.0 »). Version 1.4.11 (7 déc. 2026 : carte Cours ESP32-S3, titre et description bilingue EN/FR). Version 1.4.10 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.1). Version **1.4.9** (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme en v0.3.0 bilingue). Version **1.4.8** (7 déc. 2026 : carte ESP32-S3 Course v1.0.0). Version 1.4.7 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.0). Version 1.4.6 (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme v0.2.0). Version 1.4.5 (5 déc. 2026 : carte Entité en v0.9.5, archive v0.9.4 dans Prototypes, archives v0.9.3 et v0.9.2 inchangées). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
+Version **1.5.4** (8 déc. 2026 : mise à jour d’un ancien client bonne dès le 1er rechargement, voir « Changements 1.5.4 »). Version 1.5.3 (8 déc. 2026 : le lecteur Suno, qui ne fonctionnait plus, est retiré ; voir « Changements 1.5.3 »). Version 1.5.2 (8 déc. 2026 : « Mes montages ESP32 » devient un bloc replié, voir « Changements 1.5.2 »). Version 1.5.1 (8 déc. 2026 : Cours ESP32-S3 en tête des Applis, titres complets, hors ligne des prototypes, typographie ; le lecteur Suno ne peut plus lire les fichiers de Suno, voir « Changements 1.5.1 »). Version 1.5.0 (8 déc. 2026 : refonte « une rangée par catégorie », voir « Changements 1.5.0 »). Version 1.4.11 (7 déc. 2026 : carte Cours ESP32-S3, titre et description bilingue EN/FR). Version 1.4.10 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.1). Version **1.4.9** (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme en v0.3.0 bilingue). Version **1.4.8** (7 déc. 2026 : carte ESP32-S3 Course v1.0.0). Version 1.4.7 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.0). Version 1.4.6 (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme v0.2.0). Version 1.4.5 (5 déc. 2026 : carte Entité en v0.9.5, archive v0.9.4 dans Prototypes, archives v0.9.3 et v0.9.2 inchangées). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
 
 ## Ce qu’il y a
 
@@ -19,7 +19,7 @@ Version **1.5.3** (8 déc. 2026 : le lecteur Suno, qui ne fonctionnait plus, est
 
 | Fichier | Rôle |
 |---|---|
-| `index.html`, `portail.js` | La page (CSS en ligne dans `index.html`). `portail.js` lit `apps.json` et dessine tout d’un coup (les rangées ont une hauteur réservée dans le CSS : rien ne bouge) ; la liste Grok se dessine à la première ouverture de son bloc. Le script a changé de nom en 1.5.0 (`app.js` → `portail.js`) : l’ancien service worker servait l’ancien `app.js` avec la nouvelle page. |
+| `index.html`, `portail-app.js` | La page (CSS en ligne dans `index.html`). `portail-app.js` lit `apps.json` et dessine tout d’un coup (les rangées ont une hauteur réservée dans le CSS : rien ne bouge) ; la liste Grok se dessine à la première ouverture de son bloc. Le script a changé de nom en 1.5.0 (`app.js` → `portail.js`) : l’ancien service worker servait l’ancien `app.js` avec la nouvelle page. |
 | `apps.json` | **Toutes les données** (cartes, ESP32, Grok, Suno). |
 | `shots/` | Captures des cartes (WebP). |
 | `img/` | Avatars et pochettes Suno. |
@@ -88,6 +88,14 @@ Depuis 1.5.0, `tests/e2e.mjs` est réécrit pour les rangées : tuiles par rang�
 5. Accessibilité : nom du logo « PassCool – retour en haut », étiquettes à 6 px de marge.
 6. Héros : « Salut, c’est PassCool. », phrase personnelle, plus de numéros de section, les 3 captures ouvrent leur jeu.
 7. PWA : raccourcis, captures du manifeste, bouton « Installer l’app ».
+
+## Changements 1.5.4
+
+- **Mise à jour d’un ancien client** (bug P2 du Testeur QA sur 1.5.3) : au 1er rechargement après un déploiement, un ancien service worker servait la nouvelle page (réseau d’abord) avec l’ancien `portail.js` (cache d’abord). L’ancien script appelait `initLecteur`, plantait, et la rangée Jeux affichait « Impossible de charger la liste ».
+- Correctif : le script change de nom, `portail.js` devient **`portail-app.js`**. Les anciens SW (1.4.11 `app.js`, 1.5.0 à 1.5.3 `portail.js`) n’interceptent que leur propre liste de fichiers : ils laissent passer `/portail-app.js` vers le réseau. La nouvelle page et le nouveau script arrivent donc toujours ensemble. Un paramètre `?v=` n’aurait rien changé : les anciens SW cherchent dans leur cache par chemin, sans la requête.
+- Dans le nouveau SW, la page, le script et `apps.json` sont réseau d’abord en revérifiant le cache HTTP (`cache: 'no-cache'`), cache du SW seulement hors ligne. `skipWaiting` et `clients.claim` étaient déjà là, les vieux caches `portail-*` sont supprimés à l’activation.
+- Test : `node tests/upgrade.mjs` simule un client 1.5.0, 1.5.2 et 1.5.3 qui passe à la version courante et vérifie le 1er rechargement (45 tuiles, pas d’erreur, pied de page à jour, console vide).
+- Petits défauts : « 1 écoutes » devient « 1 écoute » ; sous-titre de « Ma musique » : « Mes chansons Suno, sur mes deux comptes. Touche un nom pour changer. »
 
 ## Changements 1.5.3
 
