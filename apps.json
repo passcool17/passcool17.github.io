@@ -32,11 +32,11 @@
         "3D"
       ],
       "prototype": false,
-      "description": "App éducative en anglais (français plus tard) pour environ 14 ans : cinq étapes courtes qui montrent pourquoi le tableau périodique a sa forme, avec les blocs, l’ordre de remplissage (aufbau), des orbitales 3D interactives, une loupe pour choisir un élément et des représentations alternatives en spirale et en onde, clairement signalées. Tableau des sources, hors ligne.",
+      "description": "App éducative bilingue (français et anglais, bouton FR/EN) pour environ 14 ans : cinq étapes courtes qui montrent pourquoi le tableau périodique a sa forme, avec les blocs, l’ordre de remplissage (Aufbau, règle de Klechkowski), des orbitales 3D interactives, une loupe pour choisir un élément et des représentations alternatives en spirale et en onde, clairement signalées. Tableau des sources, hors ligne.",
       "capture": "shots/tableau-periodique.webp",
       "format": "portrait",
       "ajoute": "2026-12-07",
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "id": "geometrie-sacree",
