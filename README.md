@@ -6,7 +6,7 @@ Le portail de PassCool : tous ses jeux et apps publiés sur GitHub Pages, ses mo
 
 ## État
 
-Version **1.5.0** (8 déc. 2026 : refonte « une rangée par catégorie », voir « Changements 1.5.0 »). Version 1.4.11 (7 déc. 2026 : carte Cours ESP32-S3, titre et description bilingue EN/FR). Version 1.4.10 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.1). Version **1.4.9** (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme en v0.3.0 bilingue). Version **1.4.8** (7 déc. 2026 : carte ESP32-S3 Course v1.0.0). Version 1.4.7 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.0). Version 1.4.6 (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme v0.2.0). Version 1.4.5 (5 déc. 2026 : carte Entité en v0.9.5, archive v0.9.4 dans Prototypes, archives v0.9.3 et v0.9.2 inchangées). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
+Version **1.5.1** (8 déc. 2026 : Cours ESP32-S3 en tête des Applis, titres complets, hors ligne des prototypes, typographie ; le lecteur Suno ne peut plus lire les fichiers de Suno, voir « Changements 1.5.1 »). Version 1.5.0 (8 déc. 2026 : refonte « une rangée par catégorie », voir « Changements 1.5.0 »). Version 1.4.11 (7 déc. 2026 : carte Cours ESP32-S3, titre et description bilingue EN/FR). Version 1.4.10 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.1). Version **1.4.9** (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme en v0.3.0 bilingue). Version **1.4.8** (7 déc. 2026 : carte ESP32-S3 Course v1.0.0). Version 1.4.7 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.0). Version 1.4.6 (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme v0.2.0). Version 1.4.5 (5 déc. 2026 : carte Entité en v0.9.5, archive v0.9.4 dans Prototypes, archives v0.9.3 et v0.9.2 inchangées). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
 
 ## Ce qu’il y a
 
@@ -88,6 +88,15 @@ Depuis 1.5.0, `tests/e2e.mjs` est réécrit pour les rangées : tuiles par rang�
 5. Accessibilité : nom du logo « PassCool – retour en haut », étiquettes à 6 px de marge.
 6. Héros : « Salut, c’est PassCool. », phrase personnelle, plus de numéros de section, les 3 captures ouvrent leur jeu.
 7. PWA : raccourcis, captures du manifeste, bouton « Installer l’app ».
+
+## Changements 1.5.1
+
+- **Cours ESP32-S3** passe en tête de la rangée Applis (il était le dernier). Il reste seulement dans Applis : la rangée « Mes montages ESP32 » garde ses 5 montages.
+- **Titres de tuile** : jusqu’à 4 lignes au lieu de 2 (4 titres étaient coupés à 412 px). La hauteur réservée de la rangée Applis passe à 394 px.
+- **Hors ligne** : les 9 captures des Prototypes sont précachées à l’installation du service worker (environ 120 Ko de plus). Les captures des anciennes versions restent chargées à la première vue.
+- **Typographie** : `&quot;` littéral de la carte Pilier (apps Grok) corrigé en ″ (avec ′ pour les pieds) ; apostrophes droites françaises → ’ ; espace insécable avant « : ». La recherche ignore ces espaces insécables.
+- **Lecteur Suno** : Suno a fermé ses fichiers audio directs (`cdn1.suno.ai/<id>.mp4` répond 403 « MissingKey », clé signée exigée ; constaté aussi par des utilisateurs de Suno depuis fin août 2026). Ce n’est pas causé par la refonte : le code du lecteur et le service worker n’ont pas changé entre 1.4.11 et 1.5.0, et l’audio vient d’un autre domaine que le service worker ignore. Le second fichier proposé par Suno (`media_urls`, m4a) est chiffré et Chrome ne le lit pas ; l’intégration `suno.com/embed` utilise `audio_url` = « forbidden ». Aucune copie des chansons n’est sur la box. Le lecteur affiche maintenant « Suno ne permet plus de lire ses chansons en dehors de son site. » et un bouton « Écouter sur Suno » (nouvel onglet). Pour rejouer dans le portail, il faudrait des fichiers audio fournis par Pascal (auto-hébergés).
+- **Tests** : le e2e ne remplace plus l’audio par un faux WAV. Il fait une vraie requête et échoue (code 1) si le fichier ne répond pas 200/206 avec un type audio/vidéo. Il vérifie aussi : Cours ESP32-S3 en tête, titres non coupés, typographie, prototypes hors ligne.
 
 ## Changements 1.5.0
 

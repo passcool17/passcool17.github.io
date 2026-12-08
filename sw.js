@@ -1,18 +1,18 @@
 // Service worker du portail. Il ne touche QUE les fichiers du portail (liste exacte).
 // Tout le reste (ex. /test-qi/, /wifi-radar/) passe au réseau sans être intercepté.
-const VERSION = '1.5.0';
+const VERSION = '1.5.1';
 const CACHE = `portail-${VERSION}`;
 const SHELL = ['/', '/index.html', '/portail.js', '/apps.json', '/manifest.webmanifest',
   '/fonts/young-serif-latin.woff2', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/logo-96.png'];
 let fichiers = new Set(SHELL);
 
-// Précache : la coquille + les captures des sections Jeux/ESP32 + les images Suno.
-// Les captures de la section Prototypes (près de la moitié du poids) ne sont PAS précachées :
-// elles entrent dans le cache à la première vue (voir « fetch » plus bas).
+// Précache : la coquille + les captures de toutes les tuiles (Jeux, Applis, ESP32, Prototypes) + les images Suno.
+// Depuis 1.5.1, les 9 captures de Prototypes (environ 120 Ko) sont précachées : le bloc replié doit s’ouvrir hors ligne.
+// Seules les captures des anciennes versions (archives, dans un autre bloc replié) restent chargées à la première vue.
 async function listeComplete() {
   const r = await fetch('/apps.json', { cache: 'reload' });
   const d = await r.clone().json();
-  const extra = [...new Set(d.projets.filter((p) => p.capture && p.categorie !== 'prototypes').map((p) => '/' + p.capture)),
+  const extra = [...new Set(d.projets.filter((p) => p.capture && !p.archive_de).map((p) => '/' + p.capture)),
     ...d.suno.comptes.flatMap((c) => [c.avatar, ...c.top.map((t) => t.pochette)]).map((u) => '/' + u)];
   return [...SHELL, ...extra];
 }

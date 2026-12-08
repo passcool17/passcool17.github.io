@@ -1,5 +1,5 @@
 // Portail PassCool_17 — rendu des rangées depuis apps.json (aucune étape de build)
-export const VERSION = '1.5.0';
+export const VERSION = '1.5.1';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => {
@@ -17,7 +17,7 @@ const svgIcon = (d, cls = '') => {
   s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); if (cls) s.setAttribute('class', cls);
   const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); s.append(p); return s;
 };
-const norm = (s) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+const norm = (s) => s.replace(/[\u00a0\u202f]/g, ' ').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
 // Filtre : 'tout' | 'jeu' | 'app' (type) | '2D' | '3D' | 'éducatif' (tag)
 const FILTRES = ['tout', 'jeu', 'app', '2D', '3D', 'éducatif'];
@@ -224,7 +224,7 @@ function initLecteur(lecteur) {
   const joue = () => enLecture;
   const majBouton = () => {
     boite.classList.toggle('joue', joue());
-    play.setAttribute('aria-label', p().audio ? `${joue() ? 'Pause' : 'Lire'} « ${p().titre} »` : `« ${p().titre} » : pas d’audio public ici`);
+    play.setAttribute('aria-label', p().audio ? `${joue() ? 'Pause' : 'Lire'} « ${p().titre} »` : `« ${p().titre} » : pas d’audio public ici`);
     play.setAttribute('aria-disabled', String(!p().audio));
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = joue() ? 'playing' : 'paused';
   };
@@ -240,7 +240,7 @@ function initLecteur(lecteur) {
     err.hidden = !!p().audio;
     seek.disabled = !p().audio;
     if (!p().audio) err.replaceChildren(document.createTextNode('Suno ne rend pas cette chanson publique en dehors de son site. '), el('a', { href: p().url, rel: 'noopener', text: 'L’écouter sur Suno' }));
-    if (annoncer) $('#pl-live').textContent = `Chanson ${i + 1} sur ${n} : ${p().titre}`;
+    if (annoncer) $('#pl-live').textContent = `Chanson ${i + 1} sur ${n} : ${p().titre}`;
     majTemps(); majBouton();
   };
   const charger = () => {
@@ -283,8 +283,9 @@ function initLecteur(lecteur) {
     }
     enLecture = false; boite.classList.remove('charge');
     majTemps(); majBouton();
-    err.replaceChildren(document.createTextNode(navigator.onLine === false ? 'Pas de connexion : la chanson ne peut pas se lancer. Réessaie une fois en ligne, ou ' : 'Cette chanson ne se lance pas ici. Réessaie, ou '),
-      el('a', { href: p().url, rel: 'noopener', text: 'écoute-la sur Suno' }), document.createTextNode('.'));
+    // Suno a fermé ses fichiers audio directs (403 « MissingKey », déc. 2026) : on le dit et on propose la chanson sur Suno, en bouton.
+    err.replaceChildren(document.createTextNode(navigator.onLine === false ? 'Pas de connexion\u00a0: la chanson ne peut pas se lancer. Vérifie ta connexion.' : 'Suno ne permet plus de lire ses chansons en dehors de son site.'),
+      el('a', { class: 'btn alt pl-suno', href: p().url, rel: 'noopener', target: '_blank', text: 'Écouter sur Suno' }));
     err.hidden = false;
   };
   const lire = () => {

@@ -21,6 +21,27 @@
       "version": "0.9.5"
     },
     {
+      "id": "esp32-course",
+      "nom": "Cours ESP32-S3",
+      "url": "https://passcool17.github.io/esp32-course/",
+      "depot": "https://github.com/passcool17/esp32-course",
+      "categorie": "jeux-apps",
+      "type": "app",
+      "tags": [
+        "app",
+        "éducatif",
+        "3D",
+        "ESP32"
+      ],
+      "prototype": false,
+      "description": "Cours ESP32-S3 bilingue (EN/FR) : une carte ESP32-S3 DevKitC-1 en 3D à faire tourner, à démonter et à remonter, des leçons, des missions Wokwi et un établi de câblage où l’on pose les fils au doigt. L’établi vérifie le montage (mauvais GPIO, GND manquant, servo sur 3,3 V…) puis joue la mission : ce n’est pas un émulateur de code. Cinq missions, dont le cou et l’œil OLED d’Elon Man.",
+      "court": "Cours ESP32-S3 bilingue : carte 3D, missions et établi.",
+      "capture": "shots/esp32-course.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-07",
+      "version": "1.0.0"
+    },
+    {
       "id": "tableau-periodique",
       "nom": "Pourquoi le tableau périodique a cette forme",
       "url": "https://passcool17.github.io/tableau-periodique/",
@@ -33,7 +54,7 @@
         "3D"
       ],
       "prototype": false,
-      "description": "App éducative bilingue (français et anglais, bouton FR/EN) pour environ 14 ans : cinq étapes courtes qui montrent pourquoi le tableau périodique a sa forme, avec les blocs, l’ordre de remplissage (Aufbau, règle de Klechkowski), des orbitales 3D interactives, une loupe pour choisir un élément et des représentations alternatives en spirale et en onde, clairement signalées. Tableau des sources, hors ligne.",
+      "description": "App éducative bilingue (français et anglais, bouton FR/EN) pour environ 14 ans : cinq étapes courtes qui montrent pourquoi le tableau périodique a sa forme, avec les blocs, l’ordre de remplissage (Aufbau, règle de Klechkowski), des orbitales 3D interactives, une loupe pour choisir un élément et des représentations alternatives en spirale et en onde, clairement signalées. Tableau des sources, hors ligne.",
       "court": "Pourquoi le tableau périodique a cette forme, en 5 étapes.",
       "capture": "shots/tableau-periodique.webp",
       "format": "portrait",
@@ -54,7 +75,7 @@
         "son"
       ],
       "prototype": false,
-      "description": "App interactive en français : cercle de Rodin (mod 9), tore musical, Merkaba et solides de Platon en 3D, pentacles de Salomon à la règle et au compas, lettres THEATRE/EARTH/HEART/AETHER, effet tunnel du Soleil et méditation guidée. Chaque module montre ce qui se confirme à côté de la lecture symbolique. Sons générés en direct, hors ligne.",
+      "description": "App interactive en français : cercle de Rodin (mod 9), tore musical, Merkaba et solides de Platon en 3D, pentacles de Salomon à la règle et au compas, lettres THEATRE/EARTH/HEART/AETHER, effet tunnel du Soleil et méditation guidée. Chaque module montre ce qui se confirme à côté de la lecture symbolique. Sons générés en direct, hors ligne.",
       "court": "Cercle de Rodin, tore, Merkaba et solides en 3D.",
       "capture": "shots/geometrie-sacree.webp",
       "format": "portrait",
@@ -215,7 +236,7 @@
         "2D"
       ],
       "prototype": true,
-      "description": "Archive figée de la v0.7.0, juste avant la v0.7.1 : ordre des étapes variable, un seul niveau moyen, code à trouver, câbles selon des règles, devinette, écoute, écran de fin.",
+      "description": "Archive figée de la v0.7.0, juste avant la v0.7.1 : ordre des étapes variable, un seul niveau moyen, code à trouver, câbles selon des règles, devinette, écoute, écran de fin.",
       "capture": "shots/entite-mallette-v070.webp",
       "format": "portrait",
       "ajoute": "2026-12-01",
@@ -233,7 +254,7 @@
         "2D"
       ],
       "prototype": true,
-      "description": "Archive figée de la v0.6.2, juste avant la v0.7 : 20 mots simples au singulier, l’indice 3 des étapes 1 et 8 donne la 1re et la 2e lettre.",
+      "description": "Archive figée de la v0.6.2, juste avant la v0.7 : 20 mots simples au singulier, l’indice 3 des étapes 1 et 8 donne la 1re et la 2e lettre.",
       "capture": "shots/entite-mallette-v062.webp",
       "format": "portrait",
       "ajoute": "2026-12-01",
@@ -251,7 +272,7 @@
         "2D"
       ],
       "prototype": true,
-      "description": "Archive figée de la v0.5.4, juste avant la v0.6.0 : labyrinthe dans le noir, mur mobile, clavier bloqué, moqueries après la voix, correctif du filet Simon.",
+      "description": "Archive figée de la v0.5.4, juste avant la v0.6.0 : labyrinthe dans le noir, mur mobile, clavier bloqué, moqueries après la voix, correctif du filet Simon.",
       "capture": "shots/entite-mallette-v054.webp",
       "format": "portrait",
       "ajoute": "2026-11-30",
@@ -269,7 +290,7 @@
         "2D"
       ],
       "prototype": true,
-      "description": "Archive figée de la v0.4.0, au plan d’impression v0.8, juste avant la refonte des jeux v0.5 : deux trappes A B, deux serrures I II, cinq molettes KY-040 en ligne, n° de série à lettres sur les molettes.",
+      "description": "Archive figée de la v0.4.0, au plan d’impression v0.8, juste avant la refonte des jeux v0.5 : deux trappes A B, deux serrures I II, cinq molettes KY-040 en ligne, n° de série à lettres sur les molettes.",
       "capture": "shots/entite-mallette-v040.webp",
       "format": "portrait",
       "ajoute": "2026-11-25",
@@ -287,7 +308,7 @@
         "2D"
       ],
       "prototype": true,
-      "description": "Archive figée de la v0.3.2, juste avant la refonte v0.4 : trois trappes, trois serrures, cinq molettes KY-040, Simon sur cinq barrettes LED, 25 voix v0.3.",
+      "description": "Archive figée de la v0.3.2, juste avant la refonte v0.4 : trois trappes, trois serrures, cinq molettes KY-040, Simon sur cinq barrettes LED, 25 voix v0.3.",
       "capture": "shots/entite-mallette-v032.webp",
       "format": "portrait",
       "ajoute": "2026-11-25",
@@ -305,7 +326,7 @@
         "2D"
       ],
       "prototype": true,
-      "description": "Archive figée de la v0.2.6a, juste avant la refonte v0.3 : n° de série sur le CYD 2, barre de 32 LED, 12 étapes.",
+      "description": "Archive figée de la v0.2.6a, juste avant la refonte v0.3 : n° de série sur le CYD 2, barre de 32 LED, 12 étapes.",
       "capture": "shots/entite-mallette-v026a.webp",
       "format": "portrait",
       "ajoute": "2026-11-25",
@@ -323,7 +344,7 @@
         "2D"
       ],
       "prototype": true,
-      "description": "Archive figée de la v0.1.6 : 12 étapes d’énigmes de logique visuelle, 8 minutes, voix Piper.",
+      "description": "Archive figée de la v0.1.6 : 12 étapes d’énigmes de logique visuelle, 8 minutes, voix Piper.",
       "capture": "shots/entite-mallette-v016.webp",
       "format": "portrait",
       "ajoute": "2026-11-23",
@@ -341,7 +362,7 @@
         "2D"
       ],
       "prototype": true,
-      "description": "Archive figée de la v0.1.5 : 12 étapes, 8 minutes, voix ElevenLabs.",
+      "description": "Archive figée de la v0.1.5 : 12 étapes, 8 minutes, voix ElevenLabs.",
       "capture": "shots/entite-mallette-v015.webp",
       "format": "portrait",
       "ajoute": "2026-11-23",
@@ -359,8 +380,8 @@
         "3D"
       ],
       "prototype": false,
-      "description": "Une mallette orange piégée en 3D, cinq modules : un désamorceur la manipule, un expert lit le manuel.",
-      "court": "Une mallette piégée en 3D : un désamorceur, un expert.",
+      "description": "Une mallette orange piégée en 3D, cinq modules : un désamorceur la manipule, un expert lit le manuel.",
+      "court": "Une mallette piégée en 3D : un désamorceur, un expert.",
       "capture": "shots/defuse-mallette.webp",
       "format": "portrait",
       "ajoute": "2026-11-17",
@@ -378,7 +399,7 @@
         "éducatif"
       ],
       "prototype": false,
-      "description": "Neuf fiches claires en français pour les familles et les proches, avec illustrations : causes génétiques, symptômes, prise en charge, vivre avec, FAQ. Recherche, lexique, quiz et tableau de toutes les sources. Hors ligne, sans conseil médical personnalisé.",
+      "description": "Neuf fiches claires en français pour les familles et les proches, avec illustrations : causes génétiques, symptômes, prise en charge, vivre avec, FAQ. Recherche, lexique, quiz et tableau de toutes les sources. Hors ligne, sans conseil médical personnalisé.",
       "court": "Neuf fiches claires sur l’insensibilité à la douleur.",
       "capture": "shots/analgesie-congenitale.webp",
       "format": "portrait",
@@ -397,7 +418,7 @@
         "éducatif"
       ],
       "prototype": false,
-      "description": "Huit sections en français pour comprendre ce que l’effet placebo peut faire et ne peut pas faire : mécanismes dans le cerveau, preuves par domaine, placebos ouverts, limites et éthique. Lexique, quiz, favoris, progression et 42 sources vérifiées. Hors ligne, sans conseil médical.",
+      "description": "Huit sections en français pour comprendre ce que l’effet placebo peut faire et ne peut pas faire : mécanismes dans le cerveau, preuves par domaine, placebos ouverts, limites et éthique. Lexique, quiz, favoris, progression et 42 sources vérifiées. Hors ligne, sans conseil médical.",
       "court": "Ce que l’effet placebo peut et ne peut pas faire.",
       "capture": "shots/effet-placebo.webp",
       "format": "portrait",
@@ -433,7 +454,7 @@
         "app"
       ],
       "prototype": false,
-      "description": "Détection de présence par Wi-Fi (ESP-CSI) : un ESP32 classique (CP2102) et l’app sur le téléphone. Le microprogramme 1.1 ajoute écran OLED, buzzer et détecteur PIR.",
+      "description": "Détection de présence par Wi-Fi (ESP-CSI) : un ESP32 classique (CP2102) et l’app sur le téléphone. Le microprogramme 1.1 ajoute écran OLED, buzzer et détecteur PIR.",
       "court": "Détecte une présence par Wi-Fi avec un ESP32.",
       "capture": "shots/wifi-radar.webp",
       "format": "portrait",
@@ -479,7 +500,7 @@
         "2D"
       ],
       "prototype": false,
-      "description": "Simulation du plan radar LD2410C → ESP32-S3 : Elon s’endort sans présence (délai réglable, 60 s par défaut) et se réveille avec un « salut » quand tu entres. Grille de haut-parleur sur le ventre, qui pulse quand il parle.",
+      "description": "Simulation du plan radar LD2410C → ESP32-S3 : Elon s’endort sans présence (délai réglable, 60 s par défaut) et se réveille avec un « salut » quand tu entres. Grille de haut-parleur sur le ventre, qui pulse quand il parle.",
       "court": "Elon s’endort sans présence et salue à ton retour.",
       "capture": "shots/tamagotchi-elon-man.webp",
       "format": "portrait",
@@ -516,7 +537,7 @@
         "2D"
       ],
       "prototype": true,
-      "description": "Version figée v2.1 : formes du robot elon-man d’origine, plaque de visage à découpes, 3 OLED.",
+      "description": "Version figée v2.1 : formes du robot elon-man d’origine, plaque de visage à découpes, 3 OLED.",
       "capture": "shots/tamagotchi-elon-man-v2-1.webp",
       "format": "portrait",
       "ajoute": "2026-11-26",
@@ -534,7 +555,7 @@
         "2D"
       ],
       "prototype": true,
-      "description": "Version figée de la v2.0.1 : réplique 2D du robot print-v1, tête en dôme, 3 écrans OLED 128x64 horizontaux, servos pan/hochement/roulis, cerveau démo + passerelle PC.",
+      "description": "Version figée de la v2.0.1 : réplique 2D du robot print-v1, tête en dôme, 3 écrans OLED 128x64 horizontaux, servos pan/hochement/roulis, cerveau démo + passerelle PC.",
       "capture": "shots/tamagotchi-elon-man-v2.webp",
       "format": "portrait",
       "ajoute": "2026-11-26",
@@ -552,7 +573,7 @@
         "2D"
       ],
       "prototype": true,
-      "description": "La première version figée : prends soin d’Elon Man (nourrir, jouer, dormir, nettoyer), visage pixel sur écran rond, musique et 14 répliques vocales.",
+      "description": "La première version figée : prends soin d’Elon Man (nourrir, jouer, dormir, nettoyer), visage pixel sur écran rond, musique et 14 répliques vocales.",
       "capture": "shots/tamagotchi-elon-man-v1.webp",
       "format": "portrait",
       "ajoute": "2026-11-25",
@@ -570,7 +591,7 @@
         "3D"
       ],
       "prototype": false,
-      "description": "Enquêteur fictif sur un site de recherche secret : les preuves sont des extraits réels du plan BAASS de 2008.",
+      "description": "Enquêteur fictif sur un site de recherche secret : les preuves sont des extraits réels du plan BAASS de 2008.",
       "court": "Enquête sur un site secret, avec le vrai plan BAASS.",
       "capture": "shots/dossier-baass-3d.webp",
       "format": "portrait",
@@ -596,7 +617,7 @@
     },
     {
       "id": "dossier-baass-duel",
-      "nom": "Dossier BAASS : Duel",
+      "nom": "Dossier BAASS : Duel",
       "url": "https://passcool17.github.io/dossier-baass-duel/",
       "depot": "https://github.com/passcool17/dossier-baass-duel",
       "type": "jeu",
@@ -604,8 +625,8 @@
         "2D"
       ],
       "prototype": false,
-      "description": "Jeu de cartes solo : l’Enquête affronte le Secret DIA. Chaque carte cite le plan BAASS de 2008.",
-      "court": "Cartes solo : l’Enquête contre le Secret DIA.",
+      "description": "Jeu de cartes solo : l’Enquête affronte le Secret DIA. Chaque carte cite le plan BAASS de 2008.",
+      "court": "Cartes solo : l’Enquête contre le Secret DIA.",
       "capture": "shots/dossier-baass-duel.webp",
       "format": "portrait",
       "ajoute": "2026-11-16",
@@ -621,7 +642,7 @@
         "2D"
       ],
       "prototype": false,
-      "description": "Jeu solo de cartes et de plateau : rassemble un dossier de divulgation à partir du vrai plan BAASS de 2008.",
+      "description": "Jeu solo de cartes et de plateau : rassemble un dossier de divulgation à partir du vrai plan BAASS de 2008.",
       "court": "Jeu solo de cartes et de plateau sur le plan BAASS.",
       "capture": "shots/dossier-baass.webp",
       "format": "portrait",
@@ -639,7 +660,7 @@
         "app"
       ],
       "prototype": false,
-      "description": "Unité fictive modernisée en simulation 3D : pièces, étiquettes et vue éclatée.",
+      "description": "Unité fictive modernisée en simulation 3D : pièces, étiquettes et vue éclatée.",
       "court": "Unité C204 modernisée en 3D, avec vue éclatée.",
       "capture": "shots/c204-2026.webp",
       "format": "portrait",
@@ -657,7 +678,7 @@
         "app"
       ],
       "prototype": false,
-      "description": "Simulation 3D de l’unité C204 : pièces, étiquettes, distances et vue éclatée.",
+      "description": "Simulation 3D de l’unité C204 : pièces, étiquettes, distances et vue éclatée.",
       "court": "Simulation 3D de l’unité C204 et de ses pièces.",
       "capture": "shots/titor-c204.webp",
       "format": "portrait",
@@ -675,7 +696,7 @@
         "éducatif"
       ],
       "prototype": false,
-      "description": "Deviens le Logic Theorist de 1956 : prouve 12 théorèmes des Principia et fais pousser un jardin zen.",
+      "description": "Deviens le Logic Theorist de 1956 : prouve 12 théorèmes des Principia et fais pousser un jardin zen.",
       "court": "Deviens le Logic Theorist et prouve 12 théorèmes.",
       "capture": "shots/atelier-preuves.webp",
       "format": "portrait",
@@ -709,8 +730,8 @@
         "2D"
       ],
       "prototype": true,
-      "description": "Bombe fictive à quatre faces, cinq minutes : les indices sont cachés sur les autres faces.",
-      "court": "Bombe à quatre faces : les indices sont ailleurs.",
+      "description": "Bombe fictive à quatre faces, cinq minutes : les indices sont cachés sur les autres faces.",
+      "court": "Bombe à quatre faces : les indices sont ailleurs.",
       "capture": "shots/desamorce.webp",
       "format": "portrait",
       "ajoute": "2026-11-16",
@@ -727,7 +748,7 @@
         "éducatif"
       ],
       "prototype": false,
-      "description": "Vérifier un raisonnement : validité d’un argument, table de vérité, analyse.",
+      "description": "Vérifier un raisonnement : validité d’un argument, table de vérité, analyse.",
       "court": "Vérifie un raisonnement avec des tables de vérité.",
       "capture": "shots/logic-lab-camille.webp",
       "format": "portrait",
@@ -762,8 +783,8 @@
         "3D"
       ],
       "prototype": true,
-      "description": "Déduction en 3D : câbles, anneaux et séquence de libération du noyau. Douze dossiers.",
-      "court": "Casse-tête 3D : câbles, anneaux et douze dossiers.",
+      "description": "Déduction en 3D : câbles, anneaux et séquence de libération du noyau. Douze dossiers.",
+      "court": "Casse-tête 3D : câbles, anneaux et douze dossiers.",
       "capture": "shots/coffret-futuriste.webp",
       "format": "portrait",
       "ajoute": "2026-11-16",
@@ -848,7 +869,7 @@
         "app"
       ],
       "prototype": false,
-      "description": "Remplace les cartes Plan, Complot et Tactiques de l’automate solo d’Everdell : Silverfrost.",
+      "description": "Remplace les cartes Plan, Complot et Tactiques de l’automate solo d’Everdell : Silverfrost.",
       "court": "Cartes de remplacement pour l’automate d’Everdell.",
       "capture": "shots/pat-cognefoudre.webp",
       "format": "portrait",
@@ -865,8 +886,8 @@
         "app"
       ],
       "prototype": false,
-      "description": "Coach pour la planche à pompes 21 en 1 : test, plan de 7 jours, séance guidée, minuteur et suivi.",
-      "court": "Coach de planche à pompes : test, plan de 7 jours.",
+      "description": "Coach pour la planche à pompes 21 en 1 : test, plan de 7 jours, séance guidée, minuteur et suivi.",
+      "court": "Coach de planche à pompes : test, plan de 7 jours.",
       "capture": "shots/planche-pompes.webp",
       "format": "portrait",
       "ajoute": "2026-11-16",
@@ -882,7 +903,7 @@
         "app"
       ],
       "prototype": false,
-      "description": "Guide pratique pour le rhume et la grippe : protocole, plantes, préparations et suivi des symptômes.",
+      "description": "Guide pratique pour le rhume et la grippe : protocole, plantes, préparations et suivi des symptômes.",
       "court": "Guide pratique pour le rhume et la grippe.",
       "capture": "shots/combat-le-rhume.webp",
       "format": "portrait",
@@ -899,7 +920,7 @@
         "3D"
       ],
       "prototype": false,
-      "description": "RPG d’action en voxels dans un Québec satirique et fictif : tuques, cônes et nids-de-poule.",
+      "description": "RPG d’action en voxels dans un Québec satirique et fictif : tuques, cônes et nids-de-poule.",
       "court": "RPG d’action en voxels dans un Québec satirique.",
       "capture": "shots/voxelle-quebec.webp",
       "format": "portrait",
@@ -916,7 +937,7 @@
         "3D"
       ],
       "prototype": false,
-      "description": "Survie par vagues à la première personne dans un Québec néon : trance, tuques et formulaires.",
+      "description": "Survie par vagues à la première personne dans un Québec néon : trance, tuques et formulaires.",
       "court": "Survie par vagues dans un Québec néon.",
       "capture": "shots/remparts-neon.webp",
       "format": "paysage",
@@ -925,7 +946,7 @@
     },
     {
       "id": "la-tribu",
-      "nom": "LA TRIBU : contre le tramway du maire",
+      "nom": "LA TRIBU : contre le tramway du maire",
       "url": "https://passcool17.github.io/la-tribu/",
       "depot": "https://github.com/passcool17/la-tribu",
       "type": "jeu",
@@ -933,7 +954,7 @@
         "2D"
       ],
       "prototype": false,
-      "description": "Tower defense satirique en pixel art : place les citoyens pour arrêter le chantier du tramway.",
+      "description": "Tower defense satirique en pixel art : place les citoyens pour arrêter le chantier du tramway.",
       "court": "Tower defense satirique contre le chantier du tramway.",
       "capture": "shots/la-tribu.webp",
       "format": "paysage",
@@ -951,7 +972,7 @@
       ],
       "prototype": false,
       "description": "Beat-em-up rétro, satire politique canadienne fictive. Camionneur, Reporter et autres héros.",
-      "court": "Beat-em-up rétro : satire politique canadienne.",
+      "court": "Beat-em-up rétro : satire politique canadienne.",
       "capture": "shots/true-north-dragons.webp",
       "format": "paysage",
       "ajoute": "2026-11-16",
@@ -967,8 +988,8 @@
         "2D"
       ],
       "prototype": true,
-      "description": "RPG tactique sombre à la Darkest Dungeon : quatre héros, trois donjons, combats au tour par tour.",
-      "court": "RPG tactique sombre : quatre héros, trois donjons.",
+      "description": "RPG tactique sombre à la Darkest Dungeon : quatre héros, trois donjons, combats au tour par tour.",
+      "court": "RPG tactique sombre : quatre héros, trois donjons.",
       "capture": "shots/abime-apocalypse.webp",
       "format": "paysage",
       "ajoute": "2026-11-16",
@@ -984,8 +1005,8 @@
         "3D"
       ],
       "prototype": true,
-      "description": "RPG 2.5D façon Final Fantasy classique, en français québécois : le village de départ.",
-      "court": "RPG 2.5D en français québécois : le village de départ.",
+      "description": "RPG 2.5D façon Final Fantasy classique, en français québécois : le village de départ.",
+      "court": "RPG 2.5D en français québécois : le village de départ.",
       "capture": "shots/babel-rpg.webp",
       "format": "portrait",
       "ajoute": "2026-11-16",
@@ -1010,7 +1031,7 @@
     },
     {
       "id": "pendragon-aventure",
-      "nom": "Merlin : Les Brumes de Bretagne",
+      "nom": "Merlin : Les Brumes de Bretagne",
       "url": "https://passcool17.github.io/pendragon-aventure/",
       "depot": "https://github.com/passcool17/pendragon-aventure",
       "type": "jeu",
@@ -1035,7 +1056,7 @@
         "2D"
       ],
       "prototype": true,
-      "description": "Casse-tête de diagnostic sur une mallette fictive : voyants, douze configurations, carnet logique.",
+      "description": "Casse-tête de diagnostic sur une mallette fictive : voyants, douze configurations, carnet logique.",
       "court": "Casse-tête de diagnostic sur une mallette fictive.",
       "capture": "shots/desamorcage-diagnostic.webp",
       "format": "portrait",
@@ -1069,33 +1090,12 @@
         "app"
       ],
       "prototype": false,
-      "description": "Joue à Scythe contre 1 à 3 Automates : l’app pioche et explique les cartes en français.",
+      "description": "Joue à Scythe contre 1 à 3 Automates : l’app pioche et explique les cartes en français.",
       "court": "Joue à Scythe contre 1 à 3 Automates.",
       "capture": "shots/scythe-automa.webp",
       "format": "portrait",
       "ajoute": "2026-11-16",
       "categorie": "jeux-apps"
-    },
-    {
-      "id": "esp32-course",
-      "nom": "Cours ESP32-S3",
-      "url": "https://passcool17.github.io/esp32-course/",
-      "depot": "https://github.com/passcool17/esp32-course",
-      "categorie": "jeux-apps",
-      "type": "app",
-      "tags": [
-        "app",
-        "éducatif",
-        "3D",
-        "ESP32"
-      ],
-      "prototype": false,
-      "description": "Cours ESP32-S3 bilingue (EN/FR) : une carte ESP32-S3 DevKitC-1 en 3D à faire tourner, à démonter et à remonter, des leçons, des missions Wokwi et un établi de câblage où l’on pose les fils au doigt. L’établi vérifie le montage (mauvais GPIO, GND manquant, servo sur 3,3 V…) puis joue la mission : ce n’est pas un émulateur de code. Cinq missions, dont le cou et l’œil OLED d’Elon Man.",
-      "court": "Cours ESP32-S3 bilingue : carte 3D, missions et établi.",
-      "capture": "shots/esp32-course.webp",
-      "format": "portrait",
-      "ajoute": "2026-12-07",
-      "version": "1.0.0"
     },
     {
       "id": "vita",
@@ -1125,7 +1125,7 @@
         "3D"
       ],
       "prototype": true,
-      "description": "Escape room en première personne : une pièce par partie, trois ambiances, Pat comme guide.",
+      "description": "Escape room en première personne : une pièce par partie, trois ambiances, Pat comme guide.",
       "court": "Escape room en première personne, avec Pat comme guide.",
       "capture": "shots/pat-escape.webp",
       "format": "portrait",
@@ -1186,31 +1186,31 @@
       {
         "nom": "Dossier BAASS · 3D",
         "hote": "passcool17.github.io",
-        "description": "Dossier BAASS : jeu 3D. Tu explores un site de recherche fictif et tu recueilles des extraits réels du plan BAASS de décembre 2008. Plan de recherche, pas une preuve ; histoire fictive.",
+        "description": "Dossier BAASS : jeu 3D. Tu explores un site de recherche fictif et tu recueilles des extraits réels du plan BAASS de décembre 2008. Plan de recherche, pas une preuve ; histoire fictive.",
         "url": "https://passcool17.github.io/dossier-baass-3d/?v=e22f0b1"
       },
       {
         "nom": "Mission Titor · C204",
         "hote": "passcool17.github.io",
-        "description": "Mission Titor : jeu 3D, opérateur de l’unité C204 dans une Corvette 1967. Les faits vérifiables sont sourcés ; le récit de Titor n’a jamais été authentifié.",
+        "description": "Mission Titor : jeu 3D, opérateur de l’unité C204 dans une Corvette 1967. Les faits vérifiables sont sourcés ; le récit de Titor n’a jamais été authentifié.",
         "url": "https://passcool17.github.io/titor-c204-jeu/"
       },
       {
-        "nom": "Dossier BAASS : Duel",
+        "nom": "Dossier BAASS : Duel",
         "hote": "passcool17.github.io",
-        "description": "Dossier BAASS : Duel — jeu de cartes contre le Secret DIA. Plan de 2008, pas une preuve.",
+        "description": "Dossier BAASS : Duel — jeu de cartes contre le Secret DIA. Plan de 2008, pas une preuve.",
         "url": "https://passcool17.github.io/dossier-baass-duel/"
       },
       {
         "nom": "Dossier BAASS",
         "hote": "passcool17.github.io",
-        "description": "Jeu de cartes et de plateau solo : rassemble un dossier de divulgation à partir du plan BAASS de 2008.",
+        "description": "Jeu de cartes et de plateau solo : rassemble un dossier de divulgation à partir du plan BAASS de 2008.",
         "url": "https://passcool17.github.io/dossier-baass/"
       },
       {
         "nom": "C204 · 2026 — unité fictive modernisée",
         "hote": "passcool17.github.io",
-        "description": "C204 · 2026 : simulation 3D d",
+        "description": "C204 · 2026 : simulation 3D d",
         "url": "https://passcool17.github.io/c204-2026/?v=5ea10f7"
       },
       {
@@ -1222,7 +1222,7 @@
       {
         "nom": "L’atelier des preuves",
         "hote": "passcool17.github.io",
-        "description": "Deviens la machine de 1956 : prouve 12 théorèmes des Principia et fais pousser un jardin zen.",
+        "description": "Deviens la machine de 1956 : prouve 12 théorèmes des Principia et fais pousser un jardin zen.",
         "url": "https://passcool17.github.io/atelier-preuves/"
       },
       {
@@ -1234,7 +1234,7 @@
       {
         "nom": "Atelier Logique · Camille",
         "hote": "passcool17.github.io",
-        "description": "Atelier Logique : vérifie un argument, fais une table de vérité, analyse une affirmation. Pour Camille.",
+        "description": "Atelier Logique : vérifie un argument, fais une table de vérité, analyse une affirmation. Pour Camille.",
         "url": "https://passcool17.github.io/logic-lab-camille/"
       },
       {
@@ -1264,19 +1264,19 @@
       {
         "nom": "Virtual Matrix · Lockdown",
         "hote": "passcool17.github.io",
-        "description": "Vole dans la grille, crochète six verrous, ouvre la Source. Chaque erreur : ACCESS DENIED.",
+        "description": "Vole dans la grille, crochète six verrous, ouvre la Source. Chaque erreur : ACCESS DENIED.",
         "url": "https://passcool17.github.io/virtual-matrix/"
       },
       {
         "nom": "Pilier",
         "hote": "passcool17.github.io",
-        "description": "Haltères pour deux gabarits. Homme 5'10&quot; 160 lb, ou fille 5'3&quot; 100 lb. Trois séances, dos protégé.",
+        "description": "Haltères pour deux gabarits. Homme 5′10″ 160 lb, ou fille 5′3″ 100 lb. Trois séances, dos protégé.",
         "url": "https://passcool17.github.io/pilier/"
       },
       {
-        "nom": "Pat Cognefoudre — automate solo Everdell : Silverfrost",
+        "nom": "Pat Cognefoudre — automate solo Everdell : Silverfrost",
         "hote": "passcool17.github.io",
-        "description": "Le Roi des Bandits virtuel : joue Pat Cognefoudre, l",
+        "description": "Le Roi des Bandits virtuel : joue Pat Cognefoudre, l",
         "url": "https://passcool17.github.io/pat-cognefoudre/"
       },
       {
@@ -1288,7 +1288,7 @@
       {
         "nom": "Combat le rhume",
         "hote": "passcool17.github.io",
-        "description": "Guide pratique pour le rhume et la grippe : protocole, plantes, préparations et suivi des symptômes.",
+        "description": "Guide pratique pour le rhume et la grippe : protocole, plantes, préparations et suivi des symptômes.",
         "url": "https://passcool17.github.io/combat-le-rhume/"
       },
       {
@@ -1304,13 +1304,13 @@
         "url": "https://passcool17.github.io/remparts-neon/"
       },
       {
-        "nom": "LA TRIBU : contre le tramway du maire",
+        "nom": "LA TRIBU : contre le tramway du maire",
         "hote": "passcool17.github.io",
         "description": "",
         "url": "https://passcool17.github.io/la-tribu/"
       },
       {
-        "nom": "L'Huile Sacrée",
+        "nom": "L’Huile Sacrée",
         "hote": "cinder-fair-amber-kind.grok.me",
         "description": "Fenêtres mensuelles où la Lune transite votre signe solaire sidéral natal, ayanamsa Lahiri, à la minute.",
         "url": "https://cinder-fair-amber-kind.grok.me/"
@@ -1336,7 +1336,7 @@
       {
         "nom": "Séisme Nord",
         "hote": "acre-vivid-spring-storm.grok.me",
-        "description": "Veille sismique en direct pour le Québec, le Canada et l'Amérique du Nord.",
+        "description": "Veille sismique en direct pour le Québec, le Canada et l’Amérique du Nord.",
         "url": "https://acre-vivid-spring-storm.grok.me/"
       },
       {
@@ -1370,19 +1370,19 @@
         "url": "https://passcool17.github.io/desamorce/"
       },
       {
-        "nom": "Abîme de l'Apocalypse",
+        "nom": "Abîme de l’Apocalypse",
         "hote": "passcool17.github.io",
         "description": "",
         "url": "https://passcool17.github.io/abime-apocalypse/"
       },
       {
-        "nom": "Babel — Chapitre 1 : Le village de départ",
+        "nom": "Babel — Chapitre 1 : Le village de départ",
         "hote": "passcool17.github.io",
-        "description": "Babel, chapitre 1 : un RPG 2.5D inspiré de Genèse 10-11.",
+        "description": "Babel, chapitre 1 : un RPG 2.5D inspiré de Genèse 10-11.",
         "url": "https://passcool17.github.io/babel-rpg/"
       },
       {
-        "nom": "Merlin : Les Brumes de Bretagne",
+        "nom": "Merlin : Les Brumes de Bretagne",
         "hote": "passcool17.github.io",
         "description": "",
         "url": "https://passcool17.github.io/pendragon-aventure/"
@@ -1408,23 +1408,23 @@
       {
         "nom": "Scythe Automa — compagnon en français",
         "hote": "passcool17.github.io",
-        "description": "Compagnon pour jouer contre l’Automate de Scythe : pioche des cartes, programme, piste Étoiles, combats. Base, Invaders from Afar, The Wind Gambit, The Rise of Fenris.",
+        "description": "Compagnon pour jouer contre l’Automate de Scythe : pioche des cartes, programme, piste Étoiles, combats. Base, Invaders from Afar, The Wind Gambit, The Rise of Fenris.",
         "url": "https://passcool17.github.io/scythe-automa/"
       },
       {
         "nom": "Plume",
         "hote": "bird-nova-star-delta.grok.me",
-        "description": "Atelier d'agent dans le navigateur : sessions, recettes, extensions et fichiers.",
+        "description": "Atelier d’agent dans le navigateur : sessions, recettes, extensions et fichiers.",
         "url": "https://bird-nova-star-delta.grok.me/"
       },
       {
         "nom": "Mag Seed",
         "hote": "king-light-drift-onyx.grok.me",
-        "description": "Lire la graine Mag : l'ADN public d'un agent souverain, ses reçus, et un cahier dont les pages sont collées.",
+        "description": "Lire la graine Mag : l’ADN public d’un agent souverain, ses reçus, et un cahier dont les pages sont collées.",
         "url": "https://king-light-drift-onyx.grok.me/"
       },
       {
-        "nom": "Tablettes d'Enki",
+        "nom": "Tablettes d’Enki",
         "hote": "fire-mist-juniper-sail.grok.me",
         "description": "La saga du film Anunnaki, en dix actes.",
         "url": "https://fire-mist-juniper-sail.grok.me/"
@@ -1432,7 +1432,7 @@
       {
         "nom": "Saturne Live",
         "hote": "stone-tiger-cobalt-sand.grok.me",
-        "description": "Saturne en 3D : anneaux, lunes et éphémérides mis à jour en temps réel pour le Québec.",
+        "description": "Saturne en 3D : anneaux, lunes et éphémérides mis à jour en temps réel pour le Québec.",
         "url": "https://stone-tiger-cobalt-sand.grok.me/"
       },
       {
@@ -1444,13 +1444,13 @@
       {
         "nom": "Mesure",
         "hote": "jolly-crisp-ocean-swift.grok.me",
-        "description": "Les flux géophysiques en direct, et ce qu'ils ne prouvent pas.",
+        "description": "Les flux géophysiques en direct, et ce qu’ils ne prouvent pas.",
         "url": "https://jolly-crisp-ocean-swift.grok.me/"
       },
       {
         "nom": "Rue Close",
         "hote": "onyx-lark-wave-pearl.grok.me",
-        "description": "Jeu d'évasion photographique. La rue s'est arrêtée à 15 h 17.",
+        "description": "Jeu d’évasion photographique. La rue s’est arrêtée à 15 h 17.",
         "url": "https://onyx-lark-wave-pearl.grok.me/"
       },
       {
@@ -1480,13 +1480,13 @@
       {
         "nom": "Camille au parc",
         "hote": "fleet-cliff-rapid-glow.grok.me",
-        "description": "Platformer : Camille cueille des melons d'eau au parc.",
+        "description": "Platformer : Camille cueille des melons d’eau au parc.",
         "url": "https://fleet-cliff-rapid-glow.grok.me/"
       },
       {
         "nom": "Irréguliers",
         "hote": "bloom-palm-maple-mint.grok.me",
-        "description": "Apprends les verbes irréguliers anglais : liste, cartes, quiz audio, dictée et paires.",
+        "description": "Apprends les verbes irréguliers anglais : liste, cartes, quiz audio, dictée et paires.",
         "url": "https://bloom-palm-maple-mint.grok.me/"
       },
       {
@@ -1520,9 +1520,9 @@
         "url": "https://reef-shadow-zenith-prism.grok.me/"
       },
       {
-        "nom": "L'Hexagone de Saturne",
+        "nom": "L’Hexagone de Saturne",
         "hote": "berry-scarlet-moon-turbo.grok.me",
-        "description": "Moteur topologique IT³ : l'hexagone de Saturne comme projection d'un cristal cuboctaédrique.",
+        "description": "Moteur topologique IT³ : l’hexagone de Saturne comme projection d’un cristal cuboctaédrique.",
         "url": "https://berry-scarlet-moon-turbo.grok.me/"
       },
       {
@@ -1534,13 +1534,13 @@
       {
         "nom": "Esprit Vif",
         "hote": "timber-lake-bay-yarrow.grok.me",
-        "description": "Gymnastique du cerveau : mémoire, calcul, langage et attention, à un rythme calme.",
+        "description": "Gymnastique du cerveau : mémoire, calcul, langage et attention, à un rythme calme.",
         "url": "https://timber-lake-bay-yarrow.grok.me/"
       },
       {
         "nom": "Résona",
         "hote": "crystal-fleet-sapphire-lotus.grok.me",
-        "description": "Générateur de battements binauraux calés sur le corps : ondes cérébrales, Schumann, cohérence cardiaque et solfège.",
+        "description": "Générateur de battements binauraux calés sur le corps : ondes cérébrales, Schumann, cohérence cardiaque et solfège.",
         "url": "https://crystal-fleet-sapphire-lotus.grok.me/"
       },
       {
@@ -1552,19 +1552,19 @@
       {
         "nom": "Puppet Master",
         "hote": "cedar-drift-aurora-coral.grok.me",
-        "description": "Vous n'êtes sur aucun organigramme. Tenez le fauteuil pendant huit nuits.",
+        "description": "Vous n’êtes sur aucun organigramme. Tenez le fauteuil pendant huit nuits.",
         "url": "https://cedar-drift-aurora-coral.grok.me/"
       },
       {
         "nom": "Plasma",
         "hote": "king-yarrow-pearl-ember.grok.me",
-        "description": "Simulateur de confinement magnétique — pilotez un tokamak, un stellarator ou un réacteur compact jusqu'à l'allumage.",
+        "description": "Simulateur de confinement magnétique — pilotez un tokamak, un stellarator ou un réacteur compact jusqu’à l’allumage.",
         "url": "https://king-yarrow-pearl-ember.grok.me/"
       },
       {
         "nom": "Vita",
         "hote": "glow-flora-light-fern.grok.me",
-        "description": "Jeu de la vie de Conway : dessinez, lancez le pistolet de Gosper, zoomez et observez les générations.",
+        "description": "Jeu de la vie de Conway : dessinez, lancez le pistolet de Gosper, zoomez et observez les générations.",
         "url": "https://glow-flora-light-fern.grok.me/"
       }
     ]
@@ -1578,7 +1578,7 @@
         "ecoutes": "26 k",
         "chansons": 715,
         "date": "2026-11-16",
-        "source": "26 k écoutes : ancien site https://bold-birch-kind-tulip.grok.me/. 715 chansons et top 10 : vrai classement par écoutes des 715 chansons, lu sur l’API publique de Suno le 16 nov. 2026.",
+        "source": "26 k écoutes : ancien site https://bold-birch-kind-tulip.grok.me/. 715 chansons et top 10 : vrai classement par écoutes des 715 chansons, lu sur l’API publique de Suno le 16 nov. 2026.",
         "avatar": "img/suno-avatar.webp",
         "top": [
           {
@@ -1660,7 +1660,7 @@
         "ecoutes": "4,8 k",
         "chansons": 73,
         "date": "2026-11-16",
-        "source": "Profil public Suno https://suno.com/@coolcamille7 (somme des écoutes des 73 chansons : 4768)",
+        "source": "Profil public Suno https://suno.com/@coolcamille7 (somme des écoutes des 73 chansons : 4768)",
         "avatar": "img/camille-avatar.webp",
         "top": [
           {
@@ -1725,7 +1725,7 @@
     "lecteur": {
       "compte": "@passcool17",
       "date": "2026-11-16",
-      "source": "Fichiers publics de Suno (cdn1.suno.ai/<id>.mp4, ceux que joue le partage Suno ; CORS *). audio_url est « forbidden » et les m4a de media_urls sont brouillés. Placebo Power (chanson distincte de l’ancienne entrée Placebo Mon Ami) a un fichier public depuis le 26 nov. 2026 : cdn1.suno.ai/6110c310-4c9e-464a-9a6c-af4a01d70547.mp4.",
+      "source": "Fichiers publics de Suno (cdn1.suno.ai/<id>.mp4, ceux que joue le partage Suno ; CORS *). audio_url est « forbidden » et les m4a de media_urls sont brouillés. Placebo Power (chanson distincte de l’ancienne entrée Placebo Mon Ami) a un fichier public depuis le 26 nov. 2026 : cdn1.suno.ai/6110c310-4c9e-464a-9a6c-af4a01d70547.mp4.",
       "pistes": [
         {
           "titre": "The Real Code Was Never a Bloodline",
