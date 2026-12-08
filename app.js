@@ -1,5 +1,5 @@
 // Portail PassCool_17 — rendu des cartes depuis apps.json (aucune étape de build)
-export const VERSION = '1.4.7';
+export const VERSION = '1.4.8';
 
 const FILTRES = [
   { id: 'tout', label: 'Tout' },

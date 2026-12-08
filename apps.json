@@ -1037,6 +1037,26 @@
       "categorie": "jeux-apps"
     },
     {
+      "id": "esp32-course",
+      "nom": "ESP32-S3 Course · Cours ESP32-S3",
+      "url": "https://passcool17.github.io/esp32-course/",
+      "depot": "https://github.com/passcool17/esp32-course",
+      "categorie": "jeux-apps",
+      "type": "app",
+      "tags": [
+        "app",
+        "éducatif",
+        "3D",
+        "ESP32"
+      ],
+      "prototype": false,
+      "description": "Cours ESP32-S3 en anglais (français plus tard) : une carte ESP32-S3 DevKitC-1 en 3D à faire tourner, à démonter et à remonter, des leçons, des missions Wokwi et un établi de câblage où l’on pose les fils au doigt. L’établi vérifie le montage (mauvais GPIO, GND manquant, servo sur 3,3 V…) puis joue la mission : ce n’est pas un émulateur de code. Cinq missions, dont le cou et l’œil OLED d’Elon Man.",
+      "capture": "shots/esp32-course.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-07",
+      "version": "1.0.0"
+    },
+    {
       "id": "vita",
       "nom": "Vita — Jeu de la vie",
       "url": "https://passcool17.github.io/vita/",
