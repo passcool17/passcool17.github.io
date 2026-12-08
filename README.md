@@ -6,11 +6,11 @@ Le portail de PassCool : tous ses jeux et apps publiés sur GitHub Pages, ses mo
 
 ## État
 
-Version **1.4.11** (7 déc. 2026 : carte Cours ESP32-S3, titre et description bilingue EN/FR). Version 1.4.10 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.1). Version **1.4.9** (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme en v0.3.0 bilingue). Version **1.4.8** (7 déc. 2026 : carte ESP32-S3 Course v1.0.0). Version 1.4.7 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.0). Version 1.4.6 (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme v0.2.0). Version 1.4.5 (5 déc. 2026 : carte Entité en v0.9.5, archive v0.9.4 dans Prototypes, archives v0.9.3 et v0.9.2 inchangées). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
+Version **1.5.0** (8 déc. 2026 : refonte « une rangée par catégorie », voir « Changements 1.5.0 »). Version 1.4.11 (7 déc. 2026 : carte Cours ESP32-S3, titre et description bilingue EN/FR). Version 1.4.10 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.1). Version **1.4.9** (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme en v0.3.0 bilingue). Version **1.4.8** (7 déc. 2026 : carte ESP32-S3 Course v1.0.0). Version 1.4.7 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.0). Version 1.4.6 (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme v0.2.0). Version 1.4.5 (5 déc. 2026 : carte Entité en v0.9.5, archive v0.9.4 dans Prototypes, archives v0.9.3 et v0.9.2 inchangées). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
 
 ## Ce qu’il y a
 
-1. **Jeux et apps (GitHub)** : une carte par dépôt publié, avec une vraie capture, une courte description, des étiquettes (2D, 3D, App, Éducatif), la mention « Prototype » au besoin et un gros bouton « Jouer » (jeux) ou « Ouvrir » (apps). Filtres et recherche (gardés dans l’adresse : `?filtre=3D&q=baass`).
+1. **Jeux et apps (GitHub)** : une rangée qui défile de côté par catégorie (Jeux, Applis, puis ESP32), une tuile par dépôt publié : vraie capture, nom, **une phrase** (`court`) et deux étiquettes. Toucher la tuile ouvre le jeu ou l’app. Les prototypes et les anciennes versions sont dans deux blocs repliés. Filtres (Tous, Jeux, Applis, 2D, 3D, Éducatif) et recherche (gardés dans l’adresse : `?filtre=3D&q=baass`).
 2. **ESP32** : les montages en ligne (« En ligne ») et à venir (« Bientôt », sans lien ni capture), plus la liste « Mon matériel ».
 3. **Apps Grok** : les 66 apps de l’ancien site, noms et liens copiés tels quels le 16 nov. 2026, avec une recherche. Les 34 apps qui vivent seulement sur Grok viennent d’abord ; les 32 qui pointent vers une page `*.github.io` (déjà en cartes) sont repliées dans « Aussi dans mes jeux et apps ». Le tri se fait sur `hote` : rien à ajouter dans `apps.json`.
 4. **Musique Suno** : deux comptes (@passcool17 et @coolcamille7), chacun avec ses chiffres datés, ses chansons les plus écoutées (10 pour @passcool17, 8 pour @coolcamille7) et un lien vers le profil.
@@ -19,7 +19,7 @@ Version **1.4.11** (7 déc. 2026 : carte Cours ESP32-S3, titre et description bi
 
 | Fichier | Rôle |
 |---|---|
-| `index.html`, `app.js` | La page (CSS en ligne dans `index.html`). `app.js` lit `apps.json` et dessine tout ; Grok et Suno se dessinent seulement quand on s’en approche. |
+| `index.html`, `portail.js` | La page (CSS en ligne dans `index.html`). `portail.js` lit `apps.json` et dessine tout d’un coup (les rangées ont une hauteur réservée dans le CSS : rien ne bouge) ; la liste Grok se dessine à la première ouverture de son bloc. Le script a changé de nom en 1.5.0 (`app.js` → `portail.js`) : l’ancien service worker servait l’ancien `app.js` avec la nouvelle page. |
 | `apps.json` | **Toutes les données** (cartes, ESP32, Grok, Suno). |
 | `shots/` | Captures des cartes (WebP). |
 | `img/` | Avatars et pochettes Suno. |
@@ -43,18 +43,20 @@ Version **1.4.11** (7 déc. 2026 : carte Cours ESP32-S3, titre et description bi
  "tags": ["2D"],
  "prototype": false,
  "description": "Une ou deux phrases tirées du README. Rien d’inventé.",
+ "court": "Une phrase de 60 caractères au plus, finie par un point.",
  "capture": "shots/mon-depot.webp",
  "format": "portrait",
  "ajoute": "2026-11-16"
 }
 ```
 
-- `categorie` : `"jeux-apps"` (grille principale) ou `"esp32"` (section ESP32).
-- `type` : `"jeu"` (bouton « Jouer ») ou `"app"` (bouton « Ouvrir »).
+- `court` : **obligatoire**, la phrase sous le nom de la tuile (60 caractères au plus, finie par `.`, `!` ou `?`, jamais coupée au milieu d’une idée). Sans elle, le script prend le début de la description, ce qui est un pis-aller. `node tests/e2e.mjs` échoue si une carte n’en a pas.
+- `categorie` : `"jeux-apps"` (rangées Jeux et Applis, selon `type`) `"prototypes"` (bloc replié Prototypes) ou `"esp32"` (section ESP32).
+- `type` : `"jeu"` (rangée Jeux) ou `"app"` (rangée Applis).
 - `tags` : seulement parmi `"2D"`, `"3D"`, `"app"`, `"éducatif"`.
 - `prototype` : `true` si l’écran montre des tuiles plates, des pions emoji, aucune illustration ou très peu d’animation (règle de Pascal). Juge sur la capture, honnêtement.
 - ESP32 seulement : `"statut": "live"` (en ligne, avec `url` et `capture`) ou `"statut": "bientôt"` (`url`, `capture` et `depot` à `null`, et un champ `"materiel"` court, ex. `"3 × ESP32-S3 N16R8"`). Option `"liens": [{"label": "…", "url": "…"}]` pour des boutons en plus.
-3. Monte la version : `VERSION` dans **`app.js` et `sw.js`** (ex. `1.0.0` → `1.0.1`). Sinon le hors-ligne garde l’ancienne liste de captures.
+3. Monte la version : `VERSION` dans **`portail.js` et `sw.js`** (ex. `1.0.0` → `1.0.1`). Sinon le hors-ligne garde l’ancienne liste de captures.
 4. `node tests/e2e.mjs` (local) puis, après le push, `node tests/e2e.mjs https://passcool17.github.io`.
 5. Commit, push normal sur `main` (jamais de force-push).
 
@@ -73,6 +75,8 @@ Le portail est à la racine de `passcool17.github.io`, donc son service worker a
 
 ## Tests
 
+Depuis 1.5.0, `tests/e2e.mjs` est réécrit pour les rangées : tuiles par rangée tirées d’`apps.json`, `court` présent et jamais coupé, aucun saut (CLS) ni cache-cache, images lazy, cibles ≥ 44 px, 65 liens présents et en 200, filtres, lecteur Suno dans « Ma musique » (avec un faux audio : en déc. 2026 la CDN de Suno répond 403 aux serveurs ; le test le signale par un `WARN`), Grok à l’ouverture, SW, hors ligne, ancres. `tests/ancres.mjs` vérifie le menu à 4 liens et les blocs repliés. Les paragraphes ci-dessous décrivent l’état avant 1.5.0 (grille, « Voir plus », barre compacte).
+
 `node tests/e2e.mjs [URL]` à 412×915 : nombre de cartes, 10 chansons pour @passcool17 et 8 pour @coolcamille7 (liens 200),, prototypes, filtres, recherche, état vide, section ESP32, 66 apps Grok aux liens exacts, deux comptes Suno, chaque bouton répond 200, SW installé, rechargement hors ligne, console propre ; en ligne, `/test-qi/`, `/la-tribu/`, `/wifi-radar/` et `/dossier-baass/` chargent encore avec le SW du portail installé. Captures dans `/workspace/apps/portail-shots/`. Depuis 1.1.0 aussi : Grok/Suno vides avant défilement, héros (pas d’étiquette, 3 captures = liens vers leur jeu), nom du logo, marge des étiquettes, 6 filtres visibles sur 2 lignes à 412, bouton Installer (caché / visible / caché), barre compacte au défilement et bouton du filtre actif, 34 + 32 Grok repliés, Grok hors ligne, barre pas collante en paysage 915×412, raccourcis et captures du manifeste. `node tests/apres.mjs [URL] [préfixe]` fait les captures de comparaison.
 
 ## Changements 1.1.0
@@ -84,6 +88,19 @@ Le portail est à la racine de `passcool17.github.io`, donc son service worker a
 5. Accessibilité : nom du logo « PassCool – retour en haut », étiquettes à 6 px de marge.
 6. Héros : « Salut, c’est PassCool. », phrase personnelle, plus de numéros de section, les 3 captures ouvrent leur jeu.
 7. PWA : raccourcis, captures du manifeste, bouton « Installer l’app ».
+
+## Changements 1.5.0
+
+Refonte « une rangée par catégorie » (direction A, go de Pascal du 8 déc. 2026). Retour en arrière : `git revert` du commit 1.5.0, ou le commit 1.4.11 (`aff535b`).
+
+- **Page** : titre court, recherche et six filtres, puis une rangée qui défile par catégorie : Jeux, Applis, ESP32. Prototypes, Anciennes versions (20, groupées par projet), Mon matériel et Mes apps Grok sont des blocs repliés. Le lecteur Suno est dans « Ma musique ». Le menu a 4 liens : Jeux, Applis, ESP32, Musique. Le héros à 3 captures, les 3 compteurs, « Voir plus », « Lire plus » et la barre compacte au défilement n’existent plus.
+- **Pas de saut** : la page est rendue d’un coup depuis `apps.json` ; les rangées ont une hauteur réservée (`--rail-h`, calée sur la plus haute tuile possible : titre 2 lignes, phrase 3 lignes). Plus de `visibility:hidden` en attendant le script. L’essai d’overlay (`refonte.js`) est abandonné.
+- **Images** : les 2 premières tuiles tout de suite (`fetchpriority=high`), les autres en `loading=lazy` ; rien dans les blocs repliés avant l’ouverture.
+- **Phrases** : champ `court` dans `apps.json` pour les 45 cartes actives, écrit à la main (≤ 60 caractères, finie par un point). `description` (texte long) reste dans les données et dans la recherche.
+- **Cibles tactiles** : tout ≥ 44 px, y compris les liens du Wi-Fi Radar et les versions (lignes de 48 px).
+- **PWA** : `app.js` devient `portail.js` (voir plus haut) ; cache `portail-1.5.0`. Essai : un client en 1.4.11 reçoit la nouvelle page et le nouveau script dès la première ouverture, et le nouveau cache remplace l’ancien.
+- **Tests** : `tests/e2e.mjs` et `tests/ancres.mjs` réécrits ; `tests/apres.mjs` mis à jour.
+- Bureau : les rangées gardent leur défilement latéral (barre fine visible à la souris). Pas de flèches.
 
 ## Changements 1.4.8
 

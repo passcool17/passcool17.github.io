@@ -1,8 +1,8 @@
 // Service worker du portail. Il ne touche QUE les fichiers du portail (liste exacte).
 // Tout le reste (ex. /test-qi/, /wifi-radar/) passe au réseau sans être intercepté.
-const VERSION = '1.4.11';
+const VERSION = '1.5.0';
 const CACHE = `portail-${VERSION}`;
-const SHELL = ['/', '/index.html', '/app.js', '/apps.json', '/manifest.webmanifest',
+const SHELL = ['/', '/index.html', '/portail.js', '/apps.json', '/manifest.webmanifest',
   '/fonts/young-serif-latin.woff2', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/logo-96.png'];
 let fichiers = new Set(SHELL);
 

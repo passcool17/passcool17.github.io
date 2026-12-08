@@ -12,6 +12,7 @@
 <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <link rel="preload" href="/fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/apps.json" as="fetch" crossorigin>
 <style>
 [hidden]{display:none!important}
 @font-face{font-family:"Young Serif";src:url("/fonts/young-serif-latin.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -26,7 +27,7 @@
   color-scheme:dark
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:var(--haut,65px);-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:67px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ink);color:var(--text);font:400 1rem/1.5 var(--body);
   padding-bottom:env(safe-area-inset-bottom)}
 img{display:block;max-width:100%}
@@ -46,29 +47,22 @@ a{color:inherit}
 .top nav{display:flex;gap:2px}
 .top nav a{display:grid;place-items:center;min-height:48px;padding:0 10px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;border-radius:10px}
 .top nav a:hover{color:var(--text)}
+@media (max-width:560px){.brand{font-size:0;gap:0;min-width:44px;justify-content:center}.top nav a{padding:0 8px;font-size:.9rem}}
+@media (max-width:400px){.top{gap:4px}.top nav{gap:0}.top nav a{padding:0 6px;font-size:.86rem}.brand{min-width:40px}}
 
 /* accueil */
-.hero{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 8px}
-h1{font:400 clamp(2.4rem,11vw,4.6rem)/1.02 var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
-.dot{color:var(--accent)}
-.lede{margin:14px 0 0;color:var(--muted);font-size:1.1rem;max-width:34ch;text-wrap:pretty}
-.stats{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.stats li+li{border-left:1px solid var(--line)}
-.stats a{display:flex;flex-direction:column;gap:2px;padding:12px 10px;text-decoration:none;min-height:64px}
-.stats a:hover{background:var(--panel)}
-.stats strong{font:400 1.6rem/1 var(--display);font-variant-numeric:tabular-nums}
-.stats span{color:var(--muted);font-size:.82rem;line-height:1.2}
-.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 0;align-items:end}
-.shelf a{display:block;border-radius:16px;transition:transform .2s ease}
-.shelf a:hover{transform:translateY(-2px)}
-.shelf img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
-.shelf a:nth-child(2) img{aspect-ratio:9/18}
+.hero{max-width:var(--max);margin:0 auto;padding:34px var(--pad) 0}
+h1{font:400 clamp(1.9rem,7.5vw,3rem)/1.08 var(--display);letter-spacing:-.015em;margin:0;text-wrap:balance}
+.lede{margin:10px 0 0;color:var(--muted);font-size:1rem;max-width:40ch}
 
 /* sections */
-.block{max-width:var(--max);margin:0 auto;padding:44px var(--pad) 12px}
-.head h2{font:400 clamp(1.9rem,8vw,3rem)/1.05 var(--display);margin:0;letter-spacing:-.015em}
+.block{max-width:var(--max);margin:0 auto;padding:30px var(--pad) 0}
+.head h2{font:400 clamp(1.45rem,5.5vw,2.1rem)/1.1 var(--display);margin:0;letter-spacing:-.015em}
 .sub{margin:8px 0 0;color:var(--muted)}
-.tools{position:sticky;top:64px;z-index:5;margin:16px calc(var(--pad) * -1) 0;padding:10px var(--pad) 8px;background:var(--ink);border-bottom:1px solid transparent}
+.n{color:var(--muted);font:400 .72em var(--body);margin-left:8px;font-variant-numeric:tabular-nums}
+
+/* recherche et filtres : une seule ligne de filtres */
+.tools{margin-top:4px}
 .search{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:50px}
 .search:focus-within{border-color:var(--accent)}
 .search svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
@@ -76,63 +70,70 @@ h1{font:400 clamp(2.4rem,11vw,4.6rem)/1.02 var(--display);letter-spacing:-.02em;
 .search input::placeholder{color:var(--faint)}
 .search input:focus{outline:none}
 .search.small{margin-top:16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 2px}
-.chip{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font:600 .95rem/1 var(--body);cursor:pointer}
-.chip .n{color:var(--muted);font-weight:500;margin-left:6px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;padding:10px var(--pad) 2px;margin:0 calc(var(--pad) * -1);overflow-x:auto;scrollbar-width:none;scroll-padding-inline:var(--pad)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font:600 .95rem/1 var(--body);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.chip[aria-pressed="true"] .n{color:var(--on-accent)}
-.count{margin:8px 0 0;color:var(--muted);font-size:.9rem;min-height:1.4em}
+@media (max-width:480px){.chips{gap:6px}.chip{padding:0 10px;font-size:.88rem}}
 
-/* cartes */
-.grid{display:grid;grid-auto-flow:row dense;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}
-.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
-  transition:transform .2s ease,border-color .2s ease}
-.card.paysage{grid-column:1/-1}
-.frame{overflow:hidden;background:#000;aspect-ratio:9/13}
-.paysage .frame{aspect-ratio:720/324}
-.frame img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .35s ease}
-.body{display:flex;flex-direction:column;gap:8px;padding:12px;flex:1}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.tag{font-size:.74rem;font-weight:700;letter-spacing:.04em;padding:6px 9px;border-radius:6px;background:var(--panel-2);color:var(--muted);text-transform:uppercase}
-.tag.proto{background:transparent;color:var(--proto);border:1px dashed var(--proto)}
-.card h3{font:400 1.12rem/1.15 var(--display);margin:0}
-.card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.card p.desc.ouvert{display:block;-webkit-line-clamp:unset;overflow:visible}
-.lire-plus{align-self:flex-start;min-height:48px;min-width:48px;margin:-8px 0 -4px;padding:0 4px;border:0;background:none;color:var(--accent-hi);font:700 .92rem/1 var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.lire-plus:hover{color:var(--text)}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:auto;padding:0 18px;border-radius:12px;border:0;
+/* rangées : une ligne par catégorie. Hauteur réservée (--rail-h) pour que rien ne bouge au rendu. */
+.grp{margin-top:26px}
+.grp>h2{font:400 1.25rem/1.1 var(--display);margin:0}
+.rail{--tw:160px;--rail-h:354px;display:flex;align-items:flex-start;gap:14px;min-height:var(--rail-h);overflow-x:auto;
+  scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);overscroll-behavior-x:contain;scrollbar-width:none;
+  padding:4px var(--pad) 10px;margin:8px calc(var(--pad) * -1) 0}
+.rail::-webkit-scrollbar{display:none}
+@media (min-width:700px){.rail{--tw:200px;--rail-h:404px}}
+#rail-esp32{--rail-h:405px}
+@media (min-width:700px){#rail-esp32{--rail-h:455px}}
+@media (hover:hover) and (pointer:fine){.rail{scrollbar-width:thin;scrollbar-color:var(--line-hi) transparent}}
+.tile{flex:0 0 var(--tw);width:var(--tw);display:flex;flex-direction:column;gap:2px;scroll-snap-align:start}
+.tile .main{display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none;border-radius:14px}
+.tile .ph{display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.tile .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.tile .ph.soon{display:grid;place-items:center;border-style:dashed;background:var(--panel-2)}
+.tile .ph.soon span{font:600 .8rem/1.3 ui-monospace,monospace;color:var(--muted);text-align:center;padding:8px}
+.tile h3{font:600 1rem/1.25 var(--body);margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .one{margin:0;color:var(--muted);font-size:.86rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tile .meta{margin:0;color:var(--faint);font-size:.78rem}
+.tile a.main:hover h3{color:var(--accent-hi)}
+.xlinks{display:flex;flex-wrap:wrap;gap:0 14px}
+.xlinks a{color:var(--accent-hi);font-size:.85rem;min-height:44px;min-width:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.count{margin:8px 0 0;color:var(--muted);font-size:.9rem}
+.empty{padding:24px 0;color:var(--muted)}
+.loading{color:var(--muted);margin:0;padding:var(--pad) 0}
+
+/* blocs repliés */
+details.fold{margin-top:12px;border:1px solid var(--line);border-radius:var(--r)}
+details.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 16px;cursor:pointer;font:400 1.2rem/1.1 var(--display);list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-3px);flex:none}
+details.fold[open]>summary::after{transform:rotate(-135deg)}
+details.fold>summary .n{margin:0 auto 0 0}
+details.fold>.in{padding:0 16px 16px}
+details.fold .in>.sub:first-child{margin:0 0 4px}
+details.fold .rail{--rail-h:0px;margin-inline:-16px}
+details.fold .rail{padding-inline:16px;scroll-padding-inline:16px}
+details.fold .search.small{margin-top:4px}
+details.fold.arch>summary{font:600 .95rem/1.2 var(--body)}
+.arch h3{margin:14px 0 6px;font:600 .95rem/1.2 var(--body);color:var(--muted)}
+.arch ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+.arch li a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 12px;border-radius:10px;background:var(--panel);text-decoration:none}
+.arch li a:hover{background:var(--panel-2)}
+.arch .v{font-weight:700;font-variant-numeric:tabular-nums}
+.arch .d{color:var(--muted);font-size:.82rem}
+
+/* boutons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border-radius:12px;border:0;
   background:var(--accent);color:var(--on-accent);font:700 1.05rem/1 var(--body);text-decoration:none;cursor:pointer;
   transition:transform .12s ease,background-color .15s ease}
 .btn:hover{background:var(--accent-hi);transform:translateY(-1px)}
 .btn:active{transform:translateY(1px) scale(.99)}
-.btn svg{width:18px;height:18px;fill:currentColor}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin:12px 0 0}
-.btn.alt{background:var(--panel-2);color:var(--text)}
-.btn.alt:hover{background:var(--line)}
 .btn.wide{margin-top:18px}
-.btn.plus{width:100%;margin:16px 0 0;min-height:56px}
-.empty{padding:24px 0;color:var(--muted)}
-.loading{color:var(--muted)}
-@media (hover:hover){
-  .card:hover{transform:translateY(-2px);border-color:var(--line-hi)}
-  .card:hover .frame img{transform:scale(1.025)}
-}
-
-/* B2 : anciennes versions repliées sous la carte du projet */
-.card:has(details.versions[open]){grid-column:1/-1}
-.versions{margin-top:4px;border:1px solid var(--line);border-radius:12px}
-.versions summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:6px 14px;cursor:pointer;font-weight:700;font-size:.92rem;list-style:none}
-.versions summary::-webkit-details-marker{display:none}
-.versions summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .2s ease;flex:none}
-.versions[open] summary::after{transform:rotate(-135deg)}
-.versions summary .n{color:var(--muted);font-weight:500;margin-right:auto}
-.versions .note{margin:0 14px 8px;font-size:.85rem;display:block;-webkit-line-clamp:unset}
-.versions ul{list-style:none;margin:0;padding:0 6px 6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 8px}
-.versions li a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 10px;border-radius:10px;text-decoration:none;background:var(--panel-2)}
-.versions li a:hover{background:var(--line)}
-.versions .v{font-weight:700;font-variant-numeric:tabular-nums}
-.versions .d{color:var(--muted);font-size:.82rem;margin-right:auto}
-.versions li svg{width:16px;height:16px;fill:var(--accent);flex:none}
+.install{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:12px;padding:0 18px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--text);font:600 .95rem/1 var(--body);cursor:pointer}
+.install:hover{background:var(--panel)}
+.install svg{width:18px;height:18px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Grok */
 .grok{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
@@ -162,60 +163,16 @@ h1{font:400 clamp(2.4rem,11vw,4.6rem)/1.02 var(--display);letter-spacing:-.02em;
 .tracks img{width:56px;height:56px;border-radius:8px}
 .tracks .t{font-weight:700;line-height:1.25}
 .tracks .p{display:block;color:var(--muted);font-size:.85rem;font-weight:400;font-variant-numeric:tabular-nums}
-.foot{max-width:var(--max);margin:40px auto 0;padding:24px var(--pad) 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
-.foot p{margin:4px 0}
-.noscript{padding:16px var(--pad)}
-
-/* entrée unique */
-@media (prefers-reduced-motion:no-preference){
-  [data-enter]{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-  .lede[data-enter]{animation-delay:.08s}.stats[data-enter]{animation-delay:.16s}
-  .shelf img{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-  .shelf a:nth-child(1) img{animation-delay:.2s}.shelf a:nth-child(2) img{animation-delay:.28s}.shelf a:nth-child(3) img{animation-delay:.36s}
-}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-
-/* plus large */
-@media (min-width:700px){
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .card.paysage{grid-column:span 2}
-  .grok{columns:2;column-gap:32px}.grok li{break-inside:avoid}
-  .tracks{grid-template-columns:1fr 1fr}
-  .shelf{max-width:640px}
-}
-@media (min-width:1024px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-/* ESP32 */
-.tag.live{background:#10302a;color:#8ff0d6}
-.tag.soon{background:#1b2724;color:var(--proto)}
-.frame.soon{display:grid;place-items:center;background:var(--panel-2);
-  border-bottom:1px dashed var(--line)}
-.chipset{font:600 .85rem/1.3 ui-monospace,monospace;color:var(--muted);text-align:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--ink);max-width:80%}
-.pas-encore{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;border:1px dashed var(--line);color:var(--muted);font-weight:600}
-.card .btn.alt{margin-top:0;min-height:48px;font-size:.92rem;text-align:center;line-height:1.2}
+.seg{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.artist .nom{color:var(--text);font-size:.95rem}
+.chip{white-space:nowrap}
 .gear{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:var(--r)}
 .gear-t{font:400 1.25rem/1.1 var(--display);margin:0 0 10px}
 .gear-cols{display:grid;gap:14px}
 .gear h3:not(.gear-t){margin:0 0 6px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .gear ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .gear li{padding:6px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-size:.9rem}
-.top nav a{padding:0 8px;font-size:.9rem}
-@media (max-width:370px){.brand{font-size:0;gap:0}.brand .mark{font-size:1.05rem}}
-/* comptes Suno */
-.seg{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.artist .nom{color:var(--text);font-size:.95rem}
-.frame.soon{aspect-ratio:4/3}
 
-/* 1.3 : section Prototypes + menu à 5 liens */
-.protos .head .sub{max-width:40ch}
-/* Cartes hors écran pas mises en page au chargement (TBT). Dès qu’on vise une ancre, html.ancre les met toutes en page pour que les positions soient exactes. */
-html:not(.ancre) .grid>.card:nth-child(n+5){content-visibility:auto;contain-intrinsic-size:auto 500px}
-.vide-protos{margin:12px 0 0;color:var(--muted)}
-.count a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 4px;margin:-12px 0;color:var(--accent-hi);font-weight:600}
-@media (max-width:560px){.brand{font-size:0;gap:0;min-width:44px;justify-content:center}.brand .mark{font-size:1.05rem}.top nav a{padding:0 7px}}
 /* 1.2 : lecteur du top 5 Suno */
 .player{margin:20px 0 0;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
 .pl-row{display:flex;align-items:center;gap:14px;min-width:0}
@@ -247,20 +204,6 @@ html:not(.ancre) .grid>.card:nth-child(n+5){content-visibility:auto;contain-intr
 .pl-err{margin:10px 0 0;color:var(--muted);font-size:.9rem}
 .pl-err a{color:var(--accent-hi)}
 @media (prefers-reduced-motion:reduce){.player.charge .pl-play{animation:none}}
-/* 1.1 : héros */
-.hello{margin:0 0 12px;color:var(--accent);font-weight:600;font-size:1rem}
-.install{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:16px;padding:0 18px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--text);font:600 .95rem/1 var(--body);cursor:pointer}
-.install:hover{background:var(--panel)}
-.install svg{width:18px;height:18px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-/* 1.1 : barre de recherche compacte au défilement */
-.sentinelle{height:1px}
-.tools.compact{padding-top:6px;padding-bottom:6px;border-bottom-color:var(--line)}
-.tools.compact .search{min-height:44px}
-.tools.compact .search input{min-height:44px}
-.tools.compact .chips,.tools.compact .count{display:none}
-.actif{display:none;flex:none;min-height:44px;min-width:44px;justify-content:center;padding:0 14px;border-radius:999px;border:0;background:var(--accent);color:var(--on-accent);font:700 .85rem/1 var(--body);cursor:pointer}
-.tools.compact .actif{display:inline-flex;align-items:center}
-@media (orientation:landscape) and (max-height:500px){.tools{position:static}}
 /* 1.1 : Grok, doublons repliés */
 .dups{margin-top:18px;border:1px solid var(--line);border-radius:var(--r)}
 .dups summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 16px;cursor:pointer;font-weight:700;list-style:none}
@@ -270,26 +213,116 @@ html:not(.ancre) .grid>.card:nth-child(n+5){content-visibility:auto;contain-intr
 .dups summary .n{color:var(--muted);font-weight:500}
 .dups .grok{margin:0 16px 4px;border-top:1px solid var(--line)}
 .dups .note{margin:0 16px 12px;color:var(--muted);font-size:.9rem}
-/* petits écrans (≤ 400 px) : le menu tient sans défilement horizontal */
-@media (max-width:400px){.top{gap:4px}.top nav{gap:0}.top nav a{padding:0 5px;font-size:.84rem}.brand{min-width:40px}}
+.foot{max-width:var(--max);margin:40px auto 0;padding:24px var(--pad) 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.foot p{margin:4px 0}
+.noscript{padding:16px var(--pad)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media (min-width:700px){
+  .grok{columns:2;column-gap:32px}.grok li{break-inside:avoid}
+  .tracks{grid-template-columns:1fr 1fr}
+}
 </style>
-<script src="/app.js" type="module"></script>
+<script src="/portail.js" type="module"></script>
 </head>
 <body>
-<a class="skip" href="#jeux">Aller aux jeux et apps</a>
+<a class="skip" href="#jeux">Aller aux jeux et applis</a>
 <header class="top">
   <a class="brand" href="#haut"><img class="mark" src="/icons/logo-96.png" width="36" height="36" alt=""><span class="nom">PassCool_17</span><span class="sr"> – retour en haut</span></a>
   <nav aria-label="Sections">
-    <a href="#jeux">Jeux</a><a href="#prototypes">Prototypes</a><a href="#esp32">ESP32</a><a href="#grok">Grok</a><a href="#musique">Musique</a>
+    <a href="#jeux">Jeux</a><a href="#applis">Applis</a><a href="#esp32">ESP32</a><a href="#musique">Musique</a>
   </nav>
 </header>
 
 <main id="haut">
   <section class="hero" aria-labelledby="titre">
-    <p class="hello" data-enter>Salut, c’est PassCool_17.</p>
-    <h1 id="titre" data-enter>Mes jeux, mes apps<span class="dot">,</span> ma musique<span class="dot">.</span></h1>
-    <p class="lede" data-enter>Je fais des jeux, des apps, des montages ESP32 et de la musique. Tout ce que j’ai publié est ici.</p>
-    <section class="player" id="lecteur" aria-labelledby="t-lecteur" data-enter>
+    <h1 id="titre">Mes jeux, mes apps, ma musique.</h1>
+    <p class="lede">Je fais des jeux, des apps, des montages ESP32 et de la musique.</p>
+  </section>
+
+  <div id="jeux" class="block">
+    <div class="tools">
+      <label class="search">
+        <span class="sr">Chercher un jeu ou une app</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="q" type="search" placeholder="Chercher un jeu ou une app" autocomplete="off" enterkeyhint="search">
+      </label>
+      <div class="chips" role="group" aria-label="Filtrer par type" id="chips">
+        <button type="button" class="chip" data-filtre="tout" aria-pressed="true">Tous</button>
+        <button type="button" class="chip" data-filtre="jeu" aria-pressed="false">Jeux</button>
+        <button type="button" class="chip" data-filtre="app" aria-pressed="false">Applis</button>
+        <button type="button" class="chip" data-filtre="2D" aria-pressed="false">2D</button>
+        <button type="button" class="chip" data-filtre="3D" aria-pressed="false">3D</button>
+        <button type="button" class="chip" data-filtre="éducatif" aria-pressed="false">Éducatif</button>
+      </div>
+      <p class="sr" id="count" role="status" aria-live="polite"></p>
+    </div>
+    <section class="grp" id="grp-jeux" aria-labelledby="t-jeux">
+      <h2 id="t-jeux">Jeux <span class="n"></span></h2>
+      <div class="rail" id="rail-jeux"><p class="loading">Chargement…</p></div>
+    </section>
+    <section class="grp" id="applis" aria-labelledby="t-applis">
+      <h2 id="t-applis">Applis <span class="n"></span></h2>
+      <div class="rail" id="rail-applis"></div>
+    </section>
+    <div class="empty" id="vide" hidden>
+      <p>Rien ne correspond à ta recherche.</p>
+      <button type="button" class="btn ghost" id="reset">Tout afficher</button>
+    </div>
+    <details class="fold" id="prototypes">
+      <summary>Prototypes <span class="n"></span></summary>
+      <div class="in">
+        <p class="sub">Des jeux pas encore finis : des essais jouables, avec des bouts qui manquent.</p>
+        <div class="rail" id="rail-protos"></div>
+      </div>
+    </details>
+    <details class="fold arch" id="anciennes" hidden>
+      <summary>Anciennes versions <span class="n" id="nb-anciennes"></span></summary>
+      <div class="in" id="liste-anciennes"><p class="sub">Des versions figées, telles qu’elles étaient à leur sortie.</p></div>
+    </details>
+  </div>
+
+  <section id="esp32" class="block" aria-labelledby="t-esp32">
+    <div class="head">
+      <h2 id="t-esp32">Mes montages ESP32 <span class="n"></span></h2>
+      <p class="sub">Des petites cartes, des capteurs, et une app sur le téléphone.</p>
+    </div>
+    <div class="rail" id="rail-esp32"></div>
+    <details class="fold" id="materiel-fold">
+      <summary>Mon matériel</summary>
+      <div class="in gear" id="materiel"></div>
+    </details>
+  </section>
+
+  <div class="block">
+    <details class="fold" id="grok">
+      <summary>Mes apps Grok <span class="n" id="nb-grok"></span></summary>
+      <div class="in">
+        <p class="sub" id="grok-sub">La liste publique de l’ancien site.</p>
+<label class="search small">
+          <span class="sr">Chercher dans les apps Grok</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="qg" type="search" placeholder="Chercher dans les apps Grok" autocomplete="off" enterkeyhint="search">
+        </label>
+        <p class="count" id="count-grok" role="status" aria-live="polite"></p>
+        <ol class="grok" id="liste-grok"></ol>
+        <details class="dups" id="doublons">
+          <summary>Aussi dans mes jeux et apps <span class="n" id="nb-dups"></span></summary>
+          <p class="note">Ces apps Grok pointent vers mes pages GitHub, déjà en cartes plus haut.</p>
+          <ol class="grok" id="liste-grok-dups"></ol>
+        </details>
+      </div>
+    </details>
+  </div>
+
+  <section id="musique" class="block music" aria-labelledby="t-suno">
+    <div class="head">
+      <h2 id="t-suno">Ma musique</h2>
+    </div>
+    <p class="sub">Mon top 5 Suno, et mes deux comptes. Touche un nom pour changer.</p>
+    <section class="player" id="lecteur" aria-labelledby="t-lecteur">
       <h2 id="t-lecteur" class="sr">Écouter mon top 5 Suno</h2>
       <div class="pl-row">
         <img class="pl-cover" id="pl-cover" src="/img/suno-139daaf6.webp" width="64" height="64" alt="" decoding="async">
@@ -313,85 +346,6 @@ html:not(.ancre) .grid>.card:nth-child(n+5){content-visibility:auto;contain-intr
       <p class="pl-err" id="pl-err" hidden></p>
       <p class="sr" id="pl-live" aria-live="polite"></p>
     </section>
-    <ul class="stats" data-enter aria-label="En chiffres">
-      <li><a href="#jeux"><strong id="nb-projets">35</strong><span>projets publiés</span></a></li>
-      <li><a href="#grok"><strong id="nb-grok">66</strong><span>apps Grok</span></a></li>
-      <li><a href="#musique"><strong id="nb-chansons">788</strong><span>chansons Suno</span></a></li>
-    </ul>
-    <button type="button" class="install" id="installer" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Installer l’app</button>
-    <div class="shelf">
-      <a href="https://passcool17.github.io/vallee-des-maths/" aria-label="Jouer à Vallée des Maths"><img src="/shots/vallee-des-maths.webp" width="360" height="800" alt="" fetchpriority="high"></a>
-      <a href="https://passcool17.github.io/dossier-baass-3d/" aria-label="Jouer à Dossier BAASS · 3D"><img src="/shots/dossier-baass-3d.webp" width="360" height="800" alt="" fetchpriority="high"></a>
-      <a href="https://passcool17.github.io/test-qi/" aria-label="Ouvrir Test QI"><img src="/shots/test-qi.webp" width="360" height="800" alt="" fetchpriority="high"></a>
-    </div>
-  </section>
-
-  <section id="jeux" class="block" aria-labelledby="t-jeux">
-    <div class="head">
-      <h2 id="t-jeux">Jeux et apps</h2>
-      <p class="sub">Publiés sur GitHub. Touche « Jouer » pour lancer.</p>
-    </div>
-    <div class="sentinelle" id="sentinelle" aria-hidden="true"></div>
-    <div class="tools" id="outils">
-      <label class="search">
-        <span class="sr">Chercher un jeu ou une app</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-        <input id="q" type="search" placeholder="Chercher un jeu ou une app" autocomplete="off" enterkeyhint="search">
-        <button type="button" class="actif" id="actif" aria-label="Changer de filtre">Tout</button>
-      </label>
-      <div class="chips" role="group" aria-label="Filtrer par type" id="chips"></div>
-      <p class="count" id="count" role="status" aria-live="polite"></p>
-    </div>
-    <div class="grid" id="grille"><p class="loading">Chargement des cartes…</p></div>
-    <div class="empty" id="vide" hidden>
-      <p>Rien ne correspond à ta recherche.</p>
-      <button type="button" class="btn ghost" id="reset">Tout afficher</button>
-    </div>
-  </section>
-
-  <section id="prototypes" class="block protos" aria-labelledby="t-protos">
-    <div class="head">
-      <h2 id="t-protos">Prototypes</h2>
-      <p class="sub">Des jeux pas encore finis : des essais jouables, avec des bouts qui manquent.</p>
-    </div>
-    <p class="count" id="count-protos" role="status" aria-live="polite"></p>
-    <div class="grid" id="grille-protos"></div>
-    <p class="vide-protos" id="vide-protos" hidden>Aucun prototype ne correspond à ta recherche.</p>
-  </section>
-
-  <section id="esp32" class="block" aria-labelledby="t-esp32">
-    <div class="head">
-      <h2 id="t-esp32">Mes montages ESP32</h2>
-      <p class="sub">Des petites cartes, des capteurs, et une app sur le téléphone.</p>
-    </div>
-    <div class="grid esp" id="grille-esp32"></div>
-    <div class="gear" id="materiel"></div>
-  </section>
-
-  <section id="grok" class="block" aria-labelledby="t-grok">
-    <div class="head">
-      <h2 id="t-grok">Mes apps Grok</h2>
-      <p class="sub" id="grok-sub">La liste publique de l’ancien site.</p>
-    </div>
-    <label class="search small">
-      <span class="sr">Chercher dans les apps Grok</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      <input id="qg" type="search" placeholder="Chercher dans les apps Grok" autocomplete="off" enterkeyhint="search">
-    </label>
-    <p class="count" id="count-grok" role="status" aria-live="polite"></p>
-    <ol class="grok" id="liste-grok"></ol>
-    <details class="dups" id="doublons">
-      <summary>Aussi dans mes jeux et apps <span class="n" id="nb-dups"></span></summary>
-      <p class="note">Ces apps Grok pointent vers mes pages GitHub, déjà en cartes plus haut.</p>
-      <ol class="grok" id="liste-grok-dups"></ol>
-    </details>
-  </section>
-
-  <section id="musique" class="block music" aria-labelledby="t-suno">
-    <div class="head">
-      <h2 id="t-suno">Ma musique</h2>
-    </div>
-    <p class="sub">Mes deux comptes Suno. Touche un nom pour changer.</p>
     <div class="seg" role="group" aria-label="Choisir le compte Suno" id="comptes"></div>
     <div id="compte">
       <div class="artist" id="artiste"></div>
@@ -402,8 +356,9 @@ html:not(.ancre) .grid>.card:nth-child(n+5){content-visibility:auto;contain-intr
 </main>
 
 <footer class="foot">
-  <p>Fait par PassCool_17. Captures prises entre le 16 nov. et le 3 déc. 2026.</p>
+  <p>Fait par PassCool_17. Captures prises entre le 16 nov. et le 7 déc. 2026.</p>
   <p>Police Young Serif (SIL OFL). <span id="version"></span></p>
+  <button type="button" class="install" id="installer" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Installer l’app</button>
 </footer>
 <noscript><p class="noscript">Active JavaScript pour voir les cartes.</p></noscript>
 </body>

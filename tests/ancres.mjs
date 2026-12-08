@@ -1,9 +1,9 @@
-// Navigation par ancres : le titre de la section doit finir juste sous le bandeau collant,
-// une fois le défilement vraiment terminé (pas seulement après un délai fixe).
+// Navigation par ancres (portail 1.5.0) : la cible doit finir juste sous le bandeau collant,
+// une fois le défilement vraiment terminé, par le menu comme par une adresse avec #.
 import assert from 'node:assert/strict';
 
 export const VUES = [[412, 915, true], [915, 412, true], [1280, 800, false]];
-export const SECTIONS = ['jeux', 'prototypes', 'esp32', 'grok', 'musique'];
+export const SECTIONS = ['jeux', 'applis', 'esp32', 'musique'];
 
 export async function attendreArret(p, max = 3500) {
   await p.waitForFunction((max) => new Promise((ok) => {
@@ -13,13 +13,11 @@ export async function attendreArret(p, max = 3500) {
   }), max, { timeout: max + 2000 });
 }
 
-export async function titreSousEntete(p, id) {
-  return p.evaluate((id) => {
-    const h = document.querySelector(`#${id} h2`).getBoundingClientRect().top;
-    const e = document.querySelector('.top').getBoundingClientRect().bottom;
-    return { titre: Math.round(h), entete: Math.round(e), ecart: Math.round(h - e) };
-  }, id);
-}
+export const ecartSousEntete = (p, id) => p.evaluate((id) => {
+  const c = document.getElementById(id).getBoundingClientRect().top;
+  const e = document.querySelector('.top').getBoundingClientRect().bottom;
+  return { cible: Math.round(c), entete: Math.round(e), ecart: Math.round(c - e) };
+}, id);
 
 export async function verifierAncres(b, base, ok) {
   for (const [w, h, mobile] of VUES) {
@@ -28,8 +26,10 @@ export async function verifierAncres(b, base, ok) {
     const res = [];
     const verifier = async (id, quoi) => {
       await attendreArret(p);
-      const r = await titreSousEntete(p, id);
-      assert.ok(r.ecart >= 0 && r.ecart <= 80, `${w}x${h} ${quoi} → #${id} titre ${r.titre}, bandeau ${r.entete}`);
+      const r = await ecartSousEntete(p, id);
+      // La dernière section ne peut pas monter plus haut que la fin de la page : elle doit alors être entièrement dans l’écran.
+      const fin = await p.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 2);
+      assert.ok((r.ecart >= -4 && r.ecart <= 12) || (fin && r.ecart >= -4 && r.cible < h), `${w}x${h} ${quoi} → #${id} à ${r.cible}, bandeau ${r.entete}`);
       res.push(`${id}:${r.ecart}`);
     };
     for (const id of SECTIONS) {
@@ -38,19 +38,17 @@ export async function verifierAncres(b, base, ok) {
       await verifier(id, 'menu');
       assert.equal(new URL(p.url()).hash, '#' + id);
     }
-    // lien « N dans Prototypes » de la ligne de compte
-    await p.goto(base + '/?v=' + Date.now(), { waitUntil: 'networkidle' });
-    await p.fill('#q', 'merlin');
-    const lien = await p.$eval('#count a', (a) => { const r = a.getBoundingClientRect(); return [a.textContent, r.width, r.height]; });
-    assert.equal(lien[0], '1 dans Prototypes'); assert.ok(lien[1] >= 44 && lien[2] >= 44, `lien compte ${lien}`);
-    await p.click('#count a');
-    await verifier('prototypes', 'lien du compte');
-    // adresse chargée directement avec l’ancre
+    // adresses qui visent un bloc replié : il s’ouvre
+    for (const id of ['prototypes', 'grok', 'anciennes', 'materiel-fold']) {
+      await p.goto(base + '/?v=' + Date.now() + '#' + id, { waitUntil: 'networkidle' }); await p.waitForTimeout(300);
+      assert.equal(await p.$eval('#' + id, (d) => d.open), true, `#${id} ouvert`);
+      await verifier(id, 'adresse # (bloc replié)');
+    }
     for (const id of SECTIONS) {
       await p.goto(base + '/?v=' + Date.now() + '#' + id, { waitUntil: 'networkidle' });
       await verifier(id, 'adresse #');
     }
-    ok(`ancres ${w}x${h} : menu ×5, lien du compte (${Math.round(lien[1])}×${Math.round(lien[2])}), adresse #×5 — écart titre/bandeau ${res.join(' ')}`);
+    ok(`ancres ${w}x${h} : menu ×4, adresse #×4, blocs repliés ouverts ×4 — écart cible/bandeau ${res.join(' ')}`);
     await ctx.close();
   }
 }

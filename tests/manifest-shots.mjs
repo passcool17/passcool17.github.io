@@ -13,6 +13,6 @@ const go = async (w, h, dsf, nom, f) => {
   await p.close();
 };
 await go(412, 915, 2, 'accueil-412x915');
-await go(412, 915, 2, 'jeux-412x915', () => scrollTo({ top: document.querySelector('#jeux').getBoundingClientRect().top + scrollY - 64, behavior: 'instant' }));
+await go(412, 915, 2, 'jeux-412x915', () => scrollTo({ top: document.querySelector('#applis').getBoundingClientRect().top + scrollY - 64, behavior: 'instant' }));
 await go(1280, 800, 1, 'accueil-1280x800');
 await b.close(); server.close();
