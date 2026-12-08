@@ -6,7 +6,7 @@ Le portail de PassCool : tous ses jeux et apps publiés sur GitHub Pages, ses mo
 
 ## État
 
-Version **1.4.5** (5 déc. 2026 : carte Entité en v0.9.5, archive v0.9.4 dans Prototypes, archives v0.9.3 et v0.9.2 inchangées). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
+Version **1.4.6** (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme v0.2.0). Version 1.4.5 (5 déc. 2026 : carte Entité en v0.9.5, archive v0.9.4 dans Prototypes, archives v0.9.3 et v0.9.2 inchangées). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
 
 ## Ce qu’il y a
 

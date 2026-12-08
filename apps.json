@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mis_a_jour": "2026-12-05",
+  "mis_a_jour": "2026-12-07",
   "projets": [
     {
       "id": "entite-mallette",
@@ -18,6 +18,25 @@
       "ajoute": "2026-11-20",
       "categorie": "jeux-apps",
       "version": "0.9.5"
+    },
+    {
+      "id": "tableau-periodique",
+      "nom": "Pourquoi le tableau périodique a cette forme",
+      "url": "https://passcool17.github.io/tableau-periodique/",
+      "depot": "https://github.com/passcool17/tableau-periodique",
+      "categorie": "jeux-apps",
+      "type": "app",
+      "tags": [
+        "app",
+        "éducatif",
+        "3D"
+      ],
+      "prototype": false,
+      "description": "App éducative en anglais (français plus tard) pour environ 14 ans : cinq étapes courtes qui montrent pourquoi le tableau périodique a sa forme, avec les blocs, l’ordre de remplissage (aufbau), des orbitales 3D interactives, une loupe pour choisir un élément et des représentations alternatives en spirale et en onde, clairement signalées. Tableau des sources, hors ligne.",
+      "capture": "shots/tableau-periodique.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-07",
+      "version": "0.2.0"
     },
     {
       "id": "entite-mallette-v094",
