@@ -39,7 +39,7 @@ export async function verifierAncres(b, base, ok) {
       assert.equal(new URL(p.url()).hash, '#' + id);
     }
     // adresses qui visent un bloc replié : il s’ouvre
-    for (const id of ['prototypes', 'grok', 'anciennes', 'materiel-fold']) {
+    for (const id of ['prototypes', 'esp32', 'grok', 'anciennes', 'materiel-fold']) {
       await p.goto(base + '/?v=' + Date.now() + '#' + id, { waitUntil: 'networkidle' }); await p.waitForTimeout(300);
       assert.equal(await p.$eval('#' + id, (d) => d.open), true, `#${id} ouvert`);
       await verifier(id, 'adresse # (bloc replié)');
@@ -48,7 +48,7 @@ export async function verifierAncres(b, base, ok) {
       await p.goto(base + '/?v=' + Date.now() + '#' + id, { waitUntil: 'networkidle' });
       await verifier(id, 'adresse #');
     }
-    ok(`ancres ${w}x${h} : menu ×4, adresse #×4, blocs repliés ouverts ×4 — écart cible/bandeau ${res.join(' ')}`);
+    ok(`ancres ${w}x${h} : menu ×4, adresse #×4, blocs repliés ouverts ×5 — écart cible/bandeau ${res.join(' ')}`);
     await ctx.close();
   }
 }

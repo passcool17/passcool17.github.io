@@ -183,6 +183,22 @@ await p.fill('#qg', 'tribu'); assert.match(await p.textContent('#count-grok'), /
 assert.deepEqual(await p.$$eval('#liste-grok a, #liste-grok-dups a', (a) => a.map((x) => x.getAttribute('href'))).then((l) => l.sort()), data.grok.apps.map((a) => a.url).sort()); ok('liens Grok exacts');
 // --- ESP32, matériel ---
 const bientot = await p.$$eval('#rail-esp32 .tile:not(:has(a.main))', (t) => t.map((x) => x.dataset.id)); assert.deepEqual(bientot, rangees['rail-esp32'].filter((x) => !x.url).map((x) => x.id)); ok('cartes ESP32 sans lien : ' + bientot.join(', '));
+// --- 1.5.2 : « Mes montages ESP32 » est un bloc replié, fermé par défaut, avec son compte ; les liens en plus restent dedans ---
+assert.equal(await p.$eval('#esp32', (d) => d.matches('details.fold') && !d.open), true); ok('Mes montages ESP32 : bloc replié, fermé par défaut');
+assert.equal(await p.textContent('#esp32 > summary .n'), String(rangees['rail-esp32'].length));
+assert.equal(await p.$$eval('#esp32 .xlinks a', (a) => a.length), 2); ok('les 2 liens en plus du Wi-Fi Radar sont dans le bloc');
+await p.goto(base + '/#jeux', { waitUntil: 'networkidle' });
+await p.click('.top nav a[href="#esp32"]'); await p.waitForTimeout(900);
+assert.equal(await p.$eval('#esp32', (d) => d.open), true); ok('lien ESP32 du menu : ouvre le bloc');
+await p.goto(base + '/', { waitUntil: 'networkidle' });
+await p.goto(base + '/#esp32', { waitUntil: 'networkidle' }); await p.waitForTimeout(600);
+assert.equal(await p.$eval('#esp32', (d) => d.open), true);
+const ec = await p.evaluate(() => Math.round(document.querySelector('#esp32').getBoundingClientRect().top - document.querySelector('.top').getBoundingClientRect().bottom));
+assert.ok(ec >= -4 && ec <= 12, 'écart ' + ec); ok(`adresse /#esp32 : bloc ouvert, à ${ec} px sous le bandeau`);
+await p.goto(base + '/#esp32', { waitUntil: 'networkidle' }); await p.waitForTimeout(300);
+await p.evaluate(() => { document.querySelector('#esp32').open = false; });
+await p.click('.top nav a[href="#esp32"]'); await p.waitForTimeout(500);
+assert.equal(await p.$eval('#esp32', (d) => d.open), true); ok('lien ESP32 du menu quand l’adresse est déjà #esp32 : rouvre le bloc');
 await p.click('#materiel-fold > summary'); assert.ok((await p.$$eval('#materiel li', (l) => l.length)) > 5); ok('Mon matériel : listes dans le bloc replié');
 
 // --- installation (PWA) ---
@@ -194,7 +210,7 @@ await p.evaluate(() => dispatchEvent(new Event('appinstalled'))); assert.equal(a
 // --- service worker et hors ligne ---
 const etat = await p.evaluate(async () => Promise.race([navigator.serviceWorker.ready.then(() => 'pret'), new Promise((s) => setTimeout(() => s('timeout'), 15000))]));
 assert.equal(etat, 'pret'); ok('service worker installé');
-const caches = await p.evaluate(async () => (await window.caches.keys())); assert.deepEqual(caches, ['portail-1.5.1']); ok('un seul cache : portail-1.5.1');
+const caches = await p.evaluate(async () => (await window.caches.keys())); assert.deepEqual(caches, ['portail-1.5.2']); ok('un seul cache : portail-1.5.1');
 await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(500);
 assert.ok(await p.evaluate(() => !!navigator.serviceWorker.controller)); ok('page contrôlée par le SW');
 await ctx.setOffline(true);

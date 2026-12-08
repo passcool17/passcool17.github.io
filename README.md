@@ -6,7 +6,7 @@ Le portail de PassCool : tous ses jeux et apps publiés sur GitHub Pages, ses mo
 
 ## État
 
-Version **1.5.1** (8 déc. 2026 : Cours ESP32-S3 en tête des Applis, titres complets, hors ligne des prototypes, typographie ; le lecteur Suno ne peut plus lire les fichiers de Suno, voir « Changements 1.5.1 »). Version 1.5.0 (8 déc. 2026 : refonte « une rangée par catégorie », voir « Changements 1.5.0 »). Version 1.4.11 (7 déc. 2026 : carte Cours ESP32-S3, titre et description bilingue EN/FR). Version 1.4.10 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.1). Version **1.4.9** (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme en v0.3.0 bilingue). Version **1.4.8** (7 déc. 2026 : carte ESP32-S3 Course v1.0.0). Version 1.4.7 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.0). Version 1.4.6 (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme v0.2.0). Version 1.4.5 (5 déc. 2026 : carte Entité en v0.9.5, archive v0.9.4 dans Prototypes, archives v0.9.3 et v0.9.2 inchangées). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
+Version **1.5.2** (8 déc. 2026 : « Mes montages ESP32 » devient un bloc replié, voir « Changements 1.5.2 »). Version 1.5.1 (8 déc. 2026 : Cours ESP32-S3 en tête des Applis, titres complets, hors ligne des prototypes, typographie ; le lecteur Suno ne peut plus lire les fichiers de Suno, voir « Changements 1.5.1 »). Version 1.5.0 (8 déc. 2026 : refonte « une rangée par catégorie », voir « Changements 1.5.0 »). Version 1.4.11 (7 déc. 2026 : carte Cours ESP32-S3, titre et description bilingue EN/FR). Version 1.4.10 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.1). Version **1.4.9** (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme en v0.3.0 bilingue). Version **1.4.8** (7 déc. 2026 : carte ESP32-S3 Course v1.0.0). Version 1.4.7 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.0). Version 1.4.6 (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme v0.2.0). Version 1.4.5 (5 déc. 2026 : carte Entité en v0.9.5, archive v0.9.4 dans Prototypes, archives v0.9.3 et v0.9.2 inchangées). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
 
 ## Ce qu’il y a
 
@@ -88,6 +88,12 @@ Depuis 1.5.0, `tests/e2e.mjs` est réécrit pour les rangées : tuiles par rang�
 5. Accessibilité : nom du logo « PassCool – retour en haut », étiquettes à 6 px de marge.
 6. Héros : « Salut, c’est PassCool. », phrase personnelle, plus de numéros de section, les 3 captures ouvrent leur jeu.
 7. PWA : raccourcis, captures du manifeste, bouton « Installer l’app ».
+
+## Changements 1.5.2
+
+- **Mes montages ESP32** devient un bloc replié, fermé par défaut, avec son compte (comme Prototypes et Anciennes versions), à la demande de Pascal. Les liens en plus du Wi-Fi Radar restent dedans. « Mon matériel » reste un bloc séparé juste en dessous.
+- Le lien « ESP32 » du menu et l’adresse `/#esp32` ouvrent le bloc. Un clic sur le lien du menu alors que l’adresse est déjà `#esp32` le rouvre aussi.
+- Lecteur Suno : inchangé.
 
 ## Changements 1.5.1
 

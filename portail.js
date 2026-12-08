@@ -1,5 +1,5 @@
 // Portail PassCool_17 — rendu des rangées depuis apps.json (aucune étape de build)
-export const VERSION = '1.5.1';
+export const VERSION = '1.5.2';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => {
@@ -319,9 +319,17 @@ function ouvrirCible(placer) {
   const c = document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (!c) return;
   for (let d = c.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true;
-  if (placer === true) c.scrollIntoView({ block: 'start', behavior: 'instant' });
-  if (c.matches('h1, h2')) { if (!c.hasAttribute('tabindex')) c.setAttribute('tabindex', '-1'); c.focus({ preventScroll: true }); }
+  if (placer === true) requestAnimationFrame(() => c.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  const titre = c.matches('h1, h2, summary') ? c : c.querySelector(':scope > summary');
+  if (titre) { if (!titre.hasAttribute('tabindex')) titre.setAttribute('tabindex', '-1'); titre.focus({ preventScroll: true }); }
 }
+// Lien du menu vers un bloc replié : on l’ouvre même si l’adresse est déjà #esp32 (pas de hashchange alors)
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const d = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+  if (d && d.matches('details.fold') && location.hash === a.getAttribute('href')) { d.open = true; d.scrollIntoView({ block: 'start' }); }
+});
 
 function initInstallation() {
   const b = $('#installer');
