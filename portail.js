@@ -1,5 +1,5 @@
 // Portail PassCool_17 — rendu des rangées depuis apps.json (aucune étape de build)
-export const VERSION = '1.5.2';
+export const VERSION = '1.5.3';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => {
@@ -182,11 +182,12 @@ function initSuno(suno) {
         el('div', { class: 'nom', text: s.nom }),
         el('div', { class: 'meta', text: meta }),
         el('span', { class: 'date', text: `au ${date(s.date)}` })));
-    $('#top').replaceChildren(...s.top.map((t) => el('li', {}, el('a', { href: t.url, rel: 'noopener', 'aria-label': `${t.titre}, ${t.ecoutes} écoutes, écouter sur Suno` },
+    $('#top').replaceChildren(...s.top.map((t) => el('li', {}, el('a', { href: t.url, target: '_blank', rel: 'noopener', 'aria-label': `${t.titre}, ${t.ecoutes} écoutes, écouter sur Suno` },
       el('span', { class: 'r', text: String(t.rang) }),
       el('img', { src: t.pochette, alt: '', width: 56, height: 56, loading: 'lazy' }),
-      el('span', { class: 't' }, document.createTextNode(t.titre), el('span', { class: 'p', text: `${t.ecoutes} écoutes` }))))));
-    const lien = $('#profil-suno'); lien.href = s.profil; lien.textContent = `Écouter ${s.pseudo} sur Suno`;
+      el('span', { class: 't' }, document.createTextNode(t.titre), el('span', { class: 'p', text: `${t.ecoutes} écoutes` })),
+      el('span', { class: 'go' }, el('span', { text: 'Écouter sur Suno' }), el('span', { class: 'ext', 'aria-hidden': 'true', text: '↗' }))))))
+    const lien = $('#profil-suno'); lien.href = s.profil; lien.target = '_blank'; lien.textContent = `Écouter ${s.pseudo} sur Suno`;
   };
   seg.replaceChildren(...comptes.map((c, i) => {
     const b = el('button', { type: 'button', class: 'chip', 'data-compte': c.pseudo, 'aria-pressed': 'false' }, document.createTextNode(c.pseudo));
@@ -199,118 +200,6 @@ function initSuno(suno) {
 function initMateriel(esp) {
   const bloc = (titre, items) => el('div', {}, el('h3', { text: titre }), el('ul', {}, ...items.map((t) => el('li', { text: t }))));
   $('#materiel').replaceChildren(el('div', { class: 'gear-cols' }, bloc('Sur la carte', esp.materiel.carte), bloc('Dans le kit', esp.materiel.kit)));
-}
-
-// Lecteur du top 5 Suno. Aucun octet audio avant le premier toucher : l’élément <audio>
-// est créé au premier « Lire », sans préchargement. Pas de lecture automatique.
-export const minutes = (s) => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-
-function initLecteur(lecteur) {
-  const pistes = lecteur.pistes, n = pistes.length;
-  const boite = $('#lecteur'), play = $('#pl-play'), seek = $('#pl-seek'), err = $('#pl-err');
-  // enLecture suit les événements de l’élément audio (play/playing/pause/error), jamais le toucher
-  let i = 0, audio = null, attente = 0, glisse = false, enLecture = false;
-  const p = () => pistes[i];
-  const duree = () => (audio && Number.isFinite(audio.duration) && audio.duration) || p().duree;
-  const temps = () => (audio && audio.src === p().audio ? audio.currentTime : attente);
-  const majTemps = () => {
-    const t = temps(), d = duree();
-    if (!glisse) seek.value = String(Math.floor(t));
-    seek.max = String(Math.ceil(d));
-    seek.style.setProperty('--p', `${d ? (Math.min(t, d) / d) * 100 : 0}%`);
-    $('#pl-t').textContent = minutes(t); $('#pl-d').textContent = minutes(d);
-    seek.setAttribute('aria-valuetext', `${minutes(t)} sur ${minutes(d)}`);
-  };
-  const joue = () => enLecture;
-  const majBouton = () => {
-    boite.classList.toggle('joue', joue());
-    play.setAttribute('aria-label', p().audio ? `${joue() ? 'Pause' : 'Lire'} « ${p().titre} »` : `« ${p().titre} » : pas d’audio public ici`);
-    play.setAttribute('aria-disabled', String(!p().audio));
-    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = joue() ? 'playing' : 'paused';
-  };
-  const majSession = () => {
-    if (!('mediaSession' in navigator)) return;
-    navigator.mediaSession.metadata = new MediaMetadata({ title: p().titre, artist: 'PassCool_17', album: 'Top 5 Suno',
-      artwork: [{ src: new URL('/' + p().pochette, location.href).href, sizes: '160x160', type: 'image/webp' }] });
-  };
-  const afficher = (annoncer) => {
-    $('#pl-titre').textContent = p().titre;
-    $('#pl-n').textContent = `${i + 1} sur ${n}`;
-    $('#pl-cover').src = '/' + p().pochette;
-    err.hidden = !!p().audio;
-    seek.disabled = !p().audio;
-    if (!p().audio) err.replaceChildren(document.createTextNode('Suno ne rend pas cette chanson publique en dehors de son site. '), el('a', { href: p().url, rel: 'noopener', text: 'L’écouter sur Suno' }));
-    if (annoncer) $('#pl-live').textContent = `Chanson ${i + 1} sur ${n} : ${p().titre}`;
-    majTemps(); majBouton();
-  };
-  const charger = () => {
-    if (!audio) {
-      audio = new Audio();
-      audio.preload = 'none';
-      audio.addEventListener('timeupdate', majTemps);
-      audio.addEventListener('loadedmetadata', majTemps);
-      const etat = (v) => () => { enLecture = v; if (!v) boite.classList.remove('charge'); majBouton(); };
-      audio.addEventListener('play', () => { enLecture = true; boite.classList.add('charge'); majBouton(); });
-      audio.addEventListener('playing', () => { enLecture = true; boite.classList.remove('charge'); err.hidden = !!p().audio; majBouton(); });
-      for (const ev of ['pause', 'ended', 'emptied']) audio.addEventListener(ev, etat(false));
-      audio.addEventListener('waiting', () => boite.classList.add('charge'));
-      audio.addEventListener('ended', () => { if (i < n - 1 && pistes[i + 1].audio) aller(i + 1, true); else aller(i < n - 1 ? i + 1 : 0, false); });
-      audio.addEventListener('error', () => { if (audio.getAttribute('src')) echec(); });
-      if ('mediaSession' in navigator) {
-        const ms = navigator.mediaSession;
-        ms.setActionHandler('play', () => lire());
-        ms.setActionHandler('pause', () => audio.pause());
-        ms.setActionHandler('previoustrack', () => precedente());
-        ms.setActionHandler('nexttrack', () => aller((i + 1) % n, joue()));
-        try { ms.setActionHandler('seekto', (e) => { audio.currentTime = e.seekTime; majTemps(); }); } catch {}
-      }
-    }
-    if (audio.src !== p().audio) {
-      audio.src = p().audio;
-      if (attente) { const t = attente; audio.addEventListener('loadedmetadata', () => { audio.currentTime = t; }, { once: true }); }
-      attente = 0;
-      majSession();
-    }
-  };
-  // Échec (hors ligne, fichier retiré par Suno…) : on revient à « Lire », on vide la source
-  // pour que le prochain toucher recharge proprement, et on garde la position.
-  const echec = () => {
-    if (!audio) return;
-    if (audio.getAttribute('src')) {
-      const t = audio.currentTime || 0;
-      audio.pause(); audio.removeAttribute('src'); audio.load();
-      attente = t;
-    }
-    enLecture = false; boite.classList.remove('charge');
-    majTemps(); majBouton();
-    // Suno a fermé ses fichiers audio directs (403 « MissingKey », déc. 2026) : on le dit et on propose la chanson sur Suno, en bouton.
-    err.replaceChildren(document.createTextNode(navigator.onLine === false ? 'Pas de connexion\u00a0: la chanson ne peut pas se lancer. Vérifie ta connexion.' : 'Suno ne permet plus de lire ses chansons en dehors de son site.'),
-      el('a', { class: 'btn alt pl-suno', href: p().url, rel: 'noopener', target: '_blank', text: 'Écouter sur Suno' }));
-    err.hidden = false;
-  };
-  const lire = () => {
-    if (!p().audio) { err.hidden = false; return; }
-    err.hidden = true; charger();
-    audio.play().catch((e) => { if (e && e.name === 'AbortError') { enLecture = !audio.paused; majBouton(); } else echec(); });
-  };
-  const aller = (j, continuer) => {
-    i = (j + n) % n; attente = 0;
-    if (audio) { audio.pause(); audio.removeAttribute('src'); audio.load(); }
-    boite.classList.remove('charge');
-    afficher(true);
-    if (continuer) lire();
-  };
-  const precedente = () => { if (temps() > 3) { if (audio && audio.src) { audio.currentTime = 0; } else attente = 0; majTemps(); } else aller(i - 1, joue()); };
-  play.addEventListener('click', () => (joue() ? audio.pause() : lire()));
-  $('#pl-prev').addEventListener('click', precedente);
-  $('#pl-next').addEventListener('click', () => aller(i + 1, joue()));
-  seek.addEventListener('input', () => { glisse = true; const t = Number(seek.value); $('#pl-t').textContent = minutes(t); seek.style.setProperty('--p', `${(t / duree()) * 100}%`); });
-  seek.addEventListener('change', () => {
-    glisse = false; const t = Number(seek.value);
-    if (audio && audio.src === p().audio) audio.currentTime = t; else attente = t;
-    majTemps();
-  });
-  afficher(false);
 }
 
 // Une adresse (/#prototypes, lien du menu) qui vise un bloc replié l’ouvre, pour que la cible soit visible.
@@ -355,7 +244,6 @@ async function demarrer() {
     const data = await r.json();
     initProjets(data.projets);
     initMateriel(data.esp32);
-    if (data.suno.lecteur) initLecteur(data.suno.lecteur);
     $('#nb-grok').textContent = data.grok.apps.length;
     initSuno(data.suno); // sous la ligne de flottaison : son contenu doit être là avant un saut vers #musique
     // Grok (66 lignes) : dessiné à la première ouverture du bloc

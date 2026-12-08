@@ -64,7 +64,7 @@ assert.equal(await p.getByRole('link', { name: /^PassCool_17.*retour en haut$/ }
 // --- cibles tactiles ≥ 44 px sur tout ce qui se touche ---
 await p.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
 await p.waitForTimeout(300);
-const petits = await p.$$eval('a[href], button, summary, input, .chip', (els) => els.filter((e) => e.offsetParent && !e.closest('.grok, .tracks') && !e.matches('#pl-seek')).map((e) => { const r = e.getBoundingClientRect(); return [e.matches('input') ? 'input' : (e.textContent.trim() || e.getAttribute('aria-label') || e.className).slice(0, 30), Math.round(r.width), Math.round(r.height)]; }).filter(([, w, h]) => w < 44 || h < 44));
+const petits = await p.$$eval('a[href], button, summary, input, .chip', (els) => els.filter((e) => e.offsetParent && !e.closest('.grok')).map((e) => { const r = e.getBoundingClientRect(); return [e.matches('input') ? 'input' : (e.textContent.trim() || e.getAttribute('aria-label') || e.className).slice(0, 30), Math.round(r.width), Math.round(r.height)]; }).filter(([, w, h]) => w < 44 || h < 44));
 assert.deepEqual(petits, []); ok('toutes les cibles tactiles visibles ≥ 44×44 (menu, filtres, liens en plus, versions, résumés)');
 const xl = await p.$$eval('.xlinks a', (a) => a.map((x) => [x.textContent, Math.round(x.getBoundingClientRect().height)])); assert.equal(xl.length, 2); ok('Wi-Fi Radar : ' + xl.map((x) => `« ${x[0]} » ${x[1]} px`).join(', '));
 await p.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = false)));
@@ -115,49 +115,16 @@ assert.equal(new URL(p.url()).search, ''); ok('l’adresse revient propre');
 await p.goto(base + '/?filtre=2D&q=neon', { waitUntil: 'networkidle' }); assert.equal(await p.inputValue('#q'), 'neon'); assert.equal(await p.getAttribute('#chips [data-filtre="2D"]', 'aria-pressed'), 'true'); ok('?filtre= et ?q= repris à l’ouverture');
 await p.goto(base + '/', { waitUntil: 'networkidle' });
 
-// --- lecteur Suno (déplacé dans « Ma musique ») ---
-const L = data.suno.lecteur;
-assert.equal(L.pistes.length, 5);
-assert.equal(await p.$eval('#lecteur', (e) => e.closest('#musique') !== null), true); ok('le lecteur est dans la section Ma musique');
+// --- 1.5.3 : plus de lecteur audio ; les chansons Suno restent une liste avec « Écouter sur Suno » ---
+assert.equal(await p.$$eval('#lecteur, .player, audio, [id^="pl-"]', (l) => l.length), 0); ok('1.5.3 : aucun lecteur audio dans la page');
 assert.equal(await p.$$eval('#liste-grok li, #liste-grok-dups li', (l) => l.length), 0); ok('Grok pas encore dessiné au chargement (dessiné à l’ouverture du bloc)');
-assert.equal(await p.textContent('#pl-titre'), L.pistes[0].titre);
-assert.equal(media.length, 0, 'aucun audio avant le toucher'); assert.equal(await p.$$eval('audio', (a) => a.length), 0); ok('pas de lecture automatique, 0 octet audio avant le toucher');
+assert.equal(media.length, 0); ok('aucune requête audio Suno');
 await p.click('.top nav a[href="#musique"]'); await p.waitForTimeout(1200);
-const cibl = await p.$$eval('#pl-prev, #pl-play, #pl-next, #pl-seek', (els) => els.map((e) => { const r = e.getBoundingClientRect(); return [e.id, r.width, r.height]; }));
-assert.ok(cibl.every(([id, w, h]) => h >= 44 && w >= 44), JSON.stringify(cibl)); ok('cibles du lecteur ≥ 44×44');
-for (const id of ['#pl-prev', '#pl-play', '#pl-next', '#pl-seek']) assert.ok((await p.getAttribute(id, 'aria-label'))?.length > 3, id);
-// Vrai audio Suno : requête réelle (statut + type). Depuis déc. 2026, la CDN de Suno répond 403 « MissingKey » (clé signée exigée).
-const sonde = [];
-for (const t of L.pistes.filter((x) => x.audio)) {
-  const r = await ctx.request.get(t.audio, { headers: { Range: 'bytes=0-15' } }).catch(() => null);
-  sonde.push({ titre: t.titre, statut: r ? r.status() : 0, type: r ? (r.headers()['content-type'] || '') : '' });
-}
-const audioOk = sonde.every((x) => [200, 206].includes(x.statut) && /^(audio|video)\//.test(x.type));
-console.log(`${audioOk ? 'OK ' : 'FAIL'} vrai audio Suno : ` + sonde.map((x) => `${x.statut} ${x.type}`).join(' | '));
-
-// Commandes du lecteur (précédente / suivante / boucle) : aucun son requis
-await p.click('#pl-next');
-assert.equal(await p.textContent('#pl-titre'), L.pistes[1].titre); assert.equal(await p.textContent('#pl-live'), `Chanson 2 sur 5\u00a0: ${L.pistes[1].titre}`);
-await p.click('#pl-prev'); assert.equal(await p.textContent('#pl-titre'), L.pistes[0].titre); ok('suivante / précédente changent le titre (annoncé en aria-live)');
-for (let k = 0; k < 4; k++) await p.click('#pl-next');
-assert.equal(await p.textContent('#pl-titre'), L.pistes[4].titre);
-await p.click('#pl-next'); assert.equal(await p.textContent('#pl-titre'), L.pistes[0].titre); ok('boucle 5 → 1');
-
-// Toucher « Lire » : soit la chanson joue (le vrai fichier répond), soit le lecteur échoue proprement avec un bouton vers Suno
-await p.click('#pl-play');
-if (audioOk) {
-  await p.waitForFunction(() => document.querySelector('#pl-t').textContent !== '0:00', null, { timeout: 20000 });
-  assert.match(await p.getAttribute('#pl-play', 'aria-label'), /^Pause/); ok(`lecture réelle : le temps avance (${await p.textContent('#pl-t')})`);
-  await p.click('#pl-play'); await p.waitForTimeout(300); assert.ok(!(await p.$eval('#lecteur', (e) => e.classList.contains('joue')))); ok('pause');
-  await p.fill('#pl-seek', '30'); await p.dispatchEvent('#pl-seek', 'change'); await p.waitForTimeout(300); assert.equal(await p.textContent('#pl-t'), '0:30'); ok('barre de position : 0:30');
-} else {
-  await p.waitForFunction(() => !document.querySelector('#pl-err').hidden, null, { timeout: 20000 });
-  assert.match(await p.getAttribute('#pl-play', 'aria-label'), /^Lire/);
-  assert.equal(await p.getAttribute('#pl-err a', 'href'), L.pistes[0].url);
-  const bs = await p.$eval('#pl-err a', (a) => { const r = a.getBoundingClientRect(); return [r.width, r.height]; });
-  assert.ok(bs[0] >= 44 && bs[1] >= 44, JSON.stringify(bs));
-  ok('le vrai fichier Suno est bloqué : le lecteur revient à « Lire » et propose « Écouter sur Suno » (≥ 44 px)');
-}
+const top5 = data.suno.lecteur.pistes;
+assert.deepEqual(await p.$$eval('#top li', (l) => l.slice(0, 5).map((x) => x.querySelector('.t').firstChild.textContent)), top5.map((x) => x.titre)); ok('les 5 chansons du top sont visibles dans la liste');
+const liens = await p.$$eval('#top li > a', (as) => as.map((a) => ({ href: a.getAttribute('href'), cible: a.getAttribute('target'), texte: a.querySelector('.go')?.textContent.trim(), cover: !!a.querySelector('img'), h: Math.round(a.getBoundingClientRect().height), go: (() => { const r = a.querySelector('.go').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })() })));
+assert.ok(liens.every((x) => x.cible === '_blank' && x.texte.replace(/\s/g, '') === 'ÉcoutersurSuno↗' && x.cover && x.h >= 44 && x.go[1] >= 44), JSON.stringify(liens)); ok('chaque chanson : pochette, titre, « Écouter sur Suno » visible, nouvel onglet, ≥ 44 px');
+assert.equal(await p.getAttribute('#profil-suno', 'target'), '_blank');
 
 // --- Suno : deux comptes ---
 const attendu = { '@passcool17': 10, '@coolcamille7': 8 };
@@ -210,7 +177,7 @@ await p.evaluate(() => dispatchEvent(new Event('appinstalled'))); assert.equal(a
 // --- service worker et hors ligne ---
 const etat = await p.evaluate(async () => Promise.race([navigator.serviceWorker.ready.then(() => 'pret'), new Promise((s) => setTimeout(() => s('timeout'), 15000))]));
 assert.equal(etat, 'pret'); ok('service worker installé');
-const caches = await p.evaluate(async () => (await window.caches.keys())); assert.deepEqual(caches, ['portail-1.5.2']); ok('un seul cache : portail-1.5.2');
+const caches = await p.evaluate(async () => (await window.caches.keys())); assert.deepEqual(caches, ['portail-1.5.3']); ok('un seul cache : portail-1.5.3');
 await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(500);
 assert.ok(await p.evaluate(() => !!navigator.serviceWorker.controller)); ok('page contrôlée par le SW');
 await ctx.setOffline(true);
@@ -247,4 +214,4 @@ await verifierAncres(b, base, ok);
 const vraies = errs.filter((e) => !/ERR_INTERNET_DISCONNECTED|net::ERR_FAILED/.test(e));
 assert.deepEqual(vraies, []); ok('console propre');
 await b.close(); server?.close();
-if (!audioOk) { console.log('ÉCHEC : le vrai audio Suno ne répond pas (voir plus haut). Le reste du portail est vérifié.'); process.exitCode = 1; } else console.log('TOUT EST OK');
+console.log('TOUT EST OK');

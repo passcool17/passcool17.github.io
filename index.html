@@ -158,12 +158,18 @@ details.fold.arch>summary{font:600 .95rem/1.2 var(--body)}
 .eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.75s}.eq i:nth-child(4){animation-delay:-.2s}
 @keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 .tracks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
-.tracks a{display:grid;grid-template-columns:1.6rem 56px 1fr;align-items:center;gap:12px;padding:8px;border-radius:12px;text-decoration:none;background:var(--panel);border:1px solid var(--line);transition:transform .2s ease,border-color .2s ease}
+.tracks a{display:grid;grid-template-columns:1.6rem 56px 1fr;align-items:center;gap:12px;row-gap:8px;padding:8px;border-radius:12px;text-decoration:none;background:var(--panel);border:1px solid var(--line);transition:transform .2s ease,border-color .2s ease}
 .tracks a:hover{transform:translateY(-2px);border-color:var(--line-hi)}
 .tracks .r{font:400 1.1rem/1 var(--display);color:var(--accent);text-align:center}
 .tracks img{width:56px;height:56px;border-radius:8px}
 .tracks .t{font-weight:700;line-height:1.25}
 .tracks .p{display:block;color:var(--muted);font-size:.85rem;font-weight:400;font-variant-numeric:tabular-nums}
+.tracks .go{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);color:var(--accent-hi);font-size:.85rem;font-weight:700;white-space:nowrap}
+.tracks .go .ext{font-size:.9rem}
+.tracks .go{grid-column:3;justify-self:start}
+.tracks a:hover .go{border-color:var(--accent)}
+
+@media (min-width:1100px){.tracks a{grid-template-columns:1.6rem 56px 1fr auto}.tracks .go{grid-column:auto}}
 .seg{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 .artist .nom{color:var(--text);font-size:.95rem}
 .chip{white-space:nowrap}
@@ -174,38 +180,6 @@ details.fold.arch>summary{font:600 .95rem/1.2 var(--body)}
 .gear ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .gear li{padding:6px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-size:.9rem}
 
-/* 1.2 : lecteur du top 5 Suno */
-.player{margin:20px 0 0;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
-.pl-row{display:flex;align-items:center;gap:14px;min-width:0}
-.pl-cover{width:64px;height:64px;flex:none;border-radius:10px;object-fit:cover;background:var(--panel-2)}
-.pl-info{min-width:0;flex:1}
-.pl-kick{margin:0 0 4px;color:var(--accent);font-size:.85rem;font-weight:600}
-.pl-title{margin:0;font:400 1.15rem/1.2 var(--display);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
-.pl-bas{display:flex;align-items:center;gap:12px;margin-top:12px}
-.pl-ctrl{display:flex;align-items:center;gap:4px;flex:none}
-.pl-btn{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--text);cursor:pointer}
-.pl-btn:hover{background:var(--panel-2)}
-.pl-btn svg{width:22px;height:22px;fill:currentColor;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
-.pl-play{width:52px;height:52px;background:var(--accent);color:var(--on-accent)}
-.pl-play:hover{background:var(--accent-hi)}
-.pl-play[aria-disabled="true"]{background:var(--panel-2);color:var(--muted)}
-#pl-seek:disabled{opacity:.4;cursor:default}
-.pl-play svg{width:24px;height:24px}
-.pl-play .i-pause,.player.joue .pl-play .i-play{display:none}
-.player.joue .pl-play .i-pause{display:block}
-.player.charge .pl-play{animation:pulse 1s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.6}}
-.pl-prog{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
-.pl-time{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:3.4ch;text-align:center}
-#pl-seek{--p:0%;flex:1;min-width:0;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
-#pl-seek::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--p),var(--line) var(--p))}
-#pl-seek::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--p),var(--line) var(--p))}
-#pl-seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:var(--text);border:0}
-#pl-seek::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--text);border:0}
-.pl-err{margin:10px 0 0;color:var(--muted);font-size:.9rem}
-.pl-err a{color:var(--accent-hi)}
-.pl-err .pl-suno{display:flex;width:fit-content;min-height:44px;margin:10px 0 0;padding:0 18px;font-size:.95rem}
-@media (prefers-reduced-motion:reduce){.player.charge .pl-play{animation:none}}
 /* 1.1 : Grok, doublons repliés */
 .dups{margin-top:18px;border:1px solid var(--line);border-radius:var(--r)}
 .dups summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 16px;cursor:pointer;font-weight:700;list-style:none}
@@ -326,35 +300,11 @@ details.fold.arch>summary{font:600 .95rem/1.2 var(--body)}
       <h2 id="t-suno">Ma musique</h2>
     </div>
     <p class="sub">Mon top 5 Suno, et mes deux comptes. Touche un nom pour changer.</p>
-    <section class="player" id="lecteur" aria-labelledby="t-lecteur">
-      <h2 id="t-lecteur" class="sr">Écouter mon top 5 Suno</h2>
-      <div class="pl-row">
-        <img class="pl-cover" id="pl-cover" src="/img/suno-139daaf6.webp" width="64" height="64" alt="" decoding="async">
-        <div class="pl-info">
-          <p class="pl-kick">Mon top 5 Suno · <span id="pl-n">1 sur 5</span></p>
-          <p class="pl-title" id="pl-titre">The Real Code Was Never a Bloodline</p>
-        </div>
-      </div>
-      <div class="pl-bas">
-        <div class="pl-ctrl">
-          <button type="button" class="pl-btn" id="pl-prev" aria-label="Chanson précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M19 5 9 12l10 7z"/></svg></button>
-          <button type="button" class="pl-btn pl-play" id="pl-play" aria-label="Lire « The Real Code Was Never a Bloodline »"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
-          <button type="button" class="pl-btn" id="pl-next" aria-label="Chanson suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5v14M5 5l10 7-10 7z"/></svg></button>
-        </div>
-        <div class="pl-prog">
-          <span class="pl-time" id="pl-t">0:00</span>
-          <input type="range" id="pl-seek" min="0" max="373" step="1" value="0" aria-label="Position dans la chanson" aria-valuetext="0:00 sur 6:13">
-          <span class="pl-time" id="pl-d">6:13</span>
-        </div>
-      </div>
-      <p class="pl-err" id="pl-err" hidden></p>
-      <p class="sr" id="pl-live" aria-live="polite"></p>
-    </section>
     <div class="seg" role="group" aria-label="Choisir le compte Suno" id="comptes"></div>
     <div id="compte">
       <div class="artist" id="artiste"></div>
       <ol class="tracks" id="top" aria-label="Chansons les plus écoutées"></ol>
-      <a class="btn wide" id="profil-suno" href="https://suno.com/@passcool17?page=songs" rel="noopener">Écouter sur Suno</a>
+      <a class="btn wide" id="profil-suno" href="https://suno.com/@passcool17?page=songs" target="_blank" rel="noopener">Écouter sur Suno</a>
     </div>
   </section>
 </main>
