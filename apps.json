@@ -39,6 +39,26 @@
       "version": "0.2.0"
     },
     {
+      "id": "geometrie-sacree",
+      "nom": "Géométrie sacrée · ce qui se confirme",
+      "url": "https://passcool17.github.io/geometrie-sacree/",
+      "depot": "https://github.com/passcool17/geometrie-sacree",
+      "categorie": "jeux-apps",
+      "type": "app",
+      "tags": [
+        "app",
+        "éducatif",
+        "3D",
+        "son"
+      ],
+      "prototype": false,
+      "description": "App interactive en français : cercle de Rodin (mod 9), tore musical, Merkaba et solides de Platon en 3D, pentacles de Salomon à la règle et au compas, lettres THEATRE/EARTH/HEART/AETHER, effet tunnel du Soleil et méditation guidée. Chaque module montre ce qui se confirme à côté de la lecture symbolique. Sons générés en direct, hors ligne.",
+      "capture": "shots/geometrie-sacree.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-07",
+      "version": "0.1.0"
+    },
+    {
       "id": "entite-mallette-v094",
       "nom": "La mallette de l’Entité (v0.9.4)",
       "url": "https://passcool17.github.io/entite-mallette-v094/",
