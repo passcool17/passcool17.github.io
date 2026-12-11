@@ -1,6 +1,6 @@
 // Test de mise à jour du service worker (portail 1.5.4).
 // Un client qui a un ancien SW (1.5.0, 1.5.2, 1.5.3) recharge après le déploiement de la version courante.
-// Attendu dès le 1er rechargement : 45 tuiles, pas de « Impossible de charger la liste », pied de page = version courante, 0 erreur console.
+// Attendu dès le 1er rechargement : 46 tuiles, pas de « Impossible de charger la liste », pied de page = version courante, 0 erreur console.
 // Usage : node tests/upgrade.mjs        (les anciennes versions sont extraites de git dans /tmp/portail-upgrade/<commit>)
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { execSync } from 'node:child_process';
 import { chromium } from 'playwright-core';
@@ -48,7 +48,7 @@ for (const [v, c] of Object.entries(ANCIENNES)) {
     cons = [];
     await p.reload(); await p.waitForTimeout(3500);
     const s = await etat(p);
-    const ok = s.tuiles === 45 && !s.erreur && s.pied === `Version ${attendu}.` && cons.length === 0 && s.lecteur === 0;
+    const ok = s.tuiles === 46 && !s.erreur && s.pied === `Version ${attendu}.` && cons.length === 0 && s.lecteur === 0;
     if (i === 1 && !ok) echecs++;
     console.log(`${ok ? 'OK  ' : (i === 1 ? 'FAIL' : 'warn')} client ${v} (${c}) → ${attendu}, rechargement #${i} : ${JSON.stringify(s)} console=${JSON.stringify(cons)}${i === 1 ? '' : ''}`);
   }

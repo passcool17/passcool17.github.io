@@ -6,7 +6,7 @@ Le portail de PassCool : tous ses jeux et apps publiés sur GitHub Pages, ses mo
 
 ## État
 
-Version **1.5.4** (8 déc. 2026 : mise à jour d’un ancien client bonne dès le 1er rechargement, voir « Changements 1.5.4 »). Version 1.5.3 (8 déc. 2026 : le lecteur Suno, qui ne fonctionnait plus, est retiré ; voir « Changements 1.5.3 »). Version 1.5.2 (8 déc. 2026 : « Mes montages ESP32 » devient un bloc replié, voir « Changements 1.5.2 »). Version 1.5.1 (8 déc. 2026 : Cours ESP32-S3 en tête des Applis, titres complets, hors ligne des prototypes, typographie ; le lecteur Suno ne peut plus lire les fichiers de Suno, voir « Changements 1.5.1 »). Version 1.5.0 (8 déc. 2026 : refonte « une rangée par catégorie », voir « Changements 1.5.0 »). Version 1.4.11 (7 déc. 2026 : carte Cours ESP32-S3, titre et description bilingue EN/FR). Version 1.4.10 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.1). Version **1.4.9** (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme en v0.3.0 bilingue). Version **1.4.8** (7 déc. 2026 : carte ESP32-S3 Course v1.0.0). Version 1.4.7 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.0). Version 1.4.6 (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme v0.2.0). Version 1.4.5 (5 déc. 2026 : carte Entité en v0.9.5, archive v0.9.4 dans Prototypes, archives v0.9.3 et v0.9.2 inchangées). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
+Version **1.5.5** (11 déc. 2026 : carte Camille au parc v1.2.2 dans la rangée Jeux, voir « Changements 1.5.5 »). Version 1.5.4 (8 déc. 2026 : mise à jour d’un ancien client bonne dès le 1er rechargement, voir « Changements 1.5.4 »). Version 1.5.3 (8 déc. 2026 : le lecteur Suno, qui ne fonctionnait plus, est retiré ; voir « Changements 1.5.3 »). Version 1.5.2 (8 déc. 2026 : « Mes montages ESP32 » devient un bloc replié, voir « Changements 1.5.2 »). Version 1.5.1 (8 déc. 2026 : Cours ESP32-S3 en tête des Applis, titres complets, hors ligne des prototypes, typographie ; le lecteur Suno ne peut plus lire les fichiers de Suno, voir « Changements 1.5.1 »). Version 1.5.0 (8 déc. 2026 : refonte « une rangée par catégorie », voir « Changements 1.5.0 »). Version 1.4.11 (7 déc. 2026 : carte Cours ESP32-S3, titre et description bilingue EN/FR). Version 1.4.10 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.1). Version **1.4.9** (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme en v0.3.0 bilingue). Version **1.4.8** (7 déc. 2026 : carte ESP32-S3 Course v1.0.0). Version 1.4.7 (7 déc. 2026 : carte Géométrie sacrée · ce qui se confirme v0.1.0). Version 1.4.6 (7 déc. 2026 : carte Pourquoi le tableau périodique a cette forme v0.2.0). Version 1.4.5 (5 déc. 2026 : carte Entité en v0.9.5, archive v0.9.4 dans Prototypes, archives v0.9.3 et v0.9.2 inchangées). HTML, CSS et JavaScript simples, aucune étape de build. Le CSS est **dans `index.html`** (balise `<style>`) : il n’y a plus de `styles.css`. PWA installable ; fonctionne hors ligne après la première visite.
 
 ## Ce qu’il y a
 
@@ -88,6 +88,11 @@ Depuis 1.5.0, `tests/e2e.mjs` est réécrit pour les rangées : tuiles par rang�
 5. Accessibilité : nom du logo « PassCool – retour en haut », étiquettes à 6 px de marge.
 6. Héros : « Salut, c’est PassCool. », phrase personnelle, plus de numéros de section, les 3 captures ouvrent leur jeu.
 7. PWA : raccourcis, captures du manifeste, bouton « Installer l’app ».
+
+## Changements 1.5.5
+
+- **Camille au parc** v1.2.2 ajoutée dans la rangée Jeux, juste après La mallette de l’Entité (qui reste en tête, comme le vérifie tests/e2e.mjs) (https://passcool17.github.io/camille-au-parc/). Capture WebP 360×800 du début du niveau 1 en portrait (capture QA v1.2.2). L’ancienne entrée Grok `fleet-cliff-rapid-glow.grok.me` reste dans « Mes apps Grok », inchangée.
+- `VERSION` 1.5.5 dans `portail-app.js` et `sw.js` (cache `portail-1.5.5`). Tests : libellé du cache dans `tests/e2e.mjs`, 46 tuiles attendues dans `tests/upgrade.mjs`.
 
 ## Changements 1.5.4
 

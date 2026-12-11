@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mis_a_jour": "2026-12-07",
+  "mis_a_jour": "2026-12-11",
   "projets": [
     {
       "id": "entite-mallette",
@@ -19,6 +19,24 @@
       "ajoute": "2026-11-20",
       "categorie": "jeux-apps",
       "version": "0.9.5"
+    },
+    {
+      "id": "camille-au-parc",
+      "nom": "Camille au parc",
+      "url": "https://passcool17.github.io/camille-au-parc/",
+      "depot": "https://github.com/passcool17/camille-au-parc",
+      "categorie": "jeux-apps",
+      "type": "jeu",
+      "tags": [
+        "2D"
+      ],
+      "prototype": false,
+      "description": "Jeu de plateformes 2D pour téléphone : aide Camille à cueillir tous les melons d’eau du parc. 5 niveaux, 3 difficultés, balançoire, bascule, rampe et tremplin, pouvoirs, course contre ton fantôme. Décor pixel art en profondeur sur plusieurs plans, avec avant-plan et zoom parallaxe.",
+      "court": "Camille cueille tous les melons d’eau du parc, en 5 niveaux.",
+      "capture": "shots/camille-au-parc.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-11",
+      "version": "1.2.2"
     },
     {
       "id": "esp32-course",
