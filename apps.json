@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mis_a_jour": "2026-12-11",
+  "mis_a_jour": "2026-12-12",
   "projets": [
     {
       "id": "entite-mallette",
@@ -443,6 +443,25 @@
       "ajoute": "2026-11-26",
       "categorie": "jeux-apps",
       "version": "1.1.0"
+    },
+    {
+      "id": "carence-en-fer",
+      "nom": "Carence en fer",
+      "url": "https://passcool17.github.io/carence-en-fer/",
+      "depot": "https://github.com/passcool17/carence-en-fer",
+      "type": "app",
+      "tags": [
+        "app",
+        "éducatif"
+      ],
+      "prototype": false,
+      "description": "Neuf sections en français pour comprendre la carence en fer et l’anémie ferriprive : les 7 signes possibles, du fer à l’oxygène, les causes, les menstruations et l’adolescence, le diagnostic sanguin, l’alimentation et les précautions. Lexique, quiz de 12 questions, favoris et 28 sources vérifiées. Hors ligne, application éducative sans conseil médical.",
+      "court": "Les 7 signes de la carence en fer, expliqués simplement.",
+      "capture": "shots/carence-en-fer.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-12",
+      "categorie": "jeux-apps",
+      "version": "1.2.1"
     },
     {
       "id": "test-qi",
