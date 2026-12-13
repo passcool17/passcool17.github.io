@@ -483,6 +483,25 @@
       "version": "1.0.1"
     },
     {
+      "id": "cabinet-des-6-sources",
+      "nom": "Cabinet des 6 sources",
+      "url": "https://passcool17.github.io/cabinet-des-6-sources/",
+      "depot": "https://github.com/passcool17/cabinet-des-6-sources",
+      "type": "app",
+      "tags": [
+        "app",
+        "éducatif"
+      ],
+      "prototype": false,
+      "description": "Cabinet de curiosités neutre en français : six sources d’archives (mappemonde de Fra Mauro de 1450 à faire pivoter, Natural Magick de della Porta, La galerie agréable du monde de 1729, Livre de Mormon, vidéo de 2019), avec fiches, extraits vérifiés, liens directs, un parcours découverte, un glossaire et des mini-défis. Ce qui n’a pas pu être vérifié est dit clairement. Hors ligne.",
+      "court": "Six sources d’archives à explorer et carte 1450.",
+      "capture": "shots/cabinet-des-6-sources.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-13",
+      "categorie": "jeux-apps",
+      "version": "1.0.1"
+    },
+    {
       "id": "test-qi",
       "nom": "Test QI · L’observatoire de l’esprit",
       "url": "https://passcool17.github.io/test-qi/",
