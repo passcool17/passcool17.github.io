@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mis_a_jour": "2026-12-12",
+  "mis_a_jour": "2026-12-13",
   "projets": [
     {
       "id": "entite-mallette",
@@ -462,6 +462,25 @@
       "ajoute": "2026-12-12",
       "categorie": "jeux-apps",
       "version": "1.2.1"
+    },
+    {
+      "id": "arbre-des-32-chemins",
+      "nom": "Arbre des 32 Chemins",
+      "url": "https://passcool17.github.io/arbre-des-32-chemins/",
+      "depot": "https://github.com/passcool17/arbre-des-32-chemins",
+      "type": "app",
+      "tags": [
+        "app",
+        "éducatif"
+      ],
+      "prototype": false,
+      "description": "Roue kabbalistique interactive en français des 32 Chemins de la Sagesse : les 10 Sephirot et les 22 lettres hébraïques avec leurs pictogrammes, la gématrie, l’Arbre de Vie, des cartes mémoire, un quiz de 10 questions et une recherche. Le Sefer Yetzirah et la tradition hermétique (Golden Dawn) sont clairement distingués, avec un tableau des sources. Hors ligne.",
+      "court": "La roue des 32 chemins : Sephirot et lettres hébraïques.",
+      "capture": "shots/arbre-des-32-chemins.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-13",
+      "categorie": "jeux-apps",
+      "version": "1.0.1"
     },
     {
       "id": "test-qi",
