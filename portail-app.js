@@ -1,5 +1,5 @@
 // Portail PassCool_17 — rendu des rangées depuis apps.json (aucune étape de build)
-export const VERSION = '1.5.12';
+export const VERSION = '1.5.13';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => {
