@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mis_a_jour": "2026-12-13",
+  "mis_a_jour": "2026-12-14",
   "projets": [
     {
       "id": "entite-mallette",
@@ -405,25 +405,6 @@
       "ajoute": "2026-11-17",
       "categorie": "jeux-apps",
       "version": "0.1.1"
-    },
-    {
-      "id": "analgesie-congenitale",
-      "nom": "Comprendre l’ICD · Insensibilité congénitale à la douleur",
-      "url": "https://passcool17.github.io/analgesie-congenitale/",
-      "depot": "https://github.com/passcool17/analgesie-congenitale",
-      "type": "app",
-      "tags": [
-        "app",
-        "éducatif"
-      ],
-      "prototype": false,
-      "description": "Neuf fiches claires en français pour les familles et les proches, avec illustrations : causes génétiques, symptômes, prise en charge, vivre avec, FAQ. Recherche, lexique, quiz et tableau de toutes les sources. Hors ligne, sans conseil médical personnalisé.",
-      "court": "Neuf fiches claires sur l’insensibilité à la douleur.",
-      "capture": "shots/analgesie-congenitale.webp",
-      "format": "portrait",
-      "ajoute": "2026-11-26",
-      "categorie": "jeux-apps",
-      "version": "1.1.1"
     },
     {
       "id": "effet-placebo",
@@ -1171,6 +1152,25 @@
       "format": "portrait",
       "ajoute": "2026-11-16",
       "categorie": "jeux-apps"
+    },
+    {
+      "id": "analgesie-congenitale",
+      "nom": "Comprendre l’ICD · Insensibilité congénitale à la douleur",
+      "url": "https://passcool17.github.io/analgesie-congenitale/",
+      "depot": "https://github.com/passcool17/analgesie-congenitale",
+      "type": "app",
+      "tags": [
+        "app",
+        "éducatif"
+      ],
+      "prototype": false,
+      "description": "Neuf fiches claires en français pour les familles et les proches, avec illustrations : causes génétiques, symptômes, prise en charge, vivre avec, FAQ. Recherche, lexique, quiz et tableau de toutes les sources. Hors ligne, sans conseil médical personnalisé.",
+      "court": "Neuf fiches claires sur l’insensibilité à la douleur.",
+      "capture": "shots/analgesie-congenitale.webp",
+      "format": "portrait",
+      "ajoute": "2026-11-26",
+      "categorie": "jeux-apps",
+      "version": "1.1.1"
     },
     {
       "id": "vita",
