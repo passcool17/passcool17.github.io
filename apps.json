@@ -1154,6 +1154,24 @@
       "categorie": "jeux-apps"
     },
     {
+      "id": "flashduck-gemini",
+      "nom": "Flashduck",
+      "url": "https://passcool17.github.io/flashduck-gemini/",
+      "depot": "https://github.com/passcool17/flashduck-gemini",
+      "type": "app",
+      "tags": [
+        "app"
+      ],
+      "prototype": false,
+      "description": "Un canard robot qui parle à la voix avec Gemini, sur la tablette de Camille : il écoute, réfléchit et répond en bougeant le bec. En mode danse, le micro sent le rythme de la musique et le canard danse (rien n’est enregistré ni envoyé). Plein écran et mode « Toujours prêt ». La clé Gemini gratuite reste sur la tablette.",
+      "court": "Un canard qui parle et danse sur la musique.",
+      "capture": "shots/flashduck-gemini.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-15",
+      "categorie": "jeux-apps",
+      "version": "1.2.0"
+    },
+    {
       "id": "analgesie-congenitale",
       "nom": "Comprendre l’ICD · Insensibilité congénitale à la douleur",
       "url": "https://passcool17.github.io/analgesie-congenitale/",
