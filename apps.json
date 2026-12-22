@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mis_a_jour": "2026-12-21",
+  "mis_a_jour": "2026-12-22",
   "projets": [
     {
       "id": "entite-mallette",
@@ -22,7 +22,7 @@
     },
     {
       "id": "bach-to-basics",
-      "nom": "Bach to Basics · piano débutant",
+      "nom": "Piano Hero 37 · piano débutant",
       "url": "https://passcool17.github.io/bach-to-basics/",
       "depot": "https://github.com/passcool17/bach-to-basics",
       "categorie": "jeux-apps",
@@ -32,8 +32,8 @@
         "éducatif"
       ],
       "prototype": false,
-      "description": "Jeu de piano pour débutant, pensé pour le Yamaha PSS-A50  : un clavier de 37 touches de C2 à C5, style Clavier. Deux chansons faciles, Eternia puis Auld Lang Syne, avec des notes qui tombent vers la touche à jouer. Son accordé à 432 Hz comme le PSS-A50. Interface en anglais.",
-      "court": "Piano débutant  : Eternia puis Auld Lang Syne, 37 touches.",
+      "description": "Piano Hero 37 : jeu de piano pour débutant, pensé pour le Yamaha PSS-A50 (37 touches de C2 à C5), accordé à 432 Hz, avec un score façon Guitar Hero (séries, multiplicateur, étoiles). Notes qui tombent, main gauche bleue et main droite jaune, mode Jouer ou Écoute. 12 chansons faciles : 1 Eternia, 2 Auld Lang Syne, puis les 10 pièces de la vidéo Clavier : Comptine d'un autre été, Passacaglia, Pain., Experience, Hijo de la Luna, Valse op. 69 n° 2 de Chopin, Una Mattina, Cold Skin, Je te laisserai des mots et Van Gogh.",
+      "court": "Piano Hero 37 : 12 chansons faciles, 37 touches, 432 Hz.",
       "capture": "shots/bach-to-basics.webp",
       "format": "paysage",
       "ajoute": "2026-12-21",
