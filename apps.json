@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mis_a_jour": "2026-12-22",
+  "mis_a_jour": "2026-12-24",
   "projets": [
     {
       "id": "entite-mallette",
@@ -927,8 +927,8 @@
         "app"
       ],
       "prototype": false,
-      "description": "Séances d’haltères pour deux gabarits, dos protégé. S’installe et marche hors ligne.",
-      "court": "Séances d’haltères pour deux gabarits, dos protégé.",
+      "description": "Pilier v2.0 : silhouette à toucher et lecteur guidé, une carte à la fois, explications simples, dos protégé. S’installe et marche hors ligne.",
+      "court": "Haltères guidés, explications simples, dos protégé.",
       "capture": "shots/pilier.webp",
       "format": "portrait",
       "ajoute": "2026-11-16",
@@ -1277,6 +1277,25 @@
       "court": "À venir sur l’ELEGOO CYD, écran tactile 2,8 po.",
       "materiel": "ELEGOO CYD 2,8 po tactile",
       "ajoute": "2026-11-16"
+    },
+    {
+      "id": "pilier-v100",
+      "nom": "Pilier (v1.0.0)",
+      "url": "https://passcool17.github.io/pilier-v100/",
+      "depot": "https://github.com/passcool17/pilier-v100",
+      "type": "app",
+      "tags": [
+        "app"
+      ],
+      "prototype": true,
+      "description": "Version 1.0 de Pilier, gardée telle quelle avant la refonte v2.0.",
+      "court": "La première version de Pilier, gardée telle quelle.",
+      "capture": "shots/pilier-v100.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-24",
+      "categorie": "prototypes",
+      "archive_de": "pilier",
+      "version": "1.0.0"
     }
   ],
   "grok": {
