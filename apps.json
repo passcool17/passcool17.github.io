@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mis_a_jour": "2026-12-24",
+  "mis_a_jour": "2026-12-25",
   "projets": [
     {
       "id": "entite-mallette",
@@ -33,7 +33,7 @@
       ],
       "prototype": false,
       "description": "Piano Hero 37 : jeu de piano pour débutant, pensé pour le Yamaha PSS-A50 (37 touches de C2 à C5), accordé à 432 Hz, avec un score façon Guitar Hero (séries, multiplicateur, étoiles). Notes qui tombent, main gauche bleue et main droite jaune, mode Jouer ou Écoute. 12 chansons faciles : 1 Eternia, 2 Auld Lang Syne, puis les 10 pièces de la vidéo Clavier : Comptine d'un autre été, Passacaglia, Pain., Experience, Hijo de la Luna, Valse op. 69 n° 2 de Chopin, Una Mattina, Cold Skin, Je te laisserai des mots et Van Gogh.",
-      "court": "Piano Hero 37 : 12 chansons faciles, 37 touches, 432 Hz.",
+      "court": "Piano Hero 37 : 12 chansons faciles, 37 touches, 432 Hz.",
       "capture": "shots/bach-to-basics.webp",
       "format": "paysage",
       "ajoute": "2026-12-21",
@@ -1189,6 +1189,24 @@
       "ajoute": "2026-12-15",
       "categorie": "jeux-apps",
       "version": "1.2.0"
+    },
+    {
+      "id": "sadhana",
+      "nom": "Sadhana",
+      "url": "https://passcool17.github.io/sadhana/",
+      "depot": "https://github.com/passcool17/sadhana",
+      "type": "app",
+      "tags": [
+        "app"
+      ],
+      "prototype": false,
+      "description": "Kundalini Yoga : 5 kriyas et programme de 30 jours, Doux / Standard / Intense, guidé à la voix, hors ligne (PWA).",
+      "court": "Kundalini Yoga guidé : 5 kriyas et 30 jours hors ligne.",
+      "capture": "shots/sadhana.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-25",
+      "categorie": "jeux-apps",
+      "version": "1.0.0"
     },
     {
       "id": "analgesie-congenitale",
