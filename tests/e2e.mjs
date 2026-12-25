@@ -37,7 +37,10 @@ for (const [id, liste] of Object.entries(rangees)) {
 ok(`4 rangées : Jeux ${rangees['rail-jeux'].length}, Applis ${rangees['rail-applis'].length}, ESP32 ${rangees['rail-esp32'].length}, Prototypes ${rangees['rail-protos'].length}`);
 assert.equal(await p.$$eval('.card, .grid, .shelf, .stats', (e) => e.length), 0); ok('plus d’ancienne grille, de héros à captures ni de compteurs');
 assert.equal(await p.$eval('.tile[data-id="entite-mallette"] a.main', (a) => a.href), 'https://passcool17.github.io/entite-mallette/');
-assert.equal(await p.$eval('#rail-jeux .tile:first-child', (t) => t.dataset.id), 'entite-mallette'); ok('La mallette de l’Entité en tête des jeux, lien exact');
+// --- 1.5.19 : Jeux et Applis du plus récent (à gauche) au plus ancien ; Analgésie congénitale reste la dernière des Applis ---
+assert.equal(await p.$eval('#rail-jeux .tile:first-child', (t) => t.dataset.id), 'bach-to-basics'); ok('1.5.19 : le jeu le plus récent (Piano Hero 37) en tête des Jeux, lien de La mallette de l’Entité exact');
+assert.equal(await p.$eval('#rail-applis .tile:first-child', (t) => t.dataset.id), 'sadhana'); ok('1.5.19 : l’app la plus récente (Sadhana) en tête des Applis');
+assert.equal(await p.$eval('#rail-applis .tile:last-child', (t) => t.dataset.id), 'analgesie-congenitale'); ok('Analgésie congénitale reste la dernière des Applis');
 assert.equal(await p.$$eval('.tile a.main a, .tile a a', (a) => a.length), 0); ok('aucun lien dans un lien');
 // --- descriptions d’une ligne : écrites à la main, jamais coupées ---
 const sans = actifs.filter((x) => !x.court); assert.deepEqual(sans.map((x) => x.id), []);
@@ -70,7 +73,6 @@ const xl = await p.$$eval('.xlinks a', (a) => a.map((x) => [x.textContent, Math.
 await p.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = false)));
 
 // --- 1.5.1 : Cours ESP32-S3 en tête des Applis ; titres de tuile jamais coupés ; typographie ---
-assert.equal(await p.$eval('#rail-applis .tile:first-child', (t) => t.dataset.id), 'esp32-course'); ok('Cours ESP32-S3 en tête de la rangée Applis');
 const titresCoupes = await p.$$eval('.tile h3', (l) => l.filter((x) => x.offsetParent && x.scrollHeight > x.clientHeight + 1).map((x) => x.textContent));
 assert.deepEqual(titresCoupes, []); ok('aucun titre de tuile coupé (jusqu’à 4 lignes)');
 await p.evaluate(() => { document.querySelector('#grok').open = true; });
@@ -177,7 +179,7 @@ await p.evaluate(() => dispatchEvent(new Event('appinstalled'))); assert.equal(a
 // --- service worker et hors ligne ---
 const etat = await p.evaluate(async () => Promise.race([navigator.serviceWorker.ready.then(() => 'pret'), new Promise((s) => setTimeout(() => s('timeout'), 15000))]));
 assert.equal(etat, 'pret'); ok('service worker installé');
-const caches = await p.evaluate(async () => (await window.caches.keys())); assert.deepEqual(caches, ['portail-1.5.18']); ok('un seul cache : portail-1.5.18');
+const caches = await p.evaluate(async () => (await window.caches.keys())); assert.deepEqual(caches, ['portail-1.5.19']); ok('un seul cache : portail-1.5.19');
 await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(500);
 assert.ok(await p.evaluate(() => !!navigator.serviceWorker.controller)); ok('page contrôlée par le SW');
 await ctx.setOffline(true);

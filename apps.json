@@ -3,24 +3,6 @@
   "mis_a_jour": "2026-12-25",
   "projets": [
     {
-      "id": "entite-mallette",
-      "nom": "La mallette de l’Entité",
-      "url": "https://passcool17.github.io/entite-mallette/",
-      "depot": "https://github.com/passcool17/entite-mallette",
-      "type": "jeu",
-      "tags": [
-        "2D"
-      ],
-      "prototype": false,
-      "description": "Dix jeux sur le simulateur 2D de la vraie valise, plus un faux appel, avec un manuel dans l’application et 119 voix françaises. En français par défaut ; l’anglais reste offert avec ?lang=en.",
-      "court": "Dix jeux et un faux appel sur la valise piégée.",
-      "capture": "shots/entite-mallette.webp",
-      "format": "portrait",
-      "ajoute": "2026-11-20",
-      "categorie": "jeux-apps",
-      "version": "0.9.5"
-    },
-    {
       "id": "bach-to-basics",
       "nom": "Piano Hero 37 · piano débutant",
       "url": "https://passcool17.github.io/bach-to-basics/",
@@ -58,66 +40,75 @@
       "version": "1.2.2"
     },
     {
-      "id": "esp32-course",
-      "nom": "Cours ESP32-S3",
-      "url": "https://passcool17.github.io/esp32-course/",
-      "depot": "https://github.com/passcool17/esp32-course",
-      "categorie": "jeux-apps",
-      "type": "app",
+      "id": "entite-mallette",
+      "nom": "La mallette de l’Entité",
+      "url": "https://passcool17.github.io/entite-mallette/",
+      "depot": "https://github.com/passcool17/entite-mallette",
+      "type": "jeu",
       "tags": [
-        "app",
-        "éducatif",
-        "3D",
-        "ESP32"
+        "2D"
       ],
       "prototype": false,
-      "description": "Cours ESP32-S3 bilingue (EN/FR) : une carte ESP32-S3 DevKitC-1 en 3D à faire tourner, à démonter et à remonter, des leçons, des missions Wokwi et un établi de câblage où l’on pose les fils au doigt. L’établi vérifie le montage (mauvais GPIO, GND manquant, servo sur 3,3 V…) puis joue la mission : ce n’est pas un émulateur de code. Cinq missions, dont le cou et l’œil OLED d’Elon Man.",
-      "court": "Cours ESP32-S3 bilingue : carte 3D, missions et établi.",
-      "capture": "shots/esp32-course.webp",
+      "description": "Dix jeux sur le simulateur 2D de la vraie valise, plus un faux appel, avec un manuel dans l’application et 119 voix françaises. En français par défaut ; l’anglais reste offert avec ?lang=en.",
+      "court": "Dix jeux et un faux appel sur la valise piégée.",
+      "capture": "shots/entite-mallette.webp",
       "format": "portrait",
-      "ajoute": "2026-12-07",
+      "ajoute": "2026-11-20",
+      "categorie": "jeux-apps",
+      "version": "0.9.5"
+    },
+    {
+      "id": "sadhana",
+      "nom": "Sadhana",
+      "url": "https://passcool17.github.io/sadhana/",
+      "depot": "https://github.com/passcool17/sadhana",
+      "type": "app",
+      "tags": [
+        "app"
+      ],
+      "prototype": false,
+      "description": "Kundalini Yoga : 5 kriyas et programme de 30 jours, Doux / Standard / Intense, guidé à la voix, hors ligne (PWA).",
+      "court": "Kundalini Yoga guidé : 5 kriyas et 30 jours hors ligne.",
+      "capture": "shots/sadhana.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-25",
+      "categorie": "jeux-apps",
       "version": "1.0.0"
     },
     {
-      "id": "tableau-periodique",
-      "nom": "Pourquoi le tableau périodique a cette forme",
-      "url": "https://passcool17.github.io/tableau-periodique/",
-      "depot": "https://github.com/passcool17/tableau-periodique",
-      "categorie": "jeux-apps",
+      "id": "pilier",
+      "nom": "Pilier",
+      "url": "https://passcool17.github.io/pilier/",
+      "depot": "https://github.com/passcool17/pilier",
       "type": "app",
       "tags": [
-        "app",
-        "éducatif",
-        "3D"
+        "app"
       ],
       "prototype": false,
-      "description": "App éducative bilingue (français et anglais, bouton FR/EN) pour environ 14 ans : cinq étapes courtes qui montrent pourquoi le tableau périodique a sa forme, avec les blocs, l’ordre de remplissage (Aufbau, règle de Klechkowski), des orbitales 3D interactives, une loupe pour choisir un élément et des représentations alternatives en spirale et en onde, clairement signalées. Tableau des sources, hors ligne.",
-      "court": "Pourquoi le tableau périodique a cette forme, en 5 étapes.",
-      "capture": "shots/tableau-periodique.webp",
+      "description": "Silhouette à toucher et lecteur guidé, une carte à la fois, explications simples, dos protégé. S’installe et marche hors ligne.",
+      "court": "Haltères guidés, explications simples, dos protégé.",
+      "capture": "shots/pilier.webp",
       "format": "portrait",
-      "ajoute": "2026-12-07",
-      "version": "0.3.0"
+      "ajoute": "2026-11-16",
+      "categorie": "jeux-apps"
     },
     {
-      "id": "geometrie-sacree",
-      "nom": "Géométrie sacrée · ce qui se confirme",
-      "url": "https://passcool17.github.io/geometrie-sacree/",
-      "depot": "https://github.com/passcool17/geometrie-sacree",
-      "categorie": "jeux-apps",
+      "id": "flashduck-gemini",
+      "nom": "Flashduck",
+      "url": "https://passcool17.github.io/flashduck-gemini/",
+      "depot": "https://github.com/passcool17/flashduck-gemini",
       "type": "app",
       "tags": [
-        "app",
-        "éducatif",
-        "3D",
-        "son"
+        "app"
       ],
       "prototype": false,
-      "description": "App interactive en français : cercle de Rodin (mod 9), tore musical, Merkaba et solides de Platon en 3D, pentacles de Salomon à la règle et au compas, lettres THEATRE/EARTH/HEART/AETHER, effet tunnel du Soleil et méditation guidée. Chaque module montre ce qui se confirme à côté de la lecture symbolique. Sons générés en direct, hors ligne.",
-      "court": "Cercle de Rodin, tore, Merkaba et solides en 3D.",
-      "capture": "shots/geometrie-sacree.webp",
+      "description": "Un canard robot qui parle à la voix avec Gemini, sur la tablette de Camille : il écoute, réfléchit et répond en bougeant le bec. En mode danse, le micro sent le rythme de la musique et le canard danse (rien n’est enregistré ni envoyé). Plein écran et mode « Toujours prêt ». La clé Gemini gratuite reste sur la tablette.",
+      "court": "Un canard qui parle et danse sur la musique.",
+      "capture": "shots/flashduck-gemini.webp",
       "format": "portrait",
-      "ajoute": "2026-12-07",
-      "version": "0.1.3"
+      "ajoute": "2026-12-15",
+      "categorie": "jeux-apps",
+      "version": "1.2.0"
     },
     {
       "id": "entite-mallette-v094",
@@ -426,42 +417,23 @@
       "version": "0.1.1"
     },
     {
-      "id": "effet-placebo",
-      "nom": "Effet Placebo · Ce que dit la science",
-      "url": "https://passcool17.github.io/effet-placebo/",
-      "depot": "https://github.com/passcool17/effet-placebo",
+      "id": "cabinet-des-6-sources",
+      "nom": "Cabinet des 6 sources",
+      "url": "https://passcool17.github.io/cabinet-des-6-sources/",
+      "depot": "https://github.com/passcool17/cabinet-des-6-sources",
       "type": "app",
       "tags": [
         "app",
         "éducatif"
       ],
       "prototype": false,
-      "description": "Huit sections en français pour comprendre ce que l’effet placebo peut faire et ne peut pas faire : mécanismes dans le cerveau, preuves par domaine, placebos ouverts, limites et éthique. Lexique, quiz, favoris, progression et 42 sources vérifiées. Hors ligne, sans conseil médical.",
-      "court": "Ce que l’effet placebo peut et ne peut pas faire.",
-      "capture": "shots/effet-placebo.webp",
+      "description": "Cabinet de curiosités neutre en français : six sources d’archives (mappemonde de Fra Mauro de 1450 à faire pivoter, Natural Magick de della Porta, La galerie agréable du monde de 1729, Livre de Mormon, vidéo de 2019), avec fiches, extraits vérifiés, liens directs, un parcours découverte, un glossaire et des mini-défis. Ce qui n’a pas pu être vérifié est dit clairement. Hors ligne.",
+      "court": "Six sources d’archives à explorer et carte 1450.",
+      "capture": "shots/cabinet-des-6-sources.webp",
       "format": "portrait",
-      "ajoute": "2026-11-26",
+      "ajoute": "2026-12-13",
       "categorie": "jeux-apps",
-      "version": "1.1.0"
-    },
-    {
-      "id": "carence-en-fer",
-      "nom": "Carence en fer",
-      "url": "https://passcool17.github.io/carence-en-fer/",
-      "depot": "https://github.com/passcool17/carence-en-fer",
-      "type": "app",
-      "tags": [
-        "app",
-        "éducatif"
-      ],
-      "prototype": false,
-      "description": "Neuf sections en français pour comprendre la carence en fer et l’anémie ferriprive : les 7 signes possibles, du fer à l’oxygène, les causes, les menstruations et l’adolescence, le diagnostic sanguin, l’alimentation et les précautions. Lexique, quiz de 12 questions, favoris et 28 sources vérifiées. Hors ligne, application éducative sans conseil médical.",
-      "court": "Les 7 signes de la carence en fer, expliqués simplement.",
-      "capture": "shots/carence-en-fer.webp",
-      "format": "portrait",
-      "ajoute": "2026-12-12",
-      "categorie": "jeux-apps",
-      "version": "1.2.1"
+      "version": "1.0.7"
     },
     {
       "id": "arbre-des-32-chemins",
@@ -483,41 +455,65 @@
       "version": "1.0.10"
     },
     {
-      "id": "cabinet-des-6-sources",
-      "nom": "Cabinet des 6 sources",
-      "url": "https://passcool17.github.io/cabinet-des-6-sources/",
-      "depot": "https://github.com/passcool17/cabinet-des-6-sources",
+      "id": "carence-en-fer",
+      "nom": "Carence en fer",
+      "url": "https://passcool17.github.io/carence-en-fer/",
+      "depot": "https://github.com/passcool17/carence-en-fer",
       "type": "app",
       "tags": [
         "app",
         "éducatif"
       ],
       "prototype": false,
-      "description": "Cabinet de curiosités neutre en français : six sources d’archives (mappemonde de Fra Mauro de 1450 à faire pivoter, Natural Magick de della Porta, La galerie agréable du monde de 1729, Livre de Mormon, vidéo de 2019), avec fiches, extraits vérifiés, liens directs, un parcours découverte, un glossaire et des mini-défis. Ce qui n’a pas pu être vérifié est dit clairement. Hors ligne.",
-      "court": "Six sources d’archives à explorer et carte 1450.",
-      "capture": "shots/cabinet-des-6-sources.webp",
+      "description": "Neuf sections en français pour comprendre la carence en fer et l’anémie ferriprive : les 7 signes possibles, du fer à l’oxygène, les causes, les menstruations et l’adolescence, le diagnostic sanguin, l’alimentation et les précautions. Lexique, quiz de 12 questions, favoris et 28 sources vérifiées. Hors ligne, application éducative sans conseil médical.",
+      "court": "Les 7 signes de la carence en fer, expliqués simplement.",
+      "capture": "shots/carence-en-fer.webp",
       "format": "portrait",
-      "ajoute": "2026-12-13",
+      "ajoute": "2026-12-12",
       "categorie": "jeux-apps",
-      "version": "1.0.7"
+      "version": "1.2.1"
     },
     {
-      "id": "test-qi",
-      "nom": "Test QI · L’observatoire de l’esprit",
-      "url": "https://passcool17.github.io/test-qi/",
-      "depot": "https://github.com/passcool17/test-qi",
+      "id": "esp32-course",
+      "nom": "Cours ESP32-S3",
+      "url": "https://passcool17.github.io/esp32-course/",
+      "depot": "https://github.com/passcool17/esp32-course",
+      "categorie": "jeux-apps",
       "type": "app",
       "tags": [
         "app",
-        "éducatif"
+        "éducatif",
+        "3D",
+        "ESP32"
       ],
       "prototype": false,
-      "description": "Six épreuves générées au hasard, environ 20 minutes, puis une estimation ludique du score avec sa marge d’erreur. Hors ligne.",
-      "court": "Six épreuves au hasard, puis une estimation ludique.",
-      "capture": "shots/test-qi.webp",
+      "description": "Cours ESP32-S3 bilingue (EN/FR) : une carte ESP32-S3 DevKitC-1 en 3D à faire tourner, à démonter et à remonter, des leçons, des missions Wokwi et un établi de câblage où l’on pose les fils au doigt. L’établi vérifie le montage (mauvais GPIO, GND manquant, servo sur 3,3 V…) puis joue la mission : ce n’est pas un émulateur de code. Cinq missions, dont le cou et l’œil OLED d’Elon Man.",
+      "court": "Cours ESP32-S3 bilingue : carte 3D, missions et établi.",
+      "capture": "shots/esp32-course.webp",
       "format": "portrait",
-      "ajoute": "2026-11-16",
-      "categorie": "jeux-apps"
+      "ajoute": "2026-12-07",
+      "version": "1.0.0"
+    },
+    {
+      "id": "geometrie-sacree",
+      "nom": "Géométrie sacrée · ce qui se confirme",
+      "url": "https://passcool17.github.io/geometrie-sacree/",
+      "depot": "https://github.com/passcool17/geometrie-sacree",
+      "categorie": "jeux-apps",
+      "type": "app",
+      "tags": [
+        "app",
+        "éducatif",
+        "3D",
+        "son"
+      ],
+      "prototype": false,
+      "description": "App interactive en français : cercle de Rodin (mod 9), tore musical, Merkaba et solides de Platon en 3D, pentacles de Salomon à la règle et au compas, lettres THEATRE/EARTH/HEART/AETHER, effet tunnel du Soleil et méditation guidée. Chaque module montre ce qui se confirme à côté de la lecture symbolique. Sons générés en direct, hors ligne.",
+      "court": "Cercle de Rodin, tore, Merkaba et solides en 3D.",
+      "capture": "shots/geometrie-sacree.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-07",
+      "version": "0.1.3"
     },
     {
       "id": "wifi-radar",
@@ -725,40 +721,43 @@
       "categorie": "jeux-apps"
     },
     {
-      "id": "c204-2026",
-      "nom": "C204 · 2026",
-      "url": "https://passcool17.github.io/c204-2026/",
-      "depot": "https://github.com/passcool17/c204-2026",
+      "id": "tableau-periodique",
+      "nom": "Pourquoi le tableau périodique a cette forme",
+      "url": "https://passcool17.github.io/tableau-periodique/",
+      "depot": "https://github.com/passcool17/tableau-periodique",
+      "categorie": "jeux-apps",
       "type": "app",
       "tags": [
-        "3D",
-        "app"
+        "app",
+        "éducatif",
+        "3D"
       ],
       "prototype": false,
-      "description": "Unité fictive modernisée en simulation 3D : pièces, étiquettes et vue éclatée.",
-      "court": "Unité C204 modernisée en 3D, avec vue éclatée.",
-      "capture": "shots/c204-2026.webp",
+      "description": "App éducative bilingue (français et anglais, bouton FR/EN) pour environ 14 ans : cinq étapes courtes qui montrent pourquoi le tableau périodique a sa forme, avec les blocs, l’ordre de remplissage (Aufbau, règle de Klechkowski), des orbitales 3D interactives, une loupe pour choisir un élément et des représentations alternatives en spirale et en onde, clairement signalées. Tableau des sources, hors ligne.",
+      "court": "Pourquoi le tableau périodique a cette forme, en 5 étapes.",
+      "capture": "shots/tableau-periodique.webp",
       "format": "portrait",
-      "ajoute": "2026-11-16",
-      "categorie": "jeux-apps"
+      "ajoute": "2026-12-07",
+      "version": "0.3.0"
     },
     {
-      "id": "titor-c204",
-      "nom": "C204 · Unité de déplacement temporel",
-      "url": "https://passcool17.github.io/titor-c204/",
-      "depot": "https://github.com/passcool17/titor-c204",
+      "id": "effet-placebo",
+      "nom": "Effet Placebo · Ce que dit la science",
+      "url": "https://passcool17.github.io/effet-placebo/",
+      "depot": "https://github.com/passcool17/effet-placebo",
       "type": "app",
       "tags": [
-        "3D",
-        "app"
+        "app",
+        "éducatif"
       ],
       "prototype": false,
-      "description": "Simulation 3D de l’unité C204 : pièces, étiquettes, distances et vue éclatée.",
-      "court": "Simulation 3D de l’unité C204 et de ses pièces.",
-      "capture": "shots/titor-c204.webp",
+      "description": "Huit sections en français pour comprendre ce que l’effet placebo peut faire et ne peut pas faire : mécanismes dans le cerveau, preuves par domaine, placebos ouverts, limites et éthique. Lexique, quiz, favoris, progression et 42 sources vérifiées. Hors ligne, sans conseil médical.",
+      "court": "Ce que l’effet placebo peut et ne peut pas faire.",
+      "capture": "shots/effet-placebo.webp",
       "format": "portrait",
-      "ajoute": "2026-11-16",
-      "categorie": "jeux-apps"
+      "ajoute": "2026-11-26",
+      "categorie": "jeux-apps",
+      "version": "1.1.0"
     },
     {
       "id": "atelier-preuves",
@@ -813,19 +812,19 @@
       "categorie": "prototypes"
     },
     {
-      "id": "logic-lab-camille",
-      "nom": "Atelier Logique · Camille",
-      "url": "https://passcool17.github.io/logic-lab-camille/",
-      "depot": "https://github.com/passcool17/logic-lab-camille",
+      "id": "test-qi",
+      "nom": "Test QI · L’observatoire de l’esprit",
+      "url": "https://passcool17.github.io/test-qi/",
+      "depot": "https://github.com/passcool17/test-qi",
       "type": "app",
       "tags": [
         "app",
         "éducatif"
       ],
       "prototype": false,
-      "description": "Vérifier un raisonnement : validité d’un argument, table de vérité, analyse.",
-      "court": "Vérifie un raisonnement avec des tables de vérité.",
-      "capture": "shots/logic-lab-camille.webp",
+      "description": "Six épreuves générées au hasard, environ 20 minutes, puis une estimation ludique du score avec sa marge d’erreur. Hors ligne.",
+      "court": "Six épreuves au hasard, puis une estimation ludique.",
+      "capture": "shots/test-qi.webp",
       "format": "portrait",
       "ajoute": "2026-11-16",
       "categorie": "jeux-apps"
@@ -918,69 +917,72 @@
       "categorie": "jeux-apps"
     },
     {
-      "id": "pilier",
-      "nom": "Pilier",
-      "url": "https://passcool17.github.io/pilier/",
-      "depot": "https://github.com/passcool17/pilier",
+      "id": "c204-2026",
+      "nom": "C204 · 2026",
+      "url": "https://passcool17.github.io/c204-2026/",
+      "depot": "https://github.com/passcool17/c204-2026",
       "type": "app",
       "tags": [
+        "3D",
         "app"
       ],
       "prototype": false,
-      "description": "Pilier v2.0 : silhouette à toucher et lecteur guidé, une carte à la fois, explications simples, dos protégé. S’installe et marche hors ligne.",
-      "court": "Haltères guidés, explications simples, dos protégé.",
-      "capture": "shots/pilier.webp",
+      "description": "Unité fictive modernisée en simulation 3D : pièces, étiquettes et vue éclatée.",
+      "court": "Unité C204 modernisée en 3D, avec vue éclatée.",
+      "capture": "shots/c204-2026.webp",
       "format": "portrait",
       "ajoute": "2026-11-16",
       "categorie": "jeux-apps"
     },
     {
-      "id": "pat-cognefoudre",
-      "nom": "Pat Cognefoudre",
-      "url": "https://passcool17.github.io/pat-cognefoudre/",
-      "depot": "https://github.com/passcool17/pat-cognefoudre",
+      "id": "titor-c204",
+      "nom": "C204 · Unité de déplacement temporel",
+      "url": "https://passcool17.github.io/titor-c204/",
+      "depot": "https://github.com/passcool17/titor-c204",
       "type": "app",
       "tags": [
+        "3D",
         "app"
       ],
       "prototype": false,
-      "description": "Remplace les cartes Plan, Complot et Tactiques de l’automate solo d’Everdell : Silverfrost.",
-      "court": "Cartes de remplacement pour l’automate d’Everdell.",
-      "capture": "shots/pat-cognefoudre.webp",
+      "description": "Simulation 3D de l’unité C204 : pièces, étiquettes, distances et vue éclatée.",
+      "court": "Simulation 3D de l’unité C204 et de ses pièces.",
+      "capture": "shots/titor-c204.webp",
       "format": "portrait",
       "ajoute": "2026-11-16",
       "categorie": "jeux-apps"
     },
     {
-      "id": "planche-pompes",
-      "nom": "Planche Pompes",
-      "url": "https://passcool17.github.io/planche-pompes/",
-      "depot": "https://github.com/passcool17/planche-pompes",
+      "id": "logic-lab-camille",
+      "nom": "Atelier Logique · Camille",
+      "url": "https://passcool17.github.io/logic-lab-camille/",
+      "depot": "https://github.com/passcool17/logic-lab-camille",
       "type": "app",
       "tags": [
-        "app"
+        "app",
+        "éducatif"
       ],
       "prototype": false,
-      "description": "Coach pour la planche à pompes 21 en 1 : test, plan de 7 jours, séance guidée, minuteur et suivi.",
-      "court": "Coach de planche à pompes : test, plan de 7 jours.",
-      "capture": "shots/planche-pompes.webp",
+      "description": "Vérifier un raisonnement : validité d’un argument, table de vérité, analyse.",
+      "court": "Vérifie un raisonnement avec des tables de vérité.",
+      "capture": "shots/logic-lab-camille.webp",
       "format": "portrait",
       "ajoute": "2026-11-16",
       "categorie": "jeux-apps"
     },
     {
-      "id": "combat-le-rhume",
-      "nom": "Combat le rhume",
-      "url": "https://passcool17.github.io/combat-le-rhume/",
-      "depot": "https://github.com/passcool17/combat-le-rhume",
+      "id": "scythe-automa",
+      "nom": "Scythe Automa",
+      "url": "https://passcool17.github.io/scythe-automa/",
+      "depot": "https://github.com/passcool17/scythe-automa",
       "type": "app",
       "tags": [
         "app"
       ],
       "prototype": false,
-      "description": "Guide pratique pour le rhume et la grippe : protocole, plantes, préparations et suivi des symptômes.",
-      "court": "Guide pratique pour le rhume et la grippe.",
-      "capture": "shots/combat-le-rhume.webp",
+      "description": "Joue à Scythe contre 1 à 3 Automates : l’app pioche et explique les cartes en français.",
+      "court": "Joue à Scythe contre 1 à 3 Automates.",
+      "capture": "shots/scythe-automa.webp",
       "format": "portrait",
       "ajoute": "2026-11-16",
       "categorie": "jeux-apps"
@@ -1156,57 +1158,55 @@
       "categorie": "prototypes"
     },
     {
-      "id": "scythe-automa",
-      "nom": "Scythe Automa",
-      "url": "https://passcool17.github.io/scythe-automa/",
-      "depot": "https://github.com/passcool17/scythe-automa",
+      "id": "pat-cognefoudre",
+      "nom": "Pat Cognefoudre",
+      "url": "https://passcool17.github.io/pat-cognefoudre/",
+      "depot": "https://github.com/passcool17/pat-cognefoudre",
       "type": "app",
       "tags": [
         "app"
       ],
       "prototype": false,
-      "description": "Joue à Scythe contre 1 à 3 Automates : l’app pioche et explique les cartes en français.",
-      "court": "Joue à Scythe contre 1 à 3 Automates.",
-      "capture": "shots/scythe-automa.webp",
+      "description": "Remplace les cartes Plan, Complot et Tactiques de l’automate solo d’Everdell : Silverfrost.",
+      "court": "Cartes de remplacement pour l’automate d’Everdell.",
+      "capture": "shots/pat-cognefoudre.webp",
       "format": "portrait",
       "ajoute": "2026-11-16",
       "categorie": "jeux-apps"
     },
     {
-      "id": "flashduck-gemini",
-      "nom": "Flashduck",
-      "url": "https://passcool17.github.io/flashduck-gemini/",
-      "depot": "https://github.com/passcool17/flashduck-gemini",
+      "id": "planche-pompes",
+      "nom": "Planche Pompes",
+      "url": "https://passcool17.github.io/planche-pompes/",
+      "depot": "https://github.com/passcool17/planche-pompes",
       "type": "app",
       "tags": [
         "app"
       ],
       "prototype": false,
-      "description": "Un canard robot qui parle à la voix avec Gemini, sur la tablette de Camille : il écoute, réfléchit et répond en bougeant le bec. En mode danse, le micro sent le rythme de la musique et le canard danse (rien n’est enregistré ni envoyé). Plein écran et mode « Toujours prêt ». La clé Gemini gratuite reste sur la tablette.",
-      "court": "Un canard qui parle et danse sur la musique.",
-      "capture": "shots/flashduck-gemini.webp",
+      "description": "Coach pour la planche à pompes 21 en 1 : test, plan de 7 jours, séance guidée, minuteur et suivi.",
+      "court": "Coach de planche à pompes : test, plan de 7 jours.",
+      "capture": "shots/planche-pompes.webp",
       "format": "portrait",
-      "ajoute": "2026-12-15",
-      "categorie": "jeux-apps",
-      "version": "1.2.0"
+      "ajoute": "2026-11-16",
+      "categorie": "jeux-apps"
     },
     {
-      "id": "sadhana",
-      "nom": "Sadhana",
-      "url": "https://passcool17.github.io/sadhana/",
-      "depot": "https://github.com/passcool17/sadhana",
+      "id": "combat-le-rhume",
+      "nom": "Combat le rhume",
+      "url": "https://passcool17.github.io/combat-le-rhume/",
+      "depot": "https://github.com/passcool17/combat-le-rhume",
       "type": "app",
       "tags": [
         "app"
       ],
       "prototype": false,
-      "description": "Kundalini Yoga : 5 kriyas et programme de 30 jours, Doux / Standard / Intense, guidé à la voix, hors ligne (PWA).",
-      "court": "Kundalini Yoga guidé : 5 kriyas et 30 jours hors ligne.",
-      "capture": "shots/sadhana.webp",
+      "description": "Guide pratique pour le rhume et la grippe : protocole, plantes, préparations et suivi des symptômes.",
+      "court": "Guide pratique pour le rhume et la grippe.",
+      "capture": "shots/combat-le-rhume.webp",
       "format": "portrait",
-      "ajoute": "2026-12-25",
-      "categorie": "jeux-apps",
-      "version": "1.0.0"
+      "ajoute": "2026-11-16",
+      "categorie": "jeux-apps"
     },
     {
       "id": "analgesie-congenitale",
