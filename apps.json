@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mis_a_jour": "2026-12-25",
+  "mis_a_jour": "2026-12-26",
   "projets": [
     {
       "id": "bach-to-basics",
@@ -56,6 +56,21 @@
       "ajoute": "2026-11-20",
       "categorie": "jeux-apps",
       "version": "0.9.5"
+    },
+    {
+      "id": "stage-live",
+      "nom": "Stage Live",
+      "url": "https://passcool17.github.io/stage-live/",
+      "depot": "https://github.com/passcool17/stage-live",
+      "categorie": "jeux-apps",
+      "type": "app",
+      "tags": ["app", "3D"],
+      "prototype": false,
+      "description": "Lecteur de tablatures Guitar Pro en 3D, en français, hors ligne. Importe .gp à .gpx ou une tablature texte. Diapason 432 Hz par défaut, réglable à 440 Hz. Exemples : Jeux interdits, Bourrée en mi mineur de Bach et Greensleeves.",
+      "court": "Tablatures de guitare en 3D, diapason 432 Hz.",
+      "capture": "shots/stage-live.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-26"
     },
     {
       "id": "sadhana",
