@@ -1,7 +1,23 @@
 {
   "version": 1,
-  "mis_a_jour": "2026-12-26",
+  "mis_a_jour": "2026-12-27",
   "projets": [
+    {
+      "id": "sanctuaire-de-lumiere",
+      "nom": "Sanctuaire de Lumière",
+      "url": "https://passcool17.github.io/sanctuaire-de-lumiere/",
+      "depot": "https://github.com/passcool17/sanctuaire-de-lumiere",
+      "categorie": "jeux-apps",
+      "type": "jeu",
+      "tags": ["2D"],
+      "prototype": false,
+      "description": "Sanctuaire de Lumière — aventure 16-bit style SNES (niveau d'intro) : explore le parvis et le temple, trouve la clé et la Relique de Lumière.",
+      "court": "Aventure 16-bit SNES : parvis, temple, clé et Relique.",
+      "capture": "shots/sanctuaire-de-lumiere.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-27",
+      "version": "0.3.0"
+    },
     {
       "id": "bach-to-basics",
       "nom": "Piano Hero 37 · piano débutant",
