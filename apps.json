@@ -18,22 +18,6 @@
       "ajoute": "2026-12-27"
     },
     {
-      "id": "sanctuaire-de-lumiere",
-      "nom": "Sanctuaire de Lumière",
-      "url": "https://passcool17.github.io/sanctuaire-de-lumiere/",
-      "depot": "https://github.com/passcool17/sanctuaire-de-lumiere",
-      "categorie": "jeux-apps",
-      "type": "jeu",
-      "tags": ["2D"],
-      "prototype": false,
-      "description": "Sanctuaire de Lumière — aventure 16-bit style SNES (niveau d'intro) : explore le parvis et le temple, trouve la clé et la Relique de Lumière.",
-      "court": "Aventure 16-bit SNES : parvis, temple, clé et Relique.",
-      "capture": "shots/sanctuaire-de-lumiere.webp",
-      "format": "portrait",
-      "ajoute": "2026-12-27",
-      "version": "0.3.0"
-    },
-    {
       "id": "bach-to-basics",
       "nom": "Piano Hero 37 · piano débutant",
       "url": "https://passcool17.github.io/bach-to-basics/",
@@ -839,6 +823,22 @@
       "format": "portrait",
       "ajoute": "2026-11-16",
       "categorie": "jeux-apps"
+    },
+    {
+      "id": "sanctuaire-de-lumiere",
+      "nom": "Sanctuaire de Lumière",
+      "url": "https://passcool17.github.io/sanctuaire-de-lumiere/",
+      "depot": "https://github.com/passcool17/sanctuaire-de-lumiere",
+      "categorie": "prototypes",
+      "type": "jeu",
+      "tags": ["2D"],
+      "prototype": true,
+      "description": "Sanctuaire de Lumière — aventure 16-bit style SNES (niveau d'intro) : explore le parvis et le temple, trouve la clé et la Relique de Lumière.",
+      "court": "Aventure 16-bit SNES : parvis, temple, clé et Relique.",
+      "capture": "shots/sanctuaire-de-lumiere.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-27",
+      "version": "0.3.0"
     },
     {
       "id": "desamorce",
