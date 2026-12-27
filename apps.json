@@ -3,6 +3,21 @@
   "mis_a_jour": "2026-12-27",
   "projets": [
     {
+      "id": "super-camille",
+      "nom": "Super Camille",
+      "url": "https://passcool17.github.io/super-camille/",
+      "depot": "https://github.com/passcool17/super-camille",
+      "categorie": "jeux-apps",
+      "type": "jeu",
+      "tags": ["3D"],
+      "prototype": false,
+      "description": "Jeu de plateforme 3D : récupère les trois noyaux du conduit et fais tomber le pont de Krag-Bowser.",
+      "court": "Plateforme 3D : 3 noyaux et le pont de Krag-Bowser.",
+      "capture": "shots/super-camille.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-27"
+    },
+    {
       "id": "sanctuaire-de-lumiere",
       "nom": "Sanctuaire de Lumière",
       "url": "https://passcool17.github.io/sanctuaire-de-lumiere/",
