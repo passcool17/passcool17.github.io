@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mis_a_jour": "2026-12-27",
+  "mis_a_jour": "2026-12-28",
   "projets": [
     {
       "id": "super-camille",
@@ -1341,6 +1341,25 @@
       "court": "À venir sur l’ELEGOO CYD, écran tactile 2,8 po.",
       "materiel": "ELEGOO CYD 2,8 po tactile",
       "ajoute": "2026-11-16"
+    },
+    {
+      "id": "pilier-v222",
+      "nom": "Pilier (v2.2.2)",
+      "url": "https://passcool17.github.io/pilier-v222/",
+      "depot": "https://github.com/passcool17/pilier-v222",
+      "type": "app",
+      "tags": [
+        "app"
+      ],
+      "prototype": true,
+      "description": "Version 2.2.2 de Pilier, gardée telle quelle avant l’ajout des démos 3D.",
+      "court": "Pilier 2.2.2, gardé tel quel avant les démos 3D.",
+      "capture": "shots/pilier-v222.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-28",
+      "categorie": "prototypes",
+      "archive_de": "pilier",
+      "version": "2.2.2"
     },
     {
       "id": "pilier-v100",
