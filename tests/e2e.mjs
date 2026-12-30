@@ -38,7 +38,8 @@ ok(`4 rangées : Jeux ${rangees['rail-jeux'].length}, Applis ${rangees['rail-app
 assert.equal(await p.$$eval('.card, .grid, .shelf, .stats', (e) => e.length), 0); ok('plus d’ancienne grille, de héros à captures ni de compteurs');
 assert.equal(await p.$eval('.tile[data-id="entite-mallette"] a.main', (a) => a.href), 'https://passcool17.github.io/entite-mallette/');
 // --- 1.5.19 : Jeux et Applis du plus récent (à gauche) au plus ancien ; Analgésie congénitale reste la dernière des Applis ---
-assert.equal(await p.$eval('#rail-jeux .tile:first-child', (t) => t.dataset.id), 'super-camille'); ok('1.5.22 : le jeu le plus récent (Super Camille) en tête des Jeux, lien de La mallette de l’Entité exact');
+assert.equal(await p.$eval('#rail-jeux .tile:first-child', (t) => t.dataset.id), 'piano-hero-37-black'); ok('1.5.32 : le jeu le plus récent (Piano Hero 37 Black) en tête des Jeux, lien de La mallette de l’Entité exact');
+assert.equal(await p.$eval('#rail-jeux .tile:nth-child(2)', (t) => t.dataset.id), 'super-camille'); ok('1.5.32 : Super Camille juste après Piano Hero 37 Black');
 assert.equal(await p.$eval('#rail-applis .tile:first-child', (t) => t.dataset.id), 'anunnaki-enbuyuksir'); ok('1.5.26 : l’app la plus récente (Anunnaki) en tête des Applis');
 assert.equal(await p.$eval('#rail-applis .tile:nth-child(2)', (t) => t.dataset.id), 'stage-live'); ok('1.5.26 : Stage Live juste après Anunnaki');
 assert.equal(await p.$eval('#rail-applis .tile:last-child', (t) => t.dataset.id), 'analgesie-congenitale'); ok('Analgésie congénitale reste la dernière des Applis');
@@ -180,7 +181,7 @@ await p.evaluate(() => dispatchEvent(new Event('appinstalled'))); assert.equal(a
 // --- service worker et hors ligne ---
 const etat = await p.evaluate(async () => Promise.race([navigator.serviceWorker.ready.then(() => 'pret'), new Promise((s) => setTimeout(() => s('timeout'), 15000))]));
 assert.equal(etat, 'pret'); ok('service worker installé');
-const caches = await p.evaluate(async () => (await window.caches.keys())); assert.deepEqual(caches, ['portail-1.5.31']); ok('un seul cache : portail-1.5.31');
+const caches = await p.evaluate(async () => (await window.caches.keys())); assert.deepEqual(caches, ['portail-1.5.32']); ok('un seul cache : portail-1.5.32');
 await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(500);
 assert.ok(await p.evaluate(() => !!navigator.serviceWorker.controller)); ok('page contrôlée par le SW');
 await ctx.setOffline(true);

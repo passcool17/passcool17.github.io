@@ -3,6 +3,21 @@
   "mis_a_jour": "2026-12-30",
   "projets": [
     {
+      "id": "piano-hero-37-black",
+      "nom": "Piano Hero 37 Black",
+      "url": "https://passcool17.github.io/piano-hero-37-black/",
+      "depot": "https://github.com/passcool17/piano-hero-37-black",
+      "categorie": "jeux-apps",
+      "type": "jeu",
+      "tags": ["2D", "éducatif"],
+      "prototype": false,
+      "description": "Piano Hero 37 sur fond noir : notes en gemmes taille émeraude, fumée et spores, 3 thèmes, main gauche et main droite en couleurs, 50 chansons, MIDI PSS-A50.",
+      "court": "Piano Hero 37 Black : gemmes, fumée et spores, 50 chansons.",
+      "capture": "shots/piano-hero-37-black.webp",
+      "format": "paysage",
+      "ajoute": "2026-12-30"
+    },
+    {
       "id": "super-camille",
       "nom": "Super Camille",
       "url": "https://passcool17.github.io/super-camille/",
