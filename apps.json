@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mis_a_jour": "2026-12-29",
+  "mis_a_jour": "2026-12-30",
   "projets": [
     {
       "id": "super-camille",
@@ -11,8 +11,8 @@
       "type": "jeu",
       "tags": ["3D"],
       "prototype": false,
-      "description": "Jeu de plateforme 3D : récupère les trois noyaux du conduit et fais tomber le pont de Krag-Bowser.",
-      "court": "Plateforme 3D : 3 noyaux et le pont de Krag-Bowser.",
+      "description": "Jeu de plateforme 3D : récupère les trois noyaux du conduit et fais tomber le pont de Krag-Bowser. Nouvelle zone sous-marine, jouée en deuxième : le Récif des lucioles.",
+      "court": "Plateforme 3D : un récif sous-marin et Krag-Bowser.",
       "capture": "shots/super-camille.webp",
       "format": "portrait",
       "ajoute": "2026-12-27"
@@ -1434,6 +1434,25 @@
       "ajoute": "2026-12-29",
       "categorie": "prototypes",
       "archive_de": "anunnaki-enbuyuksir",
+      "version": "1.0.0"
+    },
+    {
+      "id": "super-camille-v100",
+      "nom": "Super Camille (v1.0.0)",
+      "url": "https://passcool17.github.io/super-camille-v100/",
+      "depot": "https://github.com/passcool17/super-camille-v100",
+      "type": "jeu",
+      "tags": [
+        "3D"
+      ],
+      "prototype": true,
+      "description": "Version 1.0.0 de Super Camille, gardée telle quelle avant l’ajout du Récif des lucioles. Sa progression est enregistrée séparément.",
+      "court": "Super Camille 1.0.0, avant le Récif des lucioles.",
+      "capture": "shots/super-camille-v100.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-29",
+      "categorie": "prototypes",
+      "archive_de": "super-camille",
       "version": "1.0.0"
     }
   ],
