@@ -44,6 +44,21 @@ assert.equal(await p.$eval('#rail-applis .tile:first-child', (t) => t.dataset.id
 assert.equal(await p.$eval('#rail-applis .tile:nth-child(2)', (t) => t.dataset.id), 'anunnaki-enbuyuksir'); ok('1.5.33 : Anunnaki juste après Ma peau et son pH');
 assert.equal(await p.$eval('#rail-applis .tile:nth-child(3)', (t) => t.dataset.id), 'stage-live'); ok('1.5.33 : Stage Live juste après Anunnaki');
 assert.equal(await p.$eval('#rail-applis .tile:last-child', (t) => t.dataset.id), 'analgesie-congenitale'); ok('Analgésie congénitale reste la dernière des Applis');
+{
+  const c = data.projets.find((x) => x.id === 'peau-ph-ado');
+  assert.equal(c.version, '1.2.0');
+  const tileImg = p.locator('#rail-applis .tile[data-id="peau-ph-ado"] img');
+  await tileImg.scrollIntoViewIfNeeded();
+  await tileImg.evaluate(async (img) => { await img.decode(); });
+  const got = await tileImg.evaluate(async (img) => {
+    const buf = await (await fetch(img.currentSrc || img.src)).arrayBuffer();
+    const hash = await crypto.subtle.digest('SHA-256', buf);
+    return [...new Uint8Array(hash)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  });
+  assert.equal(got, '7e6c0c4e140c0e98a5c523fd051112859575f782a6ea7ec897c9b960bf420f7f');
+  await p.screenshot({ path: SHOTS + '/portail-1.5.34.png' });
+  ok('1.5.34 : Ma peau et son pH en v1.2.0 avec la nouvelle capture');
+}
 assert.equal(await p.$$eval('.tile a.main a, .tile a a', (a) => a.length), 0); ok('aucun lien dans un lien');
 // --- descriptions d’une ligne : écrites à la main, jamais coupées ---
 const sans = actifs.filter((x) => !x.court); assert.deepEqual(sans.map((x) => x.id), []);
@@ -182,7 +197,7 @@ await p.evaluate(() => dispatchEvent(new Event('appinstalled'))); assert.equal(a
 // --- service worker et hors ligne ---
 const etat = await p.evaluate(async () => Promise.race([navigator.serviceWorker.ready.then(() => 'pret'), new Promise((s) => setTimeout(() => s('timeout'), 15000))]));
 assert.equal(etat, 'pret'); ok('service worker installé');
-const caches = await p.evaluate(async () => (await window.caches.keys())); assert.deepEqual(caches, ['portail-1.5.33']); ok('un seul cache : portail-1.5.33');
+const caches = await p.evaluate(async () => (await window.caches.keys())); assert.deepEqual(caches, ['portail-1.5.34']); ok('un seul cache : portail-1.5.34');
 await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(500);
 assert.ok(await p.evaluate(() => !!navigator.serviceWorker.controller)); ok('page contrôlée par le SW');
 await ctx.setOffline(true);
