@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mis_a_jour": "2026-12-30",
+  "mis_a_jour": "2026-12-31",
   "projets": [
     {
       "id": "piano-hero-37-black",
@@ -86,6 +86,22 @@
       "ajoute": "2026-11-20",
       "categorie": "jeux-apps",
       "version": "0.9.5"
+    },
+    {
+      "id": "peau-ph-ado",
+      "nom": "Ma peau et son pH",
+      "url": "https://passcool17.github.io/peau-ph-ado/",
+      "depot": "https://github.com/passcool17/peau-ph-ado",
+      "categorie": "jeux-apps",
+      "type": "app",
+      "tags": ["app", "éducatif"],
+      "prototype": false,
+      "description": "Appli éducative pour ados : le pH de la peau (le manteau acide), le nettoyage doux du visage et la prévention des rougeurs, avec une routine de base à 13 ans. Sections dépliables, checklist matin et soir, guide pas à pas avec minuteur, labo du pH, ingrédients, quiz et sources. Pas un avis médical.",
+      "court": "pH de la peau, nettoyage doux et routine pour ados.",
+      "capture": "shots/peau-ph-ado.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-31",
+      "version": "1.0.0"
     },
     {
       "id": "anunnaki-enbuyuksir",
