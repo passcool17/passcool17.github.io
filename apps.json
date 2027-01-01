@@ -88,6 +88,22 @@
       "version": "0.9.5"
     },
     {
+      "id": "peau-eczema",
+      "nom": "Peau & Eczéma · soins doux",
+      "url": "https://passcool17.github.io/peau-eczema/",
+      "depot": "https://github.com/passcool17/peau-eczema",
+      "categorie": "jeux-apps",
+      "type": "app",
+      "tags": ["app", "éducatif"],
+      "prototype": false,
+      "description": "Appli éducative pour ados : comprendre l’eczéma et le soulager avec des soins doux et naturels. Barrière de la peau, cycle des démangeaisons, déclencheurs, trempe et scelle, bain d’avoine avec minuteur, huile de coco, compresses, journal des poussées et déclencheurs, routine du jour, quiz et sources. Liens avec Ma peau et son pH. Pas un avis médical.",
+      "court": "Eczéma : soins doux et naturels pour ados.",
+      "capture": "shots/peau-eczema.webp",
+      "format": "portrait",
+      "ajoute": "2026-12-31",
+      "version": "1.0.0"
+    },
+    {
       "id": "peau-ph-ado",
       "nom": "Ma peau et son pH",
       "url": "https://passcool17.github.io/peau-ph-ado/",
