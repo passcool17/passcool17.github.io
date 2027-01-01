@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mis_a_jour": "2026-12-31",
+  "mis_a_jour": "2027-01-01",
   "projets": [
     {
       "id": "piano-hero-37-black",
@@ -86,6 +86,22 @@
       "ajoute": "2026-11-20",
       "categorie": "jeux-apps",
       "version": "0.9.5"
+    },
+    {
+      "id": "tv-ia",
+      "nom": "TV IA",
+      "url": "https://passcool17.github.io/tv-ia/",
+      "depot": "https://github.com/passcool17/tv-ia",
+      "categorie": "jeux-apps",
+      "type": "app",
+      "tags": ["app"],
+      "prototype": false,
+      "description": "Les meilleures vidéos IA de X, les chats drôles en premier. Vidéo du jour, chaîne des dernières heures, favoris J’adore, glissement pour changer de vidéo. Lecture par l’intégration officielle de X, sans compte. Les vidéos ont besoin d’Internet.",
+      "court": "Vidéos IA de X : chats drôles, vidéo du jour, favoris.",
+      "capture": "shots/tv-ia.webp",
+      "format": "portrait",
+      "ajoute": "2027-01-01",
+      "version": "1.0.1"
     },
     {
       "id": "peau-eczema",
