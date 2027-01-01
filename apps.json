@@ -96,12 +96,12 @@
       "type": "app",
       "tags": ["app"],
       "prototype": false,
-      "description": "Les meilleures vidéos IA de X, les chats drôles en premier. Vidéo du jour, chaîne des dernières heures, favoris J’adore, glissement pour changer de vidéo. Lecture par l’intégration officielle de X, sans compte. Les vidéos ont besoin d’Internet.",
-      "court": "Vidéos IA de X : chats drôles, vidéo du jour, favoris.",
+      "description": "Les meilleures vidéos IA de X, les chats drôles en premier. Fil vertical sans fin, titres en français, chat animateur, Top de la semaine et jeu Devine !. Lecture par l’intégration officielle de X, sans compte. Les vidéos ont besoin d’Internet.",
+      "court": "Fil de vidéos IA, chat animateur et jeu Devine !.",
       "capture": "shots/tv-ia.webp",
       "format": "portrait",
       "ajoute": "2027-01-01",
-      "version": "1.2.3"
+      "version": "1.3.0"
     },
     {
       "id": "peau-eczema",
